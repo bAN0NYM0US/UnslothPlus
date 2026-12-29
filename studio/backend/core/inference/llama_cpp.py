@@ -26347,6 +26347,27 @@ class LlamaCppBackend:
             )
             return None
 
+        # UnslothPlus: prefer the bundled Avalon-enhanced llama.cpp engine (llama.cpp
+        # fork with GPU/RAM expert caching for MoE models) when present. A deliberate
+        # custom-path pin above still wins; without a bundled Avalon this falls
+        # through to the stock runtime below. Set UNSLOTHPLUS_DISABLE_AVALON=1 to opt out.
+        if sys.platform != "win32" and os.environ.get("UNSLOTHPLUS_DISABLE_AVALON") != "1":
+            _avalon_roots = []
+            _env_avalon = os.environ.get("UNSLOTHPLUS_AVALON_PATH")
+            if _env_avalon:
+                _avalon_roots.append(_expanded_user_path(_env_avalon))
+            _avalon_sr, _avalon_legacy = LlamaCppBackend._resolved_studio_root_and_is_legacy()
+            if _avalon_sr is not None:
+                _avalon_roots.append(_avalon_sr / "engines" / "avalon")
+            if _avalon_legacy:
+                _avalon_roots.append(Path.home() / ".unsloth" / "engines" / "avalon")
+            for _avalon_root in _avalon_roots:
+                hit, locked = _scan_pinned(_layout_candidates(_avalon_root))
+                if locked is not None:
+                    return _unavailable(locked)
+                if hit:
+                    return hit
+
         legacy_llama = Path.home() / ".unsloth" / "llama.cpp"
         _resolved_sr, _is_legacy = LlamaCppBackend._resolved_studio_root_and_is_legacy()
         if _is_legacy:

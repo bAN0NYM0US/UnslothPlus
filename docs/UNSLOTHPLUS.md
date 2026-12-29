@@ -2,7 +2,9 @@
 
 This fork (branch `unslothplus`) is the Unsloth+ test-build
 tree: Unsloth Studio updated to the latest Strata engine, with Project Maya model
-support dispatched through Strata shape engines. It tracks `unslothai/unsloth`
+support dispatched through Strata shape engines, and the default llama.cpp engine
+enhanced with Avalon (a llama.cpp fork with GPU/RAM expert caching for MoE models).
+It tracks `unslothai/unsloth`
 `main` via the sync workflow; the `main` branch of this fork is kept identical to
 upstream so merges stay clean.
 
@@ -18,6 +20,15 @@ upstream so merges stay clean.
   (prepared pack beside the shards, or `UNSLOTHPLUS_GLM_PACK` /
   `UNSLOTHPLUS_MM3_PACK`). Text only: pictures, logprobs, logit_bias (MM3) and
   OpenAI-style penalties are refused with a 400 until translated.
+- **Avalon-enhanced default engine**: when a bundled Avalon `llama-server` is
+  present (`<studio root>/engines/avalon/`, or `UNSLOTHPLUS_AVALON_PATH`), the
+  default GGUF/llama.cpp engine prefers it over the stock runtime; explicit
+  custom-path pins (`LLAMA_SERVER_PATH`, `UNSLOTH_LLAMA_CPP_PATH`, the in-app
+  custom folder) still win, and `UNSLOTHPLUS_DISABLE_AVALON=1` opts out. Avalon
+  (upstream `freriadoc/Avalon`, monitored like Strata/Maya — no fork) keeps MoE
+  experts in a GPU cache grown from free VRAM plus a RAM tier, with hosted-MoE
+  CPU/GPU overlap and MTP speculation; it is built per-backend (ROCm/HIP here,
+  Metal on macOS later). This repo only routes to it.
 - **Fork-local IQ1 types (64/65/66)**: the IQ1_M test pack's experts use
   IQ1_XS/IQ1_XXS (and the fork also defines IQ1_XXXS). Support lives in the Strata
   patch `.unslothplus/patches/strata-unslothplus.patch` (quant table, CPU/GPU
