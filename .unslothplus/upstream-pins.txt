@@ -1,0 +1,6 @@
+# Upstream engine pins for the hybrid build (see .github/workflows/monitor-engines.yml).
+# The monitor compares these against Niko1221/Strata and mw00/project-maya HEADs;
+# when either moves, it rebuilds the hybrid engines and updates this file + the patch.
+STRATA_SHA=464a7bde8c67caf98a65a971fa8bc9856720941c
+STRATA_RELEASE=v0.2.44
+MAYA_SHA=db0d0a23bd89298e04249e95fef00c9a44aa09bc

@@ -1,0 +1,162 @@
+name: Monitor upstream engines + rebuild hybrid (UnslothPlus)
+
+# Watches Niko1221/Strata and mw00/project-maya. When either moves, rebuilds the
+# hybrid engines (upstream + .unslothplus/patches/strata-unslothplus.patch) in the
+# ROCm dev container, packages the q4_lite shape component + Maya binaries as a
+# workflow artifact, refreshes the patch + pins, and pushes that to unslothplus.
+# Forks: enable Actions in this fork for the schedule to run.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if upstream pins are unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor-engines
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      strata_sha: ${{ steps.check.outputs.strata_sha }}
+      maya_sha: ${{ steps.check.outputs.maya_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: unslothplus
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source .unslothplus/upstream-pins.txt
+          NEW_STRATA=$(gh api repos/Niko1221/Strata/commits/main --jq .sha)
+          NEW_MAYA=$(gh api repos/mw00/project-maya/commits/main --jq .sha)
+          echo "strata pin=$STRATA_SHA upstream=$NEW_STRATA"
+          echo "maya pin=$MAYA_SHA upstream=$NEW_MAYA"
+          echo "strata_sha=$NEW_STRATA" >> "$GITHUB_OUTPUT"
+          echo "maya_sha=$NEW_MAYA" >> "$GITHUB_OUTPUT"
+          if [ "$NEW_STRATA" = "$STRATA_SHA" ] && [ "$NEW_MAYA" = "$MAYA_SHA" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    container: rocm/dev-ubuntu-24.04:7.2.4-complete
+    env:
+      STRATA_SHA: ${{ needs.check.outputs.strata_sha }}
+      MAYA_SHA: ${{ needs.check.outputs.maya_sha }}
+    steps:
+      - name: Tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git ca-certificates cmake ninja-build ccache python3 python3-pip patchelf zstd
+      - uses: actions/checkout@v4
+        with:
+          ref: unslothplus
+          path: fork
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: Niko1221/Strata
+          ref: ${{ env.STRATA_SHA }}
+          path: strata
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: mw00/project-maya
+          ref: ${{ env.MAYA_SHA }}
+          path: maya
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Apply UnslothPlus Strata patch
+        run: |
+          cd strata
+          git apply --3way ../fork/.unslothplus/patches/strata-unslothplus.patch || {
+            echo "::error::Strata patch no longer applies cleanly to $STRATA_SHA. Refresh .unslothplus/patches/strata-unslothplus.patch by hand (see docs/UNSLOTHPLUS.md).";
+            exit 1;
+          }
+      - name: Build Strata engines (main + q4_lite, rx6000)
+        run: |
+          set -e
+          for geom in "" "q4_lite"; do
+            out="build${geom:+-q4lite}"
+            extra=""
+            [ -n "$geom" ] && extra="-DSTRATA_GEOMETRY=q4_lite -DSTRATA_NATIVE_EXPERTS=ON"
+            cmake -S strata/engine -B "strata/$out" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DSTRATA_ENABLE_HIP=ON -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_BUILD_TESTS=OFF \
+              -DCMAKE_HIP_ARCHITECTURES="gfx1030;gfx1031;gfx1032" \
+              -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
+              -DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm -DCMAKE_PREFIX_PATH=/opt/rocm \
+              -DSTRATA_PORTABLE=ON $extra
+            cmake --build "strata/$out" --target strata -j "$(nproc)"
+          done
+      - name: Package q4_lite shape component
+        run: |
+          set -e
+          REL=$(gh api repos/Niko1221/Strata/releases/tags/v0.2.44 --jq '.assets[] | select(.name | test("strata-q4-lite-.*-hip-rx6000")) | .browser_download_url' | head -1)
+          # Pin the release matching the patch base; falls back to the component libs already in the tree.
+          mkdir -p rel && curl -sL -o rel/q4lite.tar.gz "$REL" && tar -xzf rel/q4lite.tar.gz -C rel
+          RELDIR=$(find rel -name engine-component.json -printf '%h\n' | head -1)
+          BUILT_BINARY="$PWD/strata/build-q4lite/strata" RELEASE_DIR="$RELDIR" \
+          DEST_DIR="$PWD/out/q4_lite/0.1.97-linux-x86_64-hip-rx6000" VERSION=0.1.97 \
+          python3 fork/.unslothplus/package_component.py
+          mkdir -p out/bin
+          cp strata/build/strata out/bin/strata-main
+          cp strata/build-q4lite/strata out/bin/strata-q4lite
+      - name: Build Maya engines (HIP, gfx1030)
+        run: |
+          set -e
+          cd maya
+          LLAMA_COMMIT=$(grep -oE "LLAMA_CPP_COMMIT = \"[a-f0-9]+\"" setup.py | grep -oE "[a-f0-9]{40}")
+          curl -sL -o /tmp/llama.zip "https://github.com/ggml-org/llama.cpp/archive/${LLAMA_COMMIT}.zip"
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/llama.zip').extractall('third_party')"
+          mv third_party/llama.cpp-* third_party/llama.cpp
+          cmake -S . -B build-hip -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++ \
+            -DMAYA_ENABLE_HIP=ON -DMAYA_ENABLE_CUDA=OFF -DMAYA_PREFILL_MMQ=ON \
+            -DMAYA_NATIVE_EXPERTS=ON -DMAYA_BUILD_TESTS=OFF \
+            -DCMAKE_HIP_ARCHITECTURES=gfx1030 -DQ4_HIP_ARCHITECTURES=gfx1030 \
+            -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ -DCMAKE_PREFIX_PATH=/opt/rocm \
+            -DMAYA_GGML_DIR="$PWD/third_party/llama.cpp"
+          cmake --build build-hip -j "$(nproc)" --target \
+            maya maya-ds4 maya-mm3 maya-hy4 maya-ik2 maya-ling maya-nemochonk maya-qwen4moe maya-glm-helper
+          mkdir -p ../out/maya-bin
+          cp build-hip/maya build-hip/maya-* ../out/maya-bin/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload hybrid engine artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-engines-${{ env.STRATA_SHA }}-${{ env.MAYA_SHA }}
+          path: out/
+          retention-days: 30
+      - name: Refresh patch + pins, push to unslothplus
+        run: |
+          cd strata
+          git diff > ../fork/.unslothplus/patches/strata-unslothplus.patch
+          cd ..
+          sed -i "s/^STRATA_SHA=.*/STRATA_SHA=$STRATA_SHA/" fork/.unslothplus/upstream-pins.txt
+          sed -i "s/^MAYA_SHA=.*/MAYA_SHA=$MAYA_SHA/" fork/.unslothplus/upstream-pins.txt
+          cd fork
+          git config user.name "unslothplus-monitor"
+          git config user.email "monitor@users.noreply.github.com"
+          git add .unslothplus/patches/strata-unslothplus.patch .unslothplus/upstream-pins.txt
+          git commit -m "Monitor: refresh Strata patch + pins for upstream $STRATA_SHA / $MAYA_SHA" || true
+          git push origin unslothplus

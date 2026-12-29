@@ -20,10 +20,11 @@ upstream so merges stay clean.
   OpenAI-style penalties are refused with a 400 until translated.
 - **Fork-local IQ1 types (64/65/66)**: the benANONYMOUS IQ1_M pack's experts use
   IQ1_XS/IQ1_XXS (and the fork also defines IQ1_XXXS). Support lives in the Strata
-  engine fork (quant table, CPU/GPU kernels, grids), not here — see the Strata
-  fork's `unslothplus` branch. This repo only routes to it (shape component
-  `strata-q4-lite` 0.1.97, built locally).
-- **Pack-beside intake/launch** (terminal side, Strata fork): a prepared pack next
+  patch `.unslothplus/patches/strata-unslothplus.patch` (quant table, CPU/GPU
+  kernels, grids), applied to upstream Strata by the engine monitor workflow —
+  there is intentionally no Strata/Maya fork. This repo only routes to it (shape
+  component `strata-q4-lite` 0.1.97, built locally/​by the monitor).
+- **Pack-beside intake/launch** (terminal side, same patch): a prepared pack next
   to a qwen4exp trunk GGUF, and complete single-file qwen4exp GGUFs (pack prepared
   on the fly), launch as custom Qwen4 builds.
 - **Updates come from this fork**: `unsloth studio update` defaults to installing
@@ -55,6 +56,17 @@ merge re-applies the purge to newly added Windows files.
 `.unslothplus/resync.py`, smoke-compiles the patched files, and pushes.
 GitHub disables scheduled workflows in forks by default — enable Actions in the
 fork once. If upstream changes the patched engine files semantically and the
+
+## Engine monitor (Strata/Maya upstream)
+
+`.github/workflows/monitor-engines.yml` watches `Niko1221/Strata` and
+`mw00/project-maya` against `.unslothplus/upstream-pins.txt` (every 6 hours).
+When either moves it rebuilds the hybrid engines from upstream + the patch
+(ROCm dev container, rx6000 archs), packages the `strata-q4-lite` component and
+Maya binaries as a workflow artifact, refreshes the patch and pins, and pushes
+that commit here. A patch that no longer applies fails the workflow loudly —
+refresh `.unslothplus/patches/strata-unslothplus.patch` by hand (apply upstream
+changes to a Strata checkout, `git diff > patch`) and push. If upstream changes the patched engine files semantically and the
 merge conflicts, the workflow fails; resolve locally:
 
 ```sh
