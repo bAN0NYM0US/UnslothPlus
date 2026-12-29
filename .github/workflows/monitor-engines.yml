@@ -65,7 +65,10 @@ jobs:
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            git ca-certificates cmake ninja-build ccache python3 python3-pip patchelf zstd
+            git ca-certificates cmake ninja-build ccache python3 python3-pip patchelf zstd jq
+          GHVER=$(curl -s https://api.github.com/repos/cli/cli/releases/latest | jq -r .tag_name | tr -d v)
+          curl -sL -o /tmp/gh.tar.gz "https://github.com/cli/cli/releases/download/v${GHVER}/gh_${GHVER}_linux_amd64.tar.gz"
+          tar -xzf /tmp/gh.tar.gz -C /tmp && install -m755 "/tmp/gh_${GHVER}_linux_amd64/bin/gh" /usr/local/bin/gh
       - uses: actions/checkout@v4
         with:
           ref: unslothplus
@@ -147,6 +150,21 @@ jobs:
           name: hybrid-engines-${{ env.STRATA_SHA }}-${{ env.MAYA_SHA }}
           path: out/
           retention-days: 30
+      - name: Publish hybrid engine release (for AppImage rebuilds)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          SHORT_S=$(echo "$STRATA_SHA" | cut -c1-7); SHORT_M=$(echo "$MAYA_SHA" | cut -c1-7)
+          TAG="hybrid-engines-$SHORT_S-$SHORT_M"
+          tar -cf - -C out . | zstd -T0 -3 -q -f -o "hybrid-engines-$SHORT_S-$SHORT_M.tar.zst"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "hybrid-engines-$SHORT_S-$SHORT_M.tar.zst" --clobber
+          else
+            gh release create "$TAG" "hybrid-engines-$SHORT_S-$SHORT_M.tar.zst" \
+              --title "Hybrid engines (Strata $SHORT_S + Maya $SHORT_M)" \
+              --notes "Built by monitor-engines from upstream Strata/Maya + .unslothplus/patches/strata-unslothplus.patch. Contains the q4_lite shape component and Maya binaries; build_appimage.sh applies this bundle via HYBRID_ENGINES_TAR."
+          fi
       - name: Refresh patch + pins, push to unslothplus
         run: |
           cd strata
