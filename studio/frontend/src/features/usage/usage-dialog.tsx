@@ -55,8 +55,10 @@ const RANGES: { days: UsageRangeDays; label: string }[] = [
 ];
 
 const CHART_CONFIG = {
-  saved_usd: { label: "Saved (local)", color: "#10b981" },
-  spent_usd: { label: "Spent (cloud)", color: "#f43f5e" },
+  // Local/saved uses the stock Unsloth teal (--primary #17b88b); cloud/spent
+  // uses a darker shade of the same teal so the pair stays in the app palette.
+  saved_usd: { label: "Saved (local)", color: "#17b88b" },
+  spent_usd: { label: "Spent (cloud)", color: "#0e6b52" },
 } satisfies ChartConfig;
 
 function KindBadge({ kind }: { kind: UsageKind }): ReactElement {
@@ -66,7 +68,7 @@ function KindBadge({ kind }: { kind: UsageKind }): ReactElement {
         "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
         kind === "local"
           ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-          : "bg-rose-500/15 text-rose-600 dark:text-rose-400",
+          : "bg-teal-700/15 text-teal-700 dark:text-teal-400",
       )}
     >
       <HugeiconsIcon
@@ -99,7 +101,7 @@ function StatCard({
         className={cn(
           "mt-1 text-2xl font-semibold tabular-nums",
           accent === "saved" && "text-emerald-600 dark:text-emerald-400",
-          accent === "spent" && "text-rose-600 dark:text-rose-400",
+          accent === "spent" && "text-teal-700 dark:text-teal-400",
         )}
       >
         {value}

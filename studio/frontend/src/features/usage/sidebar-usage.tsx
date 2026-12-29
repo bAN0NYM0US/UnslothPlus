@@ -51,7 +51,7 @@ export function SidebarUsage(): ReactElement {
         Saved {formatUSD(saved)}
       </span>
       <span className="text-muted-foreground"> · </span>
-      <span className="text-rose-600 dark:text-rose-400">
+      <span className="text-teal-700 dark:text-teal-400">
         Spent {formatUSD(spent)}
       </span>
     </>
@@ -60,7 +60,7 @@ export function SidebarUsage(): ReactElement {
       Saved {formatUSD(saved)}
     </span>
   ) : spent > 0 ? (
-    <span className="text-rose-600 dark:text-rose-400">
+    <span className="text-teal-700 dark:text-teal-400">
       Spent {formatUSD(spent)}
     </span>
   ) : (
@@ -82,7 +82,7 @@ export function SidebarUsage(): ReactElement {
     : saved > 0 && saved >= spent
       ? "bg-emerald-500"
       : spent > 0
-        ? "bg-rose-500"
+        ? "bg-teal-700"
         : "bg-muted-foreground/50";
 
   return (
