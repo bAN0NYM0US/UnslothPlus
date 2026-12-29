@@ -7,6 +7,14 @@ Unsloth is the first desktop app to run and train models.
 </h3>
 
 <p align="center">
+  <a href="https://github.com/unslothai/unsloth"><img alt="Based on Unsloth" src="https://img.shields.io/badge/Based_on-Unsloth-222222?style=for-the-badge" /></a>
+  <a href="https://github.com/Niko1221/Strata"><img alt="Engine by Strata" src="https://img.shields.io/badge/Engine-Strata-0ab887?style=for-the-badge" /></a>
+  <a href="https://github.com/mw00/project-maya"><img alt="Models by Project Maya" src="https://img.shields.io/badge/Models-Project_Maya-5b5bd6?style=for-the-badge" /></a>
+  <a href="https://openrouter.ai"><img alt="Powered by OpenRouter" src="https://img.shields.io/badge/Powered_by-OpenRouter-6467F2?style=for-the-badge" /></a>
+</p>
+<p align="center"><i>Unsloth+ is an independent fork. Credit: <a href="https://github.com/unslothai/unsloth">Unsloth</a> (base app), <a href="https://github.com/Niko1221/Strata">Strata</a> (engine), <a href="https://github.com/mw00/project-maya">Project Maya</a> (model support), <a href="https://openrouter.ai">OpenRouter</a>.</i></p>
+
+<p align="center">
   <a href="#-features">Features</a> •
   <a href="#-get-started">Quickstart</a> •
   <a href="#-free-notebooks">Notebooks</a> •
