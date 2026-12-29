@@ -34,7 +34,7 @@ const desktopUpdatePercent = (
 
 const REAL_UPDATE = [
   "",
-  "  🦥 Unsloth Studio Setup",
+  "  🦥 Unsloth+ Studio Setup",
   "  frontend       bundled (Tauri)",
   "  node           v24.14.0 | npm 11.9.0 (system)",
   "                 unsloth 2026.12.14 -> 2026.12.15 available, updating...",
@@ -42,7 +42,7 @@ const REAL_UPDATE = [
   "  deps           [==========----------]  9/18  anyio check         ",
   "  deps           [====================] 18/18  finalizing          ",
   "  setup          the update changed setup or its Node pin; finishing with the new version",
-  "  🦥 Unsloth Studio Setup",
+  "  🦥 Unsloth+ Studio Setup",
   "  node           v24.14.0 | npm 11.9.0 (system)",
   "  python         dependencies up to date",
   "  transformers   5.15.1 sidecar current",
@@ -54,7 +54,7 @@ const REAL_UPDATE = [
   "  whisper.cpp    prebuilt installed",
   "Downloading audio-metal.tar.gz:  51.7% (16.0 MiB/31.0 MiB) at 2.3 MiB/s",
   "  audio.cpp      prebuilt installed",
-  "  Unsloth Studio Installed",
+  "  Unsloth+ Studio Installed",
 ];
 
 test("one bar covers the whole update and never moves back", () => {

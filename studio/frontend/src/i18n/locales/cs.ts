@@ -1459,7 +1459,7 @@ export const cs = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Nabídka účtu: {name}",
     updateAvailable: "K dispozici je aktualizace",
     resize: {
@@ -4078,7 +4078,7 @@ export const cs = {
         refreshRate: "Obnovovací frekvence",
         refreshRateDescription: "Jak často plovoucí monitor čte využití paměti a GPU, když je otevřený.",
         refreshEvery: "Každých {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Ostatní aplikace",
         otherInUse: "Ostatní využití",
         freeLabel: "Volné",
@@ -5529,7 +5529,7 @@ export const cs = {
       reportIssue: "Nahlásit problém",
       license: {
         sectionTitle: "Licence",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Open source pod licencí GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9703,7 +9703,7 @@ export const cs = {
     },
     sections: {
       recommended: "Doporučené",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Další modely",
       npu: "NPU",
       exported: "Exportované",

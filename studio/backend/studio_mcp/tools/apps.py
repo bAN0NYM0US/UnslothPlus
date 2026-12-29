@@ -32,7 +32,7 @@ async def any_shared() -> bool:
 async def find_app_tools(
     query: Optional[str] = None, limit: Annotated[int, Field(ge = 1, le = 10)] = 5
 ) -> AppTools:
-    """Find tools of the apps connected in Unsloth Studio and shared with agents, such as Slack, GitHub or Notion. Unsloth Studio is already signed in to them, so no key or other MCP server is needed. ``query`` is keywords for the action, or a tool's name; leave it out to see which apps are shared and what their tools are called. Each match carries the ``app_id``, ``tool`` and ``input_schema`` to call use_app_tool with. A tool with ``needs_permission`` is refused until the user sets it to Allow on the app's page in Unsloth Studio."""
+    """Find tools of the apps connected in Unsloth+ Studio and shared with agents, such as Slack, GitHub or Notion. Unsloth+ Studio is already signed in to them, so no key or other MCP server is needed. ``query`` is keywords for the action, or a tool's name; leave it out to see which apps are shared and what their tools are called. Each match carries the ``app_id``, ``tool`` and ``input_schema`` to call use_app_tool with. A tool with ``needs_permission`` is refused until the user sets it to Allow on the app's page in Unsloth+ Studio."""
     return AppTools(
         **await route_json("GET", f"{ROUTE}/tools", params = present(query = query, limit = limit))
     )

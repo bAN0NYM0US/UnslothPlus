@@ -279,7 +279,7 @@ test("a non-breaking space answers to the space key", () => {
     el("DIV", [el("P", [text(`Unsloth${nbsp}Studio`)])]),
   );
   assert.equal(findMatches(index, "unsloth studio").length, 1);
-  assert.equal(index.text.length, "Unsloth Studio".length);
+  assert.equal(index.text.length, "Unsloth+ Studio".length);
   assert.equal(index.text.includes(nbsp), false);
 });
 

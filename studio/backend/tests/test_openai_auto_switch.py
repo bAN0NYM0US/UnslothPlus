@@ -13832,7 +13832,7 @@ def test_speech_switch_admission(monkeypatch, audio_type, context, text, instruc
     "workflow, speech_type, workflows, admitted, message",
     [
         ("separate", None, ["separate"], True, None),
-        ("separate", None, [], False, "Split song (separate). Unsloth Studio has no Audio page"),
+        ("separate", None, [], False, "Split song (separate). Unsloth+ Studio has no Audio page"),
         ("clone", "audiocpp_tts", ["speak"], False, "Copied voice (clone). It runs on Speech"),
         ("clone", "audiocpp_tts", ["speak", "clone"], True, None),
     ],
@@ -14185,7 +14185,7 @@ def test_chat_withheld_model_does_not_send_the_caller_to_load_it(monkeypatch):
     status, detail = _chat_error(_chat_request(model = "org/custom-code"))
     assert status == 404
     assert "cannot serve it here" in detail
-    assert "Unsloth Studio" not in detail
+    assert "Unsloth+ Studio" not in detail
 
 
 def test_preset_reasoning_budget_rejects_booleans():

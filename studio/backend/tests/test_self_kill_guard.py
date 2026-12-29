@@ -220,7 +220,7 @@ def test_terminal_refuses_in_every_mode(_no_spawn, disable_sandbox):
     out = tools._bash_exec(
         "taskkill //F //IM python.exe", None, 30, "self-kill", disable_sandbox = disable_sandbox
     )
-    assert out.startswith("Blocked: this command would also stop Unsloth Studio itself")
+    assert out.startswith("Blocked: this command would also stop Unsloth+ Studio itself")
     assert f"PID {os.getpid()}" in out
 
 
@@ -228,4 +228,4 @@ def test_terminal_refuses_in_every_mode(_no_spawn, disable_sandbox):
 def test_python_tool_refuses_in_every_mode(_no_spawn, disable_sandbox):
     code = 'import subprocess\nsubprocess.run(["taskkill", "/F", "/IM", "python.exe"])'
     out = tools._python_exec(code, None, 30, "self-kill", disable_sandbox = disable_sandbox)
-    assert out.startswith("Blocked: this command would also stop Unsloth Studio itself")
+    assert out.startswith("Blocked: this command would also stop Unsloth+ Studio itself")

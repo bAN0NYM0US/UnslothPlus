@@ -249,7 +249,7 @@ def _project_silent_roots() -> "tuple[str, ...]":
     roots = [
         os.path.expanduser(override)
         if override
-        else str(documents_root() / "Unsloth Studio" / "Projects")
+        else str(documents_root() / "Unsloth+ Studio" / "Projects")
     ]
     if not _studio_db_exists():
         return tuple(roots)

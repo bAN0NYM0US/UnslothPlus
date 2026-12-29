@@ -940,7 +940,7 @@ def _refuse_without_generate(model, model_name: str) -> None:
     if not callable(getattr(model, "generate", None)):
         raise ValueError(
             f"{model_name} loads as {type(model).__name__}, which cannot generate text. "
-            "Unsloth Studio has no chat path for this architecture yet."
+            "Unsloth+ Studio has no chat path for this architecture yet."
         )
 
 

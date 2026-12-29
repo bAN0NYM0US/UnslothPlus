@@ -92,7 +92,7 @@ def _expand(
             if name in env:
                 return env[name]
             if default is None:
-                raise _Unresolved(f"${{{name}}} is not set where Unsloth Studio runs.")
+                raise _Unresolved(f"${{{name}}} is not set where Unsloth+ Studio runs.")
             return default
 
         value = _ENV_REFERENCE.sub(fill, value)

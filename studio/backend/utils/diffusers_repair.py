@@ -170,11 +170,11 @@ class InstallInterrupted(RuntimeError):
 
 PEER_INSTALL_MESSAGE = (
     "Another Unsloth install or update is still changing this environment after "
-    f"{_REPAIR_TIMEOUT_S}s. Start Unsloth Studio again once it has finished."
+    f"{_REPAIR_TIMEOUT_S}s. Start Unsloth+ Studio again once it has finished."
 )
 INTERRUPTED_MESSAGE = (
     "Installing the pinned Diffusers build was stopped part way, so this environment may be "
-    "half updated. Start Unsloth Studio again to finish it, or run `unsloth studio update`."
+    "half updated. Start Unsloth+ Studio again to finish it, or run `unsloth studio update`."
 )
 
 

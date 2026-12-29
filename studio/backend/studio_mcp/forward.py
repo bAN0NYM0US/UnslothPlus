@@ -42,10 +42,10 @@ def _has_dot_segment(path: str) -> bool:
 
 def checked_path(url: httpx.URL, raw_path: Optional[str] = None) -> str:
     if raw_path is not None and _has_dot_segment(unquote(urlsplit(raw_path).path)):
-        raise RuntimeError(f"Unsloth Studio MCP does not forward to {raw_path!r}")
+        raise RuntimeError(f"Unsloth+ Studio MCP does not forward to {raw_path!r}")
     path = url.path
     if not path.startswith(ALLOWED_PREFIXES) or _has_dot_segment(path):
-        raise RuntimeError(f"Unsloth Studio MCP does not forward to {path!r}")
+        raise RuntimeError(f"Unsloth+ Studio MCP does not forward to {path!r}")
     return path
 
 

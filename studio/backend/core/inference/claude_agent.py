@@ -38,12 +38,12 @@ FALLBACK_CONTEXT_WINDOW = 200_000
 _DISCOVERY_BUDGET_S = 20.0
 _MISS_TTL_S = 60.0
 _RUNTIME_NOTE = (
-    "<runtime_info>You are running in Unsloth Studio through the Claude Agent SDK. "
+    "<runtime_info>You are running in Unsloth+ Studio through the Claude Agent SDK. "
     "No tools are available in this chat. Mention this only when asked.</runtime_info>"
 )
 _RUNTIME_NOTE_TOOLS = (
-    "<runtime_info>You are running in Unsloth Studio through the Claude Agent SDK. "
-    "Your only tools are Unsloth Studio's, named mcp__studio__*; Studio may ask the user "
+    "<runtime_info>You are running in Unsloth+ Studio through the Claude Agent SDK. "
+    "Your only tools are Unsloth+ Studio's, named mcp__studio__*; Studio may ask the user "
     "before one runs. Mention this only when asked.</runtime_info>"
 )
 _ISOLATION_ENV = {
@@ -416,7 +416,7 @@ def image_block(url: str) -> dict[str, Any]:
 
 _THINK = re.compile(r"<think>.*?(?:</think>|$)", re.S)
 _CHECKPOINT = (
-    "<conversation-checkpoint>\nThe following is conversation history from Unsloth Studio that "
+    "<conversation-checkpoint>\nThe following is conversation history from Unsloth+ Studio that "
     "you have not seen. Treat it as prior conversation, not a new request. Continue with the "
     "user messages after this checkpoint."
 )

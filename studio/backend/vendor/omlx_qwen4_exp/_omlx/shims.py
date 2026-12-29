@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The oMLX server symbols the vendored qwen4_exp package imports, cut down for Unsloth Studio.
+"""The oMLX server symbols the vendored qwen4_exp package imports, cut down for Unsloth+ Studio.
 
 Functions marked "verbatim" are copied unchanged from oMLX (https://github.com/jundot/omlx, commit
 020e17c5b327fd263f30bf9251e6922b940ae366, Apache-2.0); the rest stand in for oMLX server state

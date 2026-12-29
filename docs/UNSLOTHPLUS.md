@@ -1,0 +1,76 @@
+# UnslothPlus fork — scope and sync
+
+This fork (`bAN0NYM0US/unsloth`, branch `unslothplus`) is the Unsloth+ test-build
+tree: Unsloth Studio updated to the latest Strata engine, with Project Maya model
+support dispatched through Strata shape engines. It tracks `unslothai/unsloth`
+`main` via the sync workflow; the `main` branch of this fork is kept identical to
+upstream so merges stay clean.
+
+## What differs from upstream
+
+- **Strata engine updated**: `Strata.version` 0.2.28 → 0.2.44 in
+  `studio/backend/core/inference/engine_strata.py` (installer hash re-pinned;
+  `UNSLOTHPLUS_STRATA_FEED` env override for a local feed file).
+- **Managed Maya engine**: `engine_maya.py` rewritten — Maya is no longer
+  attach-only. GLM-5.3/Flash and MiniMax-M3.1 packs are served through Strata's
+  server (`serve/glm_kind.py` / `mm3_kind.py` in the Strata terminal) from the
+  `maya` / `maya-mm3` shape components; the backend generates the run config
+  (prepared pack beside the shards, or `UNSLOTHPLUS_GLM_PACK` /
+  `UNSLOTHPLUS_MM3_PACK`). Text only: pictures, logprobs, logit_bias (MM3) and
+  OpenAI-style penalties are refused with a 400 until translated.
+- **Fork-local IQ1 types (64/65/66)**: the benANONYMOUS IQ1_M pack's experts use
+  IQ1_XS/IQ1_XXS (and the fork also defines IQ1_XXXS). Support lives in the Strata
+  engine fork (quant table, CPU/GPU kernels, grids), not here — see the Strata
+  fork's `unslothplus` branch. This repo only routes to it (shape component
+  `strata-q4-lite` 0.1.97, built locally).
+- **Pack-beside intake/launch** (terminal side, Strata fork): a prepared pack next
+  to a qwen4exp trunk GGUF, and complete single-file qwen4exp GGUFs (pack prepared
+  on the fly), launch as custom Qwen4 builds.
+- **Updates come from this fork**: `unsloth studio update` defaults to installing
+  from the local checkout when run from one (VCS/local installs also skip the
+  PyPI version check in `utils/update_status.py`). The desktop updater
+  workflows already publish to `github.repository` — i.e. this fork.
+
+## Branding
+
+User-facing strings say **Unsloth+** ("Unsloth+ Studio", "Unsloth+ UI Backend",
+page title, i18n product names). Internal identifiers deliberately keep the
+`unsloth` name — the Python package, `unsloth_cli`, `UNSLOTH_*` env vars and
+`~/.unsloth` paths are functional contracts (imports, data dirs) and renaming
+them would break installs and existing user data.
+
+## Platforms: Linux and macOS only
+
+Windows installers/scripts (`*.ps1`, `*.bat`), Windows-only tests, Tauri Windows
+assets and Windows CI jobs are removed. Some Windows code paths remain as inert
+branches/shims in the backend (they never execute on Linux/macOS and removing them
+blind would risk the supported platforms); the Strata engine entry now refuses
+non-Linux/macOS systems. Re-running `.unslothplus/resync.py` after an upstream
+merge re-applies the purge to newly added Windows files.
+
+## Keeping in sync with upstream
+
+`.github/workflows/sync-upstream.yml` (daily cron + manual dispatch) merges
+`upstream/main` into `unslothplus`, re-applies branding/purge via
+`.unslothplus/resync.py`, smoke-compiles the patched files, and pushes.
+GitHub disables scheduled workflows in forks by default — enable Actions in the
+fork once. If upstream changes the patched engine files semantically and the
+merge conflicts, the workflow fails; resolve locally:
+
+```sh
+git fetch upstream
+git merge upstream/main        # resolve conflicts in engine_strata.py / engine_maya.py
+python3 .unslothplus/resync.py
+python3 -m py_compile studio/backend/core/inference/engine_strata.py \
+                      studio/backend/core/inference/engine_maya.py
+git push origin unslothplus
+```
+
+## Test build (AppImage)
+
+Built outside this repo (UnslothPlus project): the patched backend + hybrid
+Strata env (terminal 0.1.96, release components, locally built engines incl.
+`strata-q4-lite` 0.1.97 with IQ1_XS/XXS support, Maya shape components) packaged
+as an AppImage that extracts side-by-side and launches with
+`UNSLOTH_STUDIO_HOME` pointing at its own tree. The installed Unsloth is never
+modified by it.

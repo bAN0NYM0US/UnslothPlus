@@ -232,7 +232,7 @@ def test_a_disabled_timeout_drops_the_shutdown_note(tmp_path: Path, value: str):
     auth.mkdir()
     (auth / ".bootstrap_password").write_bytes(b"abc\n")
     res = _run(tmp_path, env = {"UNSLOTH_STUDIO_BOOTSTRAP_TIMEOUT": value})
-    assert "Unsloth Studio login -> username: unsloth   password: abc\n" in res.stdout, repr(
+    assert "Unsloth+ Studio login -> username: unsloth   password: abc\n" in res.stdout, repr(
         res.stdout
     )
     assert "change it on first sign-in" not in res.stdout
@@ -471,7 +471,7 @@ def test_no_file_means_no_initial_password(tmp_path: Path):
 def _launcher_banner_block() -> str:
     source = LAUNCH.read_text(encoding = "utf-8")
     start = source.index("INITIAL_FILE=")
-    end = source.index('echo "Unsloth Studio  ->', start)
+    end = source.index('echo "Unsloth+ Studio  ->', start)
     return source[start:end]
 
 

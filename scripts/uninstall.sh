@@ -1,14 +1,14 @@
 #!/usr/bin/env sh
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
-# Unsloth Studio uninstaller (macOS / Linux / WSL). Run --help for details.
+# Unsloth+ Studio uninstaller (macOS / Linux / WSL). Run --help for details.
 # Usage: curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh
 
 set -e
 
 _usage() {
     cat <<'EOF'
-Unsloth Studio uninstaller (macOS / Linux / WSL).
+Unsloth+ Studio uninstaller (macOS / Linux / WSL).
 
 Usage:
   curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh | sh
@@ -23,7 +23,7 @@ Never pipe to `sh -h` expecting help. Neither form prints this message: where
 so the shell consumes it and the script uninstalls with no arguments; where it
 is not (dash, busybox sh) the shell exits with "Illegal option -h".
 
-Stops running Unsloth Studio servers, then removes the install dir, launcher
+Stops running Unsloth+ Studio servers, then removes the install dir, launcher
 data dir, CLI shim, desktop shortcut, macOS .app bundle and Launch Services
 entry. In a default-mode install it also removes the shared prebuilts that sit
 beside the install dir: ~/.unsloth/{llama.cpp,.backend-cache,node,whisper.cpp,audio.cpp,.cache}.
@@ -155,7 +155,7 @@ _pkill_studio() {
     if ! command -v pkill >/dev/null 2>&1; then
         # No procps: a live app re-creates the profile after the delete.
         if _studio_app_running; then
-            echo "  pkill not found and Unsloth Studio is running; close it and re-run" >&2
+            echo "  pkill not found and Unsloth+ Studio is running; close it and re-run" >&2
             _set_marker "$_REMOVE_FAILED_FLAG"
         fi
         return 0
@@ -683,7 +683,7 @@ _unsloth_uninstall_main() {
     }
     _remove_launchd_user_agent
 
-    echo "Stopping any running Unsloth Studio servers..."
+    echo "Stopping any running Unsloth+ Studio servers..."
     _pkill_studio
 
     echo "Removing data and install directories..."
@@ -706,7 +706,7 @@ _unsloth_uninstall_main() {
         [ -n "$_crf_canon" ] || _crf_canon="$_custom_root"
         _crf_master="$_MASTER_ROOT_SAVED"
         if [ -n "$_crf_master" ] && [ "$_crf_canon" = "$_crf_master" ]; then
-            echo "  keeping $_custom_root: UNSLOTH_HOME and the Unsloth Studio root name the same" >&2
+            echo "  keeping $_custom_root: UNSLOTH_HOME and the Unsloth+ Studio root name the same" >&2
             echo "  directory, so removing it would take whatever else you keep there." >&2
             echo "  Delete it by hand once you have checked what is in it." >&2
             _set_marker "$_REMOVE_FAILED_FLAG"
@@ -849,7 +849,7 @@ _unsloth_uninstall_main() {
     _remove_cli_shim
 
     echo "Removing desktop shortcut and launcher lock..."
-    _desktop_link="$HOME/Desktop/Unsloth Studio"
+    _desktop_link="$HOME/Desktop/Unsloth+ Studio"
     if [ -L "$_desktop_link" ] || [ ! -e "$_desktop_link" ]; then
         _remove_path "$_desktop_link"
     else
@@ -864,10 +864,10 @@ _unsloth_uninstall_main() {
     case "$_os" in
         Darwin)
             echo "Removing macOS .app bundle and Launch Services entry..."
-            _remove_path "$HOME/Applications/Unsloth Studio.app"
+            _remove_path "$HOME/Applications/Unsloth+ Studio.app"
             _lsr="/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister"
             if [ -x "$_lsr" ]; then
-                "$_lsr" -u "$HOME/Applications/Unsloth Studio.app" 2>/dev/null || true
+                "$_lsr" -u "$HOME/Applications/Unsloth+ Studio.app" 2>/dev/null || true
             fi
             # While the packaged app is installed, do not reset its WebView data.
             _bid="ai.unsloth.studio"
@@ -910,7 +910,7 @@ _unsloth_uninstall_main() {
                         $ws = New-Object -ComObject WScript.Shell;
                         foreach ($d in $dirs) {
                             if (-not $d -or -not (Test-Path -LiteralPath $d)) { continue }
-                            Get-ChildItem -LiteralPath $d -Filter "Unsloth Studio*.lnk" -ErrorAction SilentlyContinue | ForEach-Object {
+                            Get-ChildItem -LiteralPath $d -Filter "Unsloth+ Studio*.lnk" -ErrorAction SilentlyContinue | ForEach-Object {
                                 try {
                                     $sc = $ws.CreateShortcut($_.FullName);
                                     if ("$($sc.TargetPath) $($sc.Arguments)" -notmatch "wsl\.exe") { return }
@@ -918,7 +918,7 @@ _unsloth_uninstall_main() {
                                     # name for this distro or its -d "<distro>" argument
                                     # so launchers for other distros are not removed.
                                     if ($distro) {
-                                        $nameMatch = ($_.Name -eq "Unsloth Studio (WSL - $distro).lnk");
+                                        $nameMatch = ($_.Name -eq "Unsloth+ Studio (WSL - $distro).lnk");
                                         $argMatch  = ($sc.Arguments -match ("-d\s+`"?" + [regex]::Escape($distro) + "`"?"));
                                         if (-not ($nameMatch -or $argMatch)) { return }
                                     }
@@ -931,12 +931,12 @@ _unsloth_uninstall_main() {
                         $iconInUse = $false;
                         foreach ($d in $dirs) {
                             if (-not $d -or -not (Test-Path -LiteralPath $d)) { continue }
-                            if (Get-ChildItem -LiteralPath $d -Filter "Unsloth Studio*.lnk" -ErrorAction SilentlyContinue) { $iconInUse = $true; break }
+                            if (Get-ChildItem -LiteralPath $d -Filter "Unsloth+ Studio*.lnk" -ErrorAction SilentlyContinue) { $iconInUse = $true; break }
                         }
                         # Guard LOCALAPPDATA: empty on a service/SYSTEM account makes
                         # Join-Path throw, aborting the icon cleanup (mirror uninstall.ps1).
                         if (-not [string]::IsNullOrWhiteSpace($env:LOCALAPPDATA)) {
-                            $iconDir = Join-Path $env:LOCALAPPDATA "Unsloth Studio";
+                            $iconDir = Join-Path $env:LOCALAPPDATA "Unsloth+ Studio";
                             $ico = Join-Path $iconDir "unsloth.ico";
                             if ((-not $iconInUse) -and (Test-Path -LiteralPath $ico)) { Remove-Item -LiteralPath $ico -Force -ErrorAction SilentlyContinue }
                             if ((Test-Path -LiteralPath $iconDir) -and -not (Get-ChildItem -LiteralPath $iconDir -Force -ErrorAction SilentlyContinue)) { Remove-Item -LiteralPath $iconDir -Recurse -Force -ErrorAction SilentlyContinue }
@@ -945,7 +945,7 @@ _unsloth_uninstall_main() {
                 # Reciprocal of uninstall.ps1's _RemoveDataDirKeepingWslIcon.
                 _drop_shared_icon_if_unused() {
                     _du="$1"
-                    _icodir="$_du/AppData/Local/Unsloth Studio"
+                    _icodir="$_du/AppData/Local/Unsloth+ Studio"
                     _icon_in_use=0
                     for _sd in \
                         "$_du/Desktop" \
@@ -953,7 +953,7 @@ _unsloth_uninstall_main() {
                         "$_du"/OneDrive*/Desktop \
                         "$_du/AppData/Roaming/Microsoft/Windows/Start Menu/Programs"; do
                         [ -d "$_sd" ] || continue
-                        for _any in "$_sd"/"Unsloth Studio"*.lnk; do
+                        for _any in "$_sd"/"Unsloth+ Studio"*.lnk; do
                             [ -e "$_any" ] && { _icon_in_use=1; break; }
                         done
                         [ "$_icon_in_use" = "1" ] && break
@@ -975,10 +975,10 @@ _unsloth_uninstall_main() {
                                 "$_udir/AppData/Roaming/Microsoft/Windows/Start Menu/Programs"; do
                                 [ -d "$_scdir" ] || continue
                                 if [ -n "$_wsl_distro" ]; then
-                                    _lnk="$_scdir/Unsloth Studio (WSL - ${_wsl_distro}).lnk"
+                                    _lnk="$_scdir/Unsloth+ Studio (WSL - ${_wsl_distro}).lnk"
                                     [ -e "$_lnk" ] && rm -f "$_lnk" 2>/dev/null && echo "  removed: $_lnk" || true
                                 else
-                                    for _lnk in "$_scdir"/"Unsloth Studio (WSL"*.lnk; do
+                                    for _lnk in "$_scdir"/"Unsloth+ Studio (WSL"*.lnk; do
                                         [ -e "$_lnk" ] && rm -f "$_lnk" 2>/dev/null && echo "  removed: $_lnk" || true
                                     done
                                 fi
@@ -1035,7 +1035,7 @@ _unsloth_uninstall_main() {
     esac
 
     echo ""
-    echo "Unsloth Studio uninstalled."
+    echo "Unsloth+ Studio uninstalled."
     if _markers_unavailable || _marker_set "$_REMOVE_FAILED_FLAG"; then
         echo "Note: some paths could not be removed (see 'could not remove:' above), so the"
         echo "      signed-in session and local chat history may still be on disk. Remove"
@@ -1066,7 +1066,7 @@ _unsloth_uninstall_main() {
     _uv_print_leftover_notes
     if [ -z "${UNSLOTH_STUDIO_HOME:-}" ] && [ -z "${STUDIO_HOME:-}" ]; then
         echo ""
-        echo "If you installed Unsloth Studio with UNSLOTH_STUDIO_HOME or STUDIO_HOME"
+        echo "If you installed Unsloth+ Studio with UNSLOTH_STUDIO_HOME or STUDIO_HOME"
         echo "pointing at a custom directory, re-run this script with the same variable"
         echo "set to also remove that install tree, e.g.:"
         echo "  UNSLOTH_STUDIO_HOME=/your/path sh -c \"\$(curl -fsSL https://raw.githubusercontent.com/unslothai/unsloth/main/scripts/uninstall.sh)\""

@@ -673,8 +673,8 @@ def test_the_lane_never_installs_in_env_override_mode() -> None:
 
 def test_a_desktop_and_a_start_menu_shortcut_stay_separate() -> None:
     both = [
-        {"name": "Unsloth Studio.lnk", "root": "Desktop", "targetPath": "p", "arguments": "a"},
-        {"name": "Unsloth Studio.lnk", "root": "Programs", "targetPath": "p", "arguments": "a"},
+        {"name": "Unsloth+ Studio.lnk", "root": "Desktop", "targetPath": "p", "arguments": "a"},
+        {"name": "Unsloth+ Studio.lnk", "root": "Programs", "targetPath": "p", "arguments": "a"},
     ]
     desktop_only = [both[0]]
 
@@ -796,7 +796,7 @@ def test_a_shortcut_description_change_is_a_difference() -> None:
         return [
             {
                 "root": "desktop",
-                "name": "Unsloth Studio.lnk",
+                "name": "Unsloth+ Studio.lnk",
                 "targetPath": "C:\\ps.exe",
                 "arguments": "-File x",
                 "workingDirectory": "C:\\",
@@ -807,11 +807,11 @@ def test_a_shortcut_description_change_is_a_difference() -> None:
         ]
 
     same = cmp.Verdict()
-    cmp.compare_shortcuts(side("Launch Unsloth Studio"), side("Launch Unsloth Studio"), same)
+    cmp.compare_shortcuts(side("Launch Unsloth+ Studio"), side("Launch Unsloth+ Studio"), same)
     assert not same.differences, same.differences
 
     verdict = cmp.Verdict()
-    cmp.compare_shortcuts(side("Launch Unsloth Studio"), side("Start Unsloth"), verdict)
+    cmp.compare_shortcuts(side("Launch Unsloth+ Studio"), side("Start Unsloth"), verdict)
     assert verdict.differences, "a changed shortcut description was reported as no change"
     assert any("description" in row for row in verdict.differences), verdict.differences
 
@@ -884,8 +884,8 @@ def test_two_roots_with_the_same_leaf_name_stay_distinct() -> None:
     )
 
     assert cmp._shortcut_key(
-        {"name": "Unsloth Studio.lnk", "root": "UserDesktop"}
-    ) != cmp._shortcut_key({"name": "Unsloth Studio.lnk", "root": "CommonDesktop"})
+        {"name": "Unsloth+ Studio.lnk", "root": "UserDesktop"}
+    ) != cmp._shortcut_key({"name": "Unsloth+ Studio.lnk", "root": "CommonDesktop"})
 
 
 def test_every_collected_contract_is_one_the_windows_installer_writes() -> None:
@@ -1149,7 +1149,7 @@ def test_a_shortcut_the_second_run_deletes_is_recorded(tmp_path: Path) -> None:
                 "studioHome": str(tmp_path / "home"),
                 "files": {},
                 "shortcutWrites": {
-                    "UserDesktop/Unsloth Studio.lnk": "2026-01-01T00:00:00.0000000Z"
+                    "UserDesktop/Unsloth+ Studio.lnk": "2026-01-01T00:00:00.0000000Z"
                 },
                 "installId": None,
                 "embeddedId": None,
@@ -1407,10 +1407,10 @@ def test_an_empty_shortcut_object_is_void_not_one_compared(tmp_path: Path) -> No
 
 def test_a_shortcut_with_a_name_but_no_launch_contract_is_void(tmp_path: Path) -> None:
     base = _write(
-        tmp_path / "base", shortcuts = [{"name": "Unsloth Studio.lnk", "root": "UserDesktop"}]
+        tmp_path / "base", shortcuts = [{"name": "Unsloth+ Studio.lnk", "root": "UserDesktop"}]
     )
     head = _write(
-        tmp_path / "head", shortcuts = [{"name": "Unsloth Studio.lnk", "root": "UserDesktop"}]
+        tmp_path / "head", shortcuts = [{"name": "Unsloth+ Studio.lnk", "root": "UserDesktop"}]
     )
     result = _run(base, head)
     assert result.returncode == 3, result.stdout + result.stderr
@@ -1434,7 +1434,7 @@ def test_a_shortcut_argument_change_is_not_normalised_away(tmp_path: Path) -> No
     def _sc(arguments: str) -> list[dict]:
         return [
             {
-                "name": "Unsloth Studio.lnk",
+                "name": "Unsloth+ Studio.lnk",
                 "root": "UserDesktop",
                 "targetPath": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
                 "arguments": arguments,

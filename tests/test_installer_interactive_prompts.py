@@ -357,7 +357,7 @@ def _failure_message(script: str, line_number: int, question: str) -> str:
         f"    {question!r}\n"
         f"\n"
         f"Installers and setup scripts must not grow new questions. The only\n"
-        f"preference the setup is allowed to ask about is 'Start Unsloth Studio\n"
+        f"preference the setup is allowed to ask about is 'Start Unsloth+ Studio\n"
         f"now?'; the remaining approved prompts are sudo consent before we\n"
         f"elevate. A prompt added here stalls `curl ... | sh` installs and\n"
         f"persists an answer the user cannot easily find again. This is what\n"
@@ -526,7 +526,7 @@ def test_detects_literal_marker_prompt():
 def test_detects_prompt_whose_marker_comes_from_a_variable():
     source = (
         '_browser_hint="[Y/n]"\n'
-        'printf "  Open Unsloth Studio in your default browser after launch? %s " "$_browser_hint"\n'
+        'printf "  Open Unsloth+ Studio in your default browser after launch? %s " "$_browser_hint"\n'
         'read -r _browser_reply </dev/tty || _browser_reply=""\n'
     )
     questions = [question for _, _, question in find_prompts("install.sh", source)]
@@ -536,7 +536,7 @@ def test_detects_prompt_whose_marker_comes_from_a_variable():
 def test_detects_powershell_prompt_whose_marker_comes_from_a_variable():
     source = (
         "$_browserHint = if ($_existingPref -eq '0') { '[y/N]' } else { '[Y/n]' }\n"
-        '$_browserReply = Read-Host "  Open Unsloth Studio in your default browser after launch? $_browserHint"\n'
+        '$_browserReply = Read-Host "  Open Unsloth+ Studio in your default browser after launch? $_browserHint"\n'
     )
     assert [question for _, _, question in find_prompts("install.ps1", source)] == [
         "open unsloth studio in your default browser after launch?",
@@ -884,10 +884,10 @@ def test_detects_a_select_loop():
 
 
 def test_interpolation_cannot_rewrite_an_approved_question():
-    assert normalise_question("Start Unsloth Studio %s now? [Y/n]") == (
+    assert normalise_question("Start Unsloth+ Studio %s now? [Y/n]") == (
         "start unsloth studio <var> now?"
     )
-    assert normalise_question("  Start Unsloth Studio now? %s ") == "start unsloth studio now?"
+    assert normalise_question("  Start Unsloth+ Studio now? %s ") == "start unsloth studio now?"
 
 
 def test_ignores_an_input_api_named_in_a_message():
@@ -910,7 +910,7 @@ def test_validates_every_question_a_read_can_ask():
         'if [ "$_telemetry" = ask ]; then\n'
         '    printf "  Enable telemetry? [Y/n] "\n'
         "else\n"
-        '    printf "  Start Unsloth Studio now? [Y/n] "\n'
+        '    printf "  Start Unsloth+ Studio now? [Y/n] "\n'
         "fi\n"
         'read -r _reply </dev/tty || _reply="n"\n'
     )

@@ -1072,7 +1072,7 @@ def test_setup_fills_tokens_kept_in_environment_variables(
     body = run("claude", "gh", "gone")
     assert body["mcp_servers_added"] == 1
     assert body["warnings"] == [
-        "MCP server gone: ${MISSING_PAT} is not set where Unsloth Studio runs."
+        "MCP server gone: ${MISSING_PAT} is not set where Unsloth+ Studio runs."
     ]
     assert run("codex", "repo", "hdr")["mcp_servers_added"] == 2
     for source, name in (("cursor", "cur"), ("gemini", "gem"), ("opencode", "oc")):

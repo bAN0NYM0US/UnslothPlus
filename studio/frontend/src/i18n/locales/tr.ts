@@ -1452,7 +1452,7 @@ export const tr = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Hesap menüsü: {name}",
     updateAvailable: "Güncelleme var",
     resize: {
@@ -4056,7 +4056,7 @@ export const tr = {
         refreshRate: "Yenileme hızı",
         refreshRateDescription: "Kayan monitör açıkken bellek ve GPU kullanımını ne sıklıkla okur.",
         refreshEvery: "Her {seconds} sn",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Diğer uygulamalar",
         otherInUse: "Diğer kullanım",
         freeLabel: "Boş",
@@ -5507,7 +5507,7 @@ export const tr = {
       reportIssue: "Sorun bildir",
       license: {
         sectionTitle: "Lisans",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "GNU AGPL v3.0 kapsamında açık kaynak.",
         libraryLabel: "Unsloth Core",
@@ -9678,7 +9678,7 @@ export const tr = {
     },
     sections: {
       recommended: "Önerilen",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Diğer modeller",
       npu: "NPU",
       exported: "Dışa aktarılan",

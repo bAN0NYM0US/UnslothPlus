@@ -505,13 +505,13 @@ def doctor(
     mcp: bool = typer.Option(
         False,
         "--mcp",
-        help = "Check the Unsloth Studio MCP server, the API key and agent timeouts. "
+        help = "Check the Unsloth+ Studio MCP server, the API key and agent timeouts. "
         "Skips the GPU checks unless --gpus is also given.",
     ),
     env_var: str = typer.Option(
         "UNSLOTH_API_KEY",
         "--env-var",
-        help = "With --mcp: the environment variable that holds the Unsloth Studio API key.",
+        help = "With --mcp: the environment variable that holds the Unsloth+ Studio API key.",
     ),
     timeout: float = typer.Option(
         60.0,
@@ -617,7 +617,7 @@ def collect_mlx_info() -> dict:
         except Exception as e:
             info["errors"].append(f"{module}: {type(e).__name__}: {e}")
             info["zoo_mlx"] = False
-    # The gate Unsloth Studio uses for Train/Export: mlx-lm / mlx-vlm imports and minimum versions.
+    # The gate Unsloth+ Studio uses for Train/Export: mlx-lm / mlx-vlm imports and minimum versions.
     try:
         from unsloth_cli._inference import ensure_studio_backend_path
 

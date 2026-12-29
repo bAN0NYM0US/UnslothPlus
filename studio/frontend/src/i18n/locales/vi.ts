@@ -1457,7 +1457,7 @@ export const vi = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Menu tài khoản của {name}",
     updateAvailable: "Có bản cập nhật",
     resize: {
@@ -4064,7 +4064,7 @@ export const vi = {
         refreshRate: "Tần suất làm mới",
         refreshRateDescription: "Tần suất màn hình nổi đọc mức dùng bộ nhớ và GPU khi đang mở.",
         refreshEvery: "Mỗi {seconds} giây",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Ứng dụng khác",
         otherInUse: "Đang dùng khác",
         freeLabel: "Trống",
@@ -5510,7 +5510,7 @@ export const vi = {
       reportIssue: "Báo cáo sự cố",
       license: {
         sectionTitle: "Giấy phép",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Mã nguồn mở theo giấy phép GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9682,7 +9682,7 @@ export const vi = {
     },
     sections: {
       recommended: "Đề xuất",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Mô hình khác",
       npu: "NPU",
       exported: "Đã xuất",

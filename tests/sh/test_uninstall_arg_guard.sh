@@ -11,13 +11,13 @@ BODY_MARKER="__UNSLOTH_TEST_BODY_REACHED__"
 _TMP_ROOT=$(mktemp -d)
 trap 'rm -rf "$_TMP_ROOT"' EXIT
 
-_body_entries=$(grep -c '^[[:space:]]*echo "Stopping any running Unsloth Studio servers\.\.\."$' "$SOURCE_UNINSTALL_SH" || true)
+_body_entries=$(grep -c '^[[:space:]]*echo "Stopping any running Unsloth+ Studio servers\.\.\."$' "$SOURCE_UNINSTALL_SH" || true)
 [ "$_body_entries" = "1" ] || {
     echo "FATAL: expected one uninstall body entry, found $_body_entries" >&2
     exit 1
 }
 UNINSTALL_SH="$_TMP_ROOT/uninstall.sh"
-sed 's/^[[:space:]]*echo "Stopping any running Unsloth Studio servers\.\.\."$/    echo "__UNSLOTH_TEST_BODY_REACHED__"; return 99/' \
+sed 's/^[[:space:]]*echo "Stopping any running Unsloth+ Studio servers\.\.\."$/    echo "__UNSLOTH_TEST_BODY_REACHED__"; return 99/' \
     "$SOURCE_UNINSTALL_SH" > "$UNINSTALL_SH"
 
 unset UNSLOTH_STUDIO_HOME STUDIO_HOME UNSLOTH_UNINSTALL_ROCM
@@ -113,7 +113,7 @@ for _flag in --help -h; do
     make_home
     run_uninstall "$FIXTURE_HOME" "$_flag"
     check "$_flag exits 0" "0" "$RC"
-    assert_says "$_flag prints usage" "Unsloth Studio uninstaller" "$OUT"
+    assert_says "$_flag prints usage" "Unsloth+ Studio uninstaller" "$OUT"
     assert_fixture "$_flag keeps the install" "$FIXTURE_HOME" present
 done
 
@@ -167,7 +167,7 @@ echo "=== behaviour: the documented piped help form reaches the guard ==="
 
 make_home
 OUT=$(HOME="$FIXTURE_HOME" sh -s -- --help < "$UNINSTALL_SH" 2>&1) || true
-assert_says     "'sh -s -- --help' prints usage"               "Unsloth Studio uninstaller" "$OUT"
+assert_says     "'sh -s -- --help' prints usage"               "Unsloth+ Studio uninstaller" "$OUT"
 assert_not_says "'sh -s -- --help' never starts the uninstall" "$BODY_MARKER" "$OUT"
 assert_fixture  "'sh -s -- --help' keeps the install" "$FIXTURE_HOME" present
 

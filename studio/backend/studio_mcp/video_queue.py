@@ -107,12 +107,12 @@ def _enqueue(caller: Caller, body: dict, hints: Optional[dict]) -> QueuedVideo:
     waiting = _waiting.setdefault(caller.account_id, deque())
     if len(waiting) >= MAX_WAITING:
         raise ToolError(
-            f"{MAX_WAITING} videos are already queued for this account in Unsloth Studio; "
+            f"{MAX_WAITING} videos are already queued for this account in Unsloth+ Studio; "
             "wait for one to start or cancel one."
         )
     if sum(len(queue) for queue in _waiting.values()) >= CAPACITY:
         raise ToolError(
-            f"{CAPACITY} videos are already queued in Unsloth Studio; try again once some have started."
+            f"{CAPACITY} videos are already queued in Unsloth+ Studio; try again once some have started."
         )
     item = QueuedVideo(PREFIX + secrets.token_urlsafe(12), caller.account_id, caller, body, hints)
     waiting.append(item)
@@ -204,7 +204,7 @@ async def _submit(item: QueuedVideo) -> Optional[float]:
         return None
     video_id = opt_text(as_dict(job).get("id"))
     if video_id is None:
-        _settle(item, "failed", error = "Unsloth Studio returned no video job")
+        _settle(item, "failed", error = "Unsloth+ Studio returned no video job")
         return None
     item.video_id = video_id
     _settle(item, "submitted")
@@ -228,7 +228,7 @@ async def _pump(account_id: str) -> None:
             except asyncio.CancelledError:
                 raise
             except Exception:
-                _settle(head, "failed", error = "Unsloth Studio could not start the queued video.")
+                _settle(head, "failed", error = "Unsloth+ Studio could not start the queued video.")
         if caller is None:
             return
         with contextlib.suppress(Exception):
@@ -243,7 +243,7 @@ async def post_or_queue(
     *,
     hints: Optional[dict] = None,
 ) -> Union[dict, VideoJobRef]:
-    """POST the video, or queue it when Unsloth Studio is busy with another video (or this account already has videos waiting, to keep their order). Returns the route's job, or the queued video's reference."""
+    """POST the video, or queue it when Unsloth+ Studio is busy with another video (or this account already has videos waiting, to keep their order). Returns the route's job, or the queued video's reference."""
     # One admission per account, so a later call cannot overtake one still queuing.
     async with _admission.setdefault(caller.account_id, asyncio.Lock()):
         return await _admit(caller, body, hints)
@@ -261,7 +261,7 @@ async def _admit(caller: Caller, body: dict, hints: Optional[dict]) -> Union[dic
     if caller.call_scoped:
         # This caller's token is revoked on return, so its clip cannot be queued.
         raise tool_error(
-            "Unsloth Studio is making another video, so this one was not started. Try again once it finishes.",
+            "Unsloth+ Studio is making another video, so this one was not started. Try again once it finishes.",
             tag = "gpu_busy",
         )
     item = _enqueue(caller, body, hints)
@@ -284,7 +284,7 @@ async def _position_eta(item: QueuedVideo) -> tuple[Optional[int], Optional[floa
 
 
 async def _eta(caller: Caller, position: int) -> Optional[float]:
-    """remaining(running) + (position - 1) * clip; None when Unsloth Studio gives nothing to go on."""
+    """remaining(running) + (position - 1) * clip; None when Unsloth+ Studio gives nothing to go on."""
     running = _running.get(caller.account_id)
     if running is None:
         return None

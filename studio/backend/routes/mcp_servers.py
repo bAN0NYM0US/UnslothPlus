@@ -419,11 +419,11 @@ def _builtin_row(builtin_id: str = "blender"):
 
 
 def _require_ui_for_studio_tools(via_api_key, no_credential = False) -> None:
-    # The row runs Unsloth Studio's own tools as the account, so like a stdio command only a UI session adds it.
+    # The row runs Unsloth+ Studio's own tools as the account, so like a stdio command only a UI session adds it.
     if via_api_key or no_credential:
         raise HTTPException(
             status_code = 403,
-            detail = "The Unsloth Studio tools server can only be added from the Unsloth Studio UI, "
+            detail = "The Unsloth+ Studio tools server can only be added from the Unsloth+ Studio UI, "
             "not with an API key.",
         )
 
@@ -464,7 +464,7 @@ def list_builtins(
         ]
         for item in items:
             item.available = False
-            item.unavailable_reason = f"An authenticated Unsloth Studio UI session is required for {item.display_name} MCP."
+            item.unavailable_reason = f"An authenticated Unsloth+ Studio UI session is required for {item.display_name} MCP."
         return items
     return [
         blender.catalog_item(_builtin_row(), detect = wanted("blender")),
@@ -1738,7 +1738,7 @@ async def import_local_mcp_servers(
     if not _may_read_this_computer(via_api_key, no_credential):
         raise HTTPException(
             status_code = 403,
-            detail = "Open Unsloth Studio on this computer to import from other apps.",
+            detail = "Open Unsloth+ Studio on this computer to import from other apps.",
         )
     _, (entries, _) = _resolve_local_import(payload)
     for entry in entries:

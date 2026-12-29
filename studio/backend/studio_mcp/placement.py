@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""How and where ``load_model`` puts a model: the media memory knobs, the chat and audio device fields, the placement Unsloth Studio reports back, and ``plan_load``'s read-only preview of what a load would download and unload."""
+"""How and where ``load_model`` puts a model: the media memory knobs, the chat and audio device fields, the placement Unsloth+ Studio reports back, and ``plan_load``'s read-only preview of what a load would download and unload."""
 
 from __future__ import annotations
 
@@ -87,7 +87,7 @@ def check_placement(
 
 
 CPU_NEEDS_GGUF = (
-    "device='cpu' needs a GGUF model for kind='llm': Unsloth Studio places only GGUF "
+    "device='cpu' needs a GGUF model for kind='llm': Unsloth+ Studio places only GGUF "
     "chat models on the CPU. Pick a GGUF repo or a variant."
 )
 
@@ -98,7 +98,7 @@ async def listed_gguf(
     variant: Optional[str],
     listings: Optional[dict] = None,
 ) -> Optional[bool]:
-    """Whether the load runs on llama-server: Unsloth Studio lists GGUF files for the model (a name with "gguf" in it proves nothing). audio.cpp models never do. None when the listing could not be read."""
+    """Whether the load runs on llama-server: Unsloth+ Studio lists GGUF files for the model (a name with "gguf" in it proves nothing). audio.cpp models never do. None when the listing could not be read."""
     repo, variant = _split(model, variant)
     if model_identity.is_audio_cpp(repo):
         return False
@@ -230,7 +230,7 @@ def alongside_applied(before: list[str], after: Optional[list[str]], loaded: str
 
 
 async def post_plan(caller: Caller, path: str, body: dict, knobs: dict) -> Any:
-    """The download plan, priced with the knobs; an Unsloth Studio whose plan refuses them is asked without."""
+    """The download plan, priced with the knobs; an Unsloth+ Studio whose plan refuses them is asked without."""
     response = await forward(caller, "POST", path, json_body = {**body, **knobs})
     if knobs and response.status_code == 422:
         response = await forward(caller, "POST", path, json_body = body)
@@ -289,7 +289,7 @@ async def refuse_partial_variant(
     variant: Optional[str],
     listings: Optional[dict] = None,
 ) -> None:
-    """Refuse a GGUF variant with only part of its files on disk that Unsloth Studio is not downloading itself; loading it fails with a misleading memory error."""
+    """Refuse a GGUF variant with only part of its files on disk that Unsloth+ Studio is not downloading itself; loading it fails with a misleading memory error."""
     if kind == "stt" or is_local(model) or model_identity.is_audio_cpp(model):
         return
     repo, variant = _split(model, variant)

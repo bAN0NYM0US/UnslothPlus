@@ -477,7 +477,7 @@ def _login_failure_detail() -> str:
     if policy.installation_is_multi_user():
         return (
             "Incorrect username, password or setup code. Ask the installation owner to reset "
-            f"the account, by running this on the Unsloth Studio host {where}: {command} "
+            f"the account, by running this on the Unsloth+ Studio host {where}: {command} "
             "--username <name>"
         )
     return f"Incorrect password. To reset it, run this in your terminal, {where}: {command}"
@@ -724,7 +724,7 @@ def refresh(payload: RefreshTokenRequest) -> Token:
         logger.warning("Token refresh deferred: auth.db is busy (%s)", exc)
         raise HTTPException(
             status_code = status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail = "Unsloth Studio is busy. Try again in a moment.",
+            detail = "Unsloth+ Studio is busy. Try again in a moment.",
             headers = {"Retry-After": "2"},
         )
     if rotated is None:

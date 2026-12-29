@@ -424,7 +424,7 @@ def test_code_that_uses_a_package_through_another_one_gets_it(unix, code, folder
         ("ParakeetFeatureExtractor requires the librosa library but it was not found", "librosa"),
         ("ParakeetFeatureExtractor requires the librosa library. But that was not", "librosa"),
         (
-            "ImportError: sklearn.metrics.f needs scikit-learn, which Unsloth Studio does not install",
+            "ImportError: sklearn.metrics.f needs scikit-learn, which Unsloth+ Studio does not install",
             "sklearn",
         ),
     ],

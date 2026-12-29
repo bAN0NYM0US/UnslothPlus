@@ -1398,7 +1398,7 @@ def _rocm_mamba_ssm_hint(env: dict[str, str] | None) -> str:
     if not shutil.which("hipcc"):
         why = "hipcc was not found on PATH"
     else:
-        why = "the build failed (the Unsloth Studio log has the compiler output)"
+        why = "the build failed (the Unsloth+ Studio log has the compiler output)"
     return (
         "ROCm has no prebuilt mamba-ssm, so it is built from source, which needs hipcc from the "
         f"ROCm HIP SDK; {why}. Install the ROCm HIP SDK and reload, or load a GGUF of the model instead."

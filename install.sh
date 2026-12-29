@@ -1,5 +1,5 @@
 #!/bin/sh
-# Unsloth Studio Installer. Usage, supported options and the web one-liner live in the README under "Unsloth Studio (web UI)" and are deliberately not repeated here: this file ships inside the Linux desktop bundle, where a header rehearsing download-and-run command lines is the first thing a generic script classifier reads. A piped install takes options as environment variables after the pipe (UNSLOTH_NO_TORCH, UNSLOTH_SKIP_AUTOSTART, UNSLOTH_INSTALL_SYSTEMD, UNSLOTH_SYSTEMD_HOST, UNSLOTH_SYSTEMD_PORT, UNSLOTH_INSTALL_LAUNCHD, UNSLOTH_LAUNCHD_HOST, UNSLOTH_LAUNCHD_PORT, UNSLOTH_ISOLATE_UV_CACHE, UNSLOTH_INSTALL_NO_ROLLBACK, UNSLOTH_PYTHON, UNSLOTH_STUDIO_HOME), because a bare `--no-torch` after the pipe would be read as an option to sh itself; a local run takes the equivalent flags (--no-torch, --skip-autostart, --isolated-uv-cache, --no-rollback, --python, --local). Install dir priority: UNSLOTH_STUDIO_HOME > STUDIO_HOME > UNSLOTH_HOME/studio > $HOME/.unsloth/studio
+# Unsloth+ Studio Installer. Usage, supported options and the web one-liner live in the README under "Unsloth+ Studio (web UI)" and are deliberately not repeated here: this file ships inside the Linux desktop bundle, where a header rehearsing download-and-run command lines is the first thing a generic script classifier reads. A piped install takes options as environment variables after the pipe (UNSLOTH_NO_TORCH, UNSLOTH_SKIP_AUTOSTART, UNSLOTH_INSTALL_SYSTEMD, UNSLOTH_SYSTEMD_HOST, UNSLOTH_SYSTEMD_PORT, UNSLOTH_INSTALL_LAUNCHD, UNSLOTH_LAUNCHD_HOST, UNSLOTH_LAUNCHD_PORT, UNSLOTH_ISOLATE_UV_CACHE, UNSLOTH_INSTALL_NO_ROLLBACK, UNSLOTH_PYTHON, UNSLOTH_STUDIO_HOME), because a bare `--no-torch` after the pipe would be read as an option to sh itself; a local run takes the equivalent flags (--no-torch, --skip-autostart, --isolated-uv-cache, --no-rollback, --python, --local). Install dir priority: UNSLOTH_STUDIO_HOME > STUDIO_HOME > UNSLOTH_HOME/studio > $HOME/.unsloth/studio
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 set -e
@@ -857,7 +857,7 @@ _configure_uv_cache() {
         _UV_CACHE_MODE=isolated
         export UV_CACHE_DIR
         _uv_no_cache_requested || _record_uv_cache_choice
-        step "uv cache" "forced Unsloth Studio cache isolation ($UV_CACHE_DIR); already-cached packages may download again" "$C_WARN"
+        step "uv cache" "forced Unsloth+ Studio cache isolation ($UV_CACHE_DIR); already-cached packages may download again" "$C_WARN"
         return 0
     fi
 
@@ -995,13 +995,13 @@ _configure_uv_cache() {
             ;;
         studio)
             if [ -n "$_uv_chosen_cache" ]; then
-                step "uv cache" "reusing this install's Unsloth Studio cache ($UV_CACHE_DIR)"
+                step "uv cache" "reusing this install's Unsloth+ Studio cache ($UV_CACHE_DIR)"
             elif [ "$_uv_scan_blocked" = true ] && [ "$_uv_blocked_cache" != "$UV_CACHE_DIR" ]; then
-                step "uv cache" "using new Unsloth Studio-owned cache ($UV_CACHE_DIR); part of $_uv_blocked_cache could not be read, so cached packages may download again" "$C_WARN"
+                step "uv cache" "using new Unsloth+ Studio-owned cache ($UV_CACHE_DIR); part of $_uv_blocked_cache could not be read, so cached packages may download again" "$C_WARN"
             elif [ -n "$_uv_warn_cache" ] && [ "$_uv_warn_cache" != "$UV_CACHE_DIR" ]; then
-                step "uv cache" "using new Unsloth Studio-owned cache ($UV_CACHE_DIR); $_uv_warn_cache is populated but not writable, so cached packages may download again" "$C_WARN"
+                step "uv cache" "using new Unsloth+ Studio-owned cache ($UV_CACHE_DIR); $_uv_warn_cache is populated but not writable, so cached packages may download again" "$C_WARN"
             else
-                step "uv cache" "using new Unsloth Studio-owned cache ($UV_CACHE_DIR)"
+                step "uv cache" "using new Unsloth+ Studio-owned cache ($UV_CACHE_DIR)"
             fi
             ;;
     esac
@@ -1535,7 +1535,7 @@ _smart_apt_install() {
             case "$REPLY" in
                 [nN]*)
                     echo ""
-                    echo "    Please install these packages first, then re-run Unsloth Studio setup:"
+                    echo "    Please install these packages first, then re-run Unsloth+ Studio setup:"
                     echo "    sudo apt-get update -y && sudo apt-get install -y $_STILL_MISSING"
                     exit 1
                     ;;
@@ -1547,7 +1547,7 @@ _smart_apt_install() {
                 echo ""
                 echo "    Could not install these packages: $_STILL_MISSING"
                 echo "    See the error above."
-                echo "    Please install them first, then re-run Unsloth Studio setup:"
+                echo "    Please install them first, then re-run Unsloth+ Studio setup:"
                 echo "    sudo apt-get update -y && sudo apt-get install -y $_STILL_MISSING"
                 exit 1
             fi
@@ -1564,7 +1564,7 @@ _smart_apt_install() {
                 echo "    Either sudo needs a password here, or apt-get itself"
                 echo "    failed; see the error above. With no terminal to"
                 echo "    authenticate on, this cannot be done unattended."
-                echo "    Please install them first, then re-run Unsloth Studio setup:"
+                echo "    Please install them first, then re-run Unsloth+ Studio setup:"
                 echo "    sudo apt-get update -y && sudo apt-get install -y $_STILL_MISSING"
                 exit 1
             fi
@@ -1572,7 +1572,7 @@ _smart_apt_install() {
     else
         echo ""
         echo "    sudo is not available on this system."
-        echo "    Please install these packages as root, then re-run Unsloth Studio setup:"
+        echo "    Please install these packages as root, then re-run Unsloth+ Studio setup:"
         echo "    apt-get update -y && apt-get install -y $_STILL_MISSING"
         exit 1
     fi
@@ -1672,7 +1672,7 @@ create_studio_shortcuts() {
 
     cat > "$_css_launcher" << 'LAUNCHER_EOF'
 #!/usr/bin/env bash
-# Unsloth Studio Launcher
+# Unsloth+ Studio Launcher
 # Auto-generated by install.sh -- do not edit manually.
 set -euo pipefail
 
@@ -1761,8 +1761,8 @@ _check_health() {
     _port=$1
     _resp=$(_http_get "http://127.0.0.1:$_port/api/health") || return 1
     case "$_resp" in
-        *'"status"'*'"healthy"'*'"service"'*'"Unsloth UI Backend"'*) ;;
-        *'"service"'*'"Unsloth UI Backend"'*'"status"'*'"healthy"'*) ;;
+        *'"status"'*'"healthy"'*'"service"'*'"Unsloth+ UI Backend"'*) ;;
+        *'"service"'*'"Unsloth+ UI Backend"'*'"status"'*'"healthy"'*) ;;
         *) return 1 ;;
     esac
     # why: verify the backend belongs to THIS install. Baked hex digest avoids
@@ -2053,7 +2053,7 @@ else
         sleep "$POLL_INTERVAL_SEC"
     done
 
-    echo "Unsloth Studio did not become healthy within ${TIMEOUT_SEC}s." >&2
+    echo "Unsloth+ Studio did not become healthy within ${TIMEOUT_SEC}s." >&2
     echo "Check logs at: $LOG_FILE" >&2
     exit 1
 fi
@@ -2200,8 +2200,8 @@ LAUNCHER_EOF
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Unsloth Studio
-Comment=Launch Unsloth Studio
+Name=Unsloth+ Studio
+Comment=Launch Unsloth+ Studio
 Exec="$_css_exec_escaped"
 Icon=$_css_icon_escaped
 Terminal=true
@@ -2222,7 +2222,7 @@ DESKTOP_EOF
         _css_created=1
 
     elif [ "$_css_os" = "macos" ]; then
-        _css_app="$HOME/Applications/Unsloth Studio.app"
+        _css_app="$HOME/Applications/Unsloth+ Studio.app"
         _css_contents="$_css_app/Contents"
         _css_macos_dir="$_css_contents/MacOS"
         _css_res_dir="$_css_contents/Resources"
@@ -2237,8 +2237,8 @@ DESKTOP_EOF
             return 1
         fi
         # Old `ln -sf` shortcuts planted a self-referential link inside the bundle.
-        if [ -L "$_css_app/Unsloth Studio.app" ]; then
-            rm -f "$_css_app/Unsloth Studio.app" 2>/dev/null || true
+        if [ -L "$_css_app/Unsloth+ Studio.app" ]; then
+            rm -f "$_css_app/Unsloth+ Studio.app" 2>/dev/null || true
         fi
         mkdir -p "$_css_macos_dir" "$_css_res_dir"
 
@@ -2250,9 +2250,9 @@ DESKTOP_EOF
     <key>CFBundleIdentifier</key>
     <string>ai.unsloth.studio.launcher</string>
     <key>CFBundleName</key>
-    <string>Unsloth Studio</string>
+    <string>Unsloth+ Studio</string>
     <key>CFBundleDisplayName</key>
-    <string>Unsloth Studio</string>
+    <string>Unsloth+ Studio</string>
     <key>CFBundleExecutable</key>
     <string>launch-studio</string>
     <key>CFBundleIconFile</key>
@@ -2324,7 +2324,7 @@ STUB_EOF
 
         # -n is required: without it a re-run creates the link inside the bundle.
         if [ -d "$HOME/Desktop" ]; then
-            ln -sfn "$_css_app" "$HOME/Desktop/Unsloth Studio" 2>/dev/null || true
+            ln -sfn "$_css_app" "$HOME/Desktop/Unsloth+ Studio" 2>/dev/null || true
         fi
         _css_created=1
 
@@ -2353,9 +2353,9 @@ STUB_EOF
         _css_sc_args_ps=$(printf '%s' "$_css_sc_args" | sed "s/'/''/g")
 
         if [ -n "$_css_distro" ]; then
-            _css_lnk_name="Unsloth Studio (WSL - ${_css_distro}).lnk"
+            _css_lnk_name="Unsloth+ Studio (WSL - ${_css_distro}).lnk"
         else
-            _css_lnk_name="Unsloth Studio (WSL).lnk"
+            _css_lnk_name="Unsloth+ Studio (WSL).lnk"
         fi
         _css_lnk_name_ps=$(printf '%s' "$_css_lnk_name" | sed "s/'/''/g")
 
@@ -2418,7 +2418,7 @@ STUB_EOF
 if (-not \$targetExe) { exit 1 }
 # Best-effort: fetch the Unsloth icon to a stable Windows path (shared with a
 # native install if one exists) so the WSL shortcut shows the proper icon.
-\$iconDir = Join-Path \$env:LOCALAPPDATA 'Unsloth Studio'
+\$iconDir = Join-Path \$env:LOCALAPPDATA 'Unsloth+ Studio'
 \$iconPath = Join-Path \$iconDir 'unsloth.ico'
 \$preIconHash = \$null
 if (Test-Path -LiteralPath \$iconPath) {
@@ -2454,7 +2454,7 @@ foreach (\$dir in \$locations) {
     \$shortcut = \$WshShell.CreateShortcut(\$linkPath)
     \$shortcut.TargetPath = \$targetExe
     \$shortcut.Arguments = '$_css_sc_args_ps'
-    \$shortcut.Description = 'Launch Unsloth Studio (WSL)'
+    \$shortcut.Description = 'Launch Unsloth+ Studio (WSL)'
     if (\$hasIcon) { \$shortcut.IconLocation = "\$iconPath,0" }
     \$shortcut.Save()
     \$created += \$linkPath
@@ -2565,12 +2565,12 @@ WSLPS1_EOF
     fi
 
     if [ "$_css_created" -eq 1 ]; then
-        substep "Created Unsloth Studio shortcut"
+        substep "Created Unsloth+ Studio shortcut"
     fi
 }
 
 echo ""
-printf "  ${C_TITLE}%s${C_RST}\n" "🦥 Unsloth Studio Installer"
+printf "  ${C_TITLE}%s${C_RST}\n" "🦥 Unsloth+ Studio Installer"
 printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
 echo ""
 
@@ -4116,7 +4116,7 @@ if [ -x "$VENV_DIR/bin/python" ] || _dir_has_entries "$VENV_DIR"; then
        && [ ! -f "$VENV_DIR/.unsloth-studio-owned" ] \
        && [ ! -f "$STUDIO_HOME/share/studio.conf" ] \
        && [ ! -f "$STUDIO_HOME/bin/unsloth" ]; then
-        echo "ERROR: $VENV_DIR already exists but does not look like an Unsloth Studio install." >&2
+        echo "ERROR: $VENV_DIR already exists but does not look like an Unsloth+ Studio install." >&2
         echo "       Move it aside or choose an empty UNSLOTH_STUDIO_HOME." >&2
         exit 1
     fi
@@ -5858,7 +5858,7 @@ get_torch_index_url() {
         if [ "$_amd_unsup_all" = gfx90c ]; then
             case "${_PREV_TORCH_VER:-}" in
                 *+rocm*)
-                    echo "[INFO] Keeping ROCm PyTorch on gfx90c: this environment already runs ${_PREV_TORCH_VER}. Start Unsloth Studio with HSA_OVERRIDE_GFX_VERSION=9.0.0 to use the GPU." >&2
+                    echo "[INFO] Keeping ROCm PyTorch on gfx90c: this environment already runs ${_PREV_TORCH_VER}. Start Unsloth+ Studio with HSA_OVERRIDE_GFX_VERSION=9.0.0 to use the GPU." >&2
                     _amd_unsup_all="" ;;
             esac
         fi
@@ -5872,7 +5872,7 @@ get_torch_index_url() {
             fi
             echo "[INFO] If you run this GPU with HSA_OVERRIDE_GFX_VERSION, export it and re-run this installer to keep ROCm PyTorch." >&2
             if [ "$_amd_unsup_all" = gfx90c ]; then
-                echo "[INFO] gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth Studio) and re-run this installer. Unsloth does not test this." >&2
+                echo "[INFO] gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth+ Studio) and re-run this installer. Unsloth does not test this." >&2
             fi
             if _amd_therock_extra=$(_therock_device_extra_for_gfx "${_amd_unsup_all%%,*}" 2>/dev/null); then
                 echo "[INFO] Untested: AMD's TheRock publishes nightly ${_amd_unsup_all%%,*} wheels. To try them, export both and re-run:" >&2
@@ -6050,7 +6050,7 @@ _warn_if_cuda_mask_hides_amd() {
     echo "" >&2
     echo "[WARN] CUDA_VISIBLE_DEVICES=\"$CUDA_VISIBLE_DEVICES\" hid the NVIDIA GPU, so ROCm torch was selected." >&2
     echo "[WARN] ROCm reads CUDA_VISIBLE_DEVICES too: left set, it also hides the AMD GPU and" >&2
-    echo "[WARN] Unsloth Studio / Desktop will run CPU-only. Unset it before launching" >&2
+    echo "[WARN] Unsloth+ Studio / Desktop will run CPU-only. Unset it before launching" >&2
     echo "[WARN] (HIP_VISIBLE_DEVICES=0 picks the AMD card), and reinstall with" >&2
     echo "[WARN] UNSLOTH_FORCE_ROCM_TORCH=1 rather than the mask to ask for ROCm torch." >&2
     echo "" >&2
@@ -7570,7 +7570,7 @@ case "$TORCH_INDEX_URL" in
                         substep "That variable selects the llama.cpp bundle at install time, so setting it afterwards has no effect until you install or update again." "$C_WARN"
                     fi
                     if [ "$_unsup_disp_gfx" = gfx90c ]; then
-                        substep "gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth Studio) and re-run this installer. Unsloth does not test this."
+                        substep "gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth+ Studio) and re-run this installer. Unsloth does not test this."
                     fi
                 else
                     substep "AMD GPU detected, but no usable ROCm/HIP install -- installing CPU-only PyTorch." "$C_WARN"
@@ -9039,7 +9039,7 @@ if [ -n "$_path_unsloth" ] && [ -x "$VENV_DIR/bin/python" ]; then
 fi
 
 echo ""
-printf "  ${C_TITLE}%s${C_RST}\n" "Unsloth Studio installed!"
+printf "  ${C_TITLE}%s${C_RST}\n" "Unsloth+ Studio installed!"
 printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
 echo ""
 
@@ -9058,14 +9058,14 @@ fi
 if [ "$_SKIP_AUTOSTART" != true ] && [ -t 1 ]; then
     echo ""
     if _can_read_tty; then
-        printf "  Start Unsloth Studio now? [Y/n] "
+        printf "  Start Unsloth+ Studio now? [Y/n] "
         read -r _reply </dev/tty || _reply="n"
     else
         _reply="n"
     fi
     case "${_reply:-y}" in
         [Yy]*|"")
-            step "launch" "starting Unsloth Studio..."
+            step "launch" "starting Unsloth+ Studio..."
 
             _prepare_studio_uv_cache_for_launch
             # </dev/null stops the server draining a piped script; the subshell restores Ctrl+C for the child.
@@ -9074,7 +9074,7 @@ if [ "$_SKIP_AUTOSTART" != true ] && [ -t 1 ]; then
             (trap - INT; exec "$VENV_DIR/bin/unsloth" studio -p 8888 </dev/null) || _LAUNCH_EXIT=$?
             if [ "$_LAUNCH_EXIT" -ne 0 ] && [ "$_MIGRATED" = true ]; then
                 echo ""
-                echo "⚠️  Unsloth Studio failed to start after migration."
+                echo "⚠️  Unsloth+ Studio failed to start after migration."
                 echo "   Your migrated environment may be incompatible."
                 echo "   To fix, remove the environment and reinstall:"
                 echo ""

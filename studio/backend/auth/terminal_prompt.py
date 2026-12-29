@@ -234,7 +234,7 @@ def prompt_for_password_change(
     )
     out.write(
         "\n"
-        f"Unsloth Studio will be reachable {exposure}, so set a\n"
+        f"Unsloth+ Studio will be reachable {exposure}, so set a\n"
         f"password now. {refusal}\n\n"
     )
     out.flush()

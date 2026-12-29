@@ -2140,7 +2140,7 @@ def export_capability() -> dict:
         reason = "detection_failed"
         message = (
             "Hardware detection failed on this host, so export is disabled. The server log records "
-            "the underlying error; restart Unsloth Studio to retry detection."
+            "the underlying error; restart Unsloth+ Studio to retry detection."
         )
     elif verdict[0] == "no_torch" and trains_on_cpu("no_torch"):
         reason = "no_accelerator"
@@ -2155,7 +2155,7 @@ def export_capability() -> dict:
             f"Export on this Mac needs MLX, which requires {blocker}."
             if blocker
             else "This install was set up without the training stack (--no-torch), so export is "
-            "disabled. Reinstall Unsloth Studio without --no-torch to enable export."
+            "disabled. Reinstall Unsloth+ Studio without --no-torch to enable export."
         )
     elif is_apple_silicon():
         reason = "mlx_unavailable"
@@ -2214,7 +2214,7 @@ def _video_cpu_opt_in() -> bool:
 
 _VIDEO_NO_TORCH_INSTALL_MESSAGE = (
     "This install was set up without PyTorch (--no-torch), so video generation is disabled. "
-    "Reinstall Unsloth Studio without --no-torch to enable it."
+    "Reinstall Unsloth+ Studio without --no-torch to enable it."
 )
 
 
@@ -2259,7 +2259,7 @@ def _video_capability_verdict() -> dict:
         reason = "detection_failed"
         message = (
             "Hardware detection failed on this host, so video generation is disabled. The server "
-            "log records the underlying error; restart Unsloth Studio to retry detection."
+            "log records the underlying error; restart Unsloth+ Studio to retry detection."
         )
     elif is_apple_silicon() or get_device() == DeviceType.MLX:
         if _torch_mps_available():
@@ -7996,12 +7996,12 @@ def torch_kernels_refusal(ordinal: int) -> str:
     built_for = ", ".join(_torch_kernel_arch_tokens()) or "other GPU architectures"
     message = (
         f"{getattr(props, 'name', '') or f'GPU {ordinal}'} ({arch}) cannot run the PyTorch build this "
-        f"Unsloth Studio installed, which has kernels for {built_for} only."
+        f"Unsloth+ Studio installed, which has kernels for {built_for} only."
     )
     if os.name == "nt" and os.environ.get("HSA_OVERRIDE_GFX_VERSION"):
         message += " HSA_OVERRIDE_GFX_VERSION has no effect on Windows."
     if _torch_kernel_pack_arches(torch) is None:
-        return f"{message} Pick another GPU, or reinstall Unsloth Studio for that card."
+        return f"{message} Pick another GPU, or reinstall Unsloth+ Studio for that card."
     return (
         f"{message} Pick another GPU, or set UNSLOTH_ROCM_GFX_ARCH={arch} and run "
         f"`unsloth studio update` to install its kernels."
@@ -8016,7 +8016,7 @@ def reject_gpu_ids_without_torch_kernels(gpu_ids) -> None:
         return
     built_for = ", ".join(_torch_kernel_arch_tokens()) or "other GPU architectures"
     raise ValueError(
-        f"{', '.join(_describe_rocm_gpus(uncovered))} cannot run the PyTorch build this Unsloth Studio installed, "
+        f"{', '.join(_describe_rocm_gpus(uncovered))} cannot run the PyTorch build this Unsloth+ Studio installed, "
         f"which has kernels for {built_for} only. Pick another GPU, or reinstall Unsloth "
         f"Studio for that card."
     )

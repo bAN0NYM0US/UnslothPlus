@@ -2724,7 +2724,7 @@ def in_tree_pipeline_refusal(pipeline_class: str, family_name: str) -> Optional[
         )
         return (
             f"'{family_name}' ({label}) needs transformers >= {min_transformers} for its {encoder}, but this "
-            f"environment has transformers {installed}. Update Unsloth Studio "
+            f"environment has transformers {installed}. Update Unsloth+ Studio "
             f"(or run: pip install -U 'transformers>={min_transformers}') and restart it."
         )
     if pipeline_class == "Ideogram46Pipeline":
@@ -2732,12 +2732,12 @@ def in_tree_pipeline_refusal(pipeline_class: str, family_name: str) -> Optional[
 
         # The vendored source evaluates PEP 604 annotations at import.
         if sys.version_info < (3, 10):
-            return f"'{family_name}' ({label}) needs Python 3.10 or newer. Update Unsloth Studio and restart it."
+            return f"'{family_name}' ({label}) needs Python 3.10 or newer. Update Unsloth+ Studio and restart it."
     if pipeline_class == "MiniMaxH3ImagePipeline":
         import sys
 
         if sys.version_info < (3, 10):
-            return f"'{family_name}' ({label}) needs Python 3.10 or newer. Update Unsloth Studio and restart it."
+            return f"'{family_name}' ({label}) needs Python 3.10 or newer. Update Unsloth+ Studio and restart it."
         if _diffusers_package_has_file(vae_file) is False:
             return (
                 f"'{family_name}' ({label}) needs a diffusers with the attention dispatcher (0.35 or newer). "

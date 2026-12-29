@@ -45,7 +45,7 @@ function aboutBody(): Widget {
       <div>Unsloth Reference: <a href="${DOCS_URL}" target="_blank" rel="noopener">${DOCS_URL}</a></div>
       <div style="margin-top:8px;font-weight:600;">Licenses</div>
       <div style="margin-left:12px;">
-        <div>Unsloth Studio: <a href="${AGPL_URL}" target="_blank" rel="noopener">AGPLv3</a></div>
+        <div>Unsloth+ Studio: <a href="${AGPL_URL}" target="_blank" rel="noopener">AGPLv3</a></div>
         <div>Unsloth Core: <a href="${APACHE_URL}" target="_blank" rel="noopener">Apache 2.0</a></div>
         <div>Unsloth license: <a href="${LICENSE_URL}" target="_blank" rel="noopener">${LICENSE_URL}</a></div>
       </div>

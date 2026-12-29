@@ -819,7 +819,7 @@ class AudioCppServer:
                     raise AudioCppUnavailableError(
                         f"The audio runtime could not start on the {self.backend.upper()} backend "
                         "because no usable GPU is visible. Choose CPU for the audio device in "
-                        "Unsloth Studio, or set UNSLOTH_AUDIO_CPP_BACKEND=cpu." + last,
+                        "Unsloth+ Studio, or set UNSLOTH_AUDIO_CPP_BACKEND=cpu." + last,
                         failure,
                     )
                 raise AudioCppUnavailableError(

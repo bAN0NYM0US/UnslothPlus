@@ -162,7 +162,7 @@ PROVIDER_REGISTRY: dict[str, dict[str, Any]] = {
         "auth_prefix": "Bearer ",
         "extra_headers": {
             "HTTP-Referer": "https://unsloth.ai",
-            "X-Title": "Unsloth Studio",
+            "X-Title": "Unsloth+ Studio",
         },
         "notes": "Unified gateway to 300+ models across all major providers. HTTP-Referer and X-Title headers sent for attribution.",
     },
@@ -528,7 +528,7 @@ PROVIDER_REGISTRY: dict[str, dict[str, Any]] = {
         "auth_prefix": "Bearer ",
         "model_list_mode": "remote",
         "notes": (
-            "Another Unsloth Studio or Desktop on your LAN or behind HTTPS. Use a full access "
+            "Another Unsloth+ Studio or Desktop on your LAN or behind HTTPS. Use a full access "
             "sk-unsloth- API key from it; tools, MCP and RAG then run on that instance."
         ),
         "hidden": True,

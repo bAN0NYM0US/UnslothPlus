@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved.
-# Unsloth Studio on a real CUDA GPU (free Kaggle T4): GPU GGUF inference + tool calling, LoRA training,
+# Unsloth+ Studio on a real CUDA GPU (free Kaggle T4): GPU GGUF inference + tool calling, LoRA training,
 # GGUF export that reloads, then playwright_chat_ui.py (stops the server, so last).
 #
 # BUDGET. Read this before changing any trigger. Two Kaggle accounts with weekly quotas, shared with

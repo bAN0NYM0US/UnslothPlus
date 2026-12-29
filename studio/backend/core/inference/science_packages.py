@@ -63,7 +63,7 @@ _UNFINISHED = ".unsloth-science-packages.unfinished"
 _ANY = "|".join((*_REFUSED, "scikit-learn"))
 _LACKS = re.compile(
     rf"No module named '({_ANY})\b|Missing optional dependency '({_ANY})'"
-    rf"|requires the ({_ANY}) library|needs ({_ANY}), which Unsloth Studio does not install"
+    rf"|requires the ({_ANY}) library|needs ({_ANY}), which Unsloth+ Studio does not install"
 )
 _STATUS_EVERY_S = 30
 _TIMEOUT_S = 900

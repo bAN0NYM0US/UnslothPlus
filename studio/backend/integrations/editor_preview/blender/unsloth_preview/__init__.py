@@ -2,7 +2,7 @@
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 bl_info = {
-    "name": "Unsloth Studio Live Preview",
+    "name": "Unsloth+ Studio Live Preview",
     "author": "Unsloth",
     "version": (0, 1, 0),
     "blender": (4, 3, 0),
@@ -96,7 +96,7 @@ class Bridge:
             r"http://(?:127\.0\.0\.1|\[::1\]):\d+/api/editor-preview/adapter/blender/[\w-]+",
             endpoint,
         ):
-            raise ValueError("Paste the Blender pairing code from Unsloth Studio.")
+            raise ValueError("Paste the Blender pairing code from Unsloth+ Studio.")
         target_url = urlsplit(endpoint)
         self.path = target_url.path
         self.headers = {
@@ -489,7 +489,7 @@ class UNSLOTH_OT_pair(bpy.types.Operator):
         try:
             connect(context.window_manager.unsloth_preview_pairing, context.area)
         except ValueError:
-            self.report({"ERROR"}, "Paste the Blender pairing code from Unsloth Studio.")
+            self.report({"ERROR"}, "Paste the Blender pairing code from Unsloth+ Studio.")
             return {"CANCELLED"}
         context.window_manager.unsloth_preview_pairing = ""
         return {"FINISHED"}
@@ -505,7 +505,7 @@ class UNSLOTH_OT_disconnect(bpy.types.Operator):
 
 
 class UNSLOTH_PT_preview(bpy.types.Panel):
-    bl_label = "Unsloth Studio Preview"
+    bl_label = "Unsloth+ Studio Preview"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Unsloth"

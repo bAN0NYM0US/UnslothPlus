@@ -12,7 +12,7 @@ import {
 import { enText } from "./helpers/en-text.ts";
 import { readSrc } from "./helpers/kit.ts";
 
-const MANAGED = "/home/me/Documents/Unsloth Studio/Projects/app-1234/sandbox";
+const MANAGED = "/home/me/Documents/Unsloth+ Studio/Projects/app-1234/sandbox";
 
 test("a project without a chosen folder names the managed one", () => {
   const state = projectFolderState({ sandboxPath: MANAGED });

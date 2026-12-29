@@ -1458,7 +1458,7 @@ export const id = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Menu akun {name}",
     updateAvailable: "Pembaruan tersedia",
     resize: {
@@ -4063,7 +4063,7 @@ export const id = {
         refreshRate: "Laju penyegaran",
         refreshRateDescription: "Seberapa sering monitor mengambang membaca penggunaan memori dan GPU saat terbuka.",
         refreshEvery: "Setiap {seconds} dtk",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Aplikasi lain",
         otherInUse: "Penggunaan lain",
         freeLabel: "Kosong",
@@ -5510,7 +5510,7 @@ export const id = {
       reportIssue: "Laporkan masalah",
       license: {
         sectionTitle: "Lisensi",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Sumber terbuka di bawah GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9689,7 +9689,7 @@ export const id = {
     },
     sections: {
       recommended: "Disarankan",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Model lain",
       npu: "NPU",
       exported: "Diekspor",

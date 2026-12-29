@@ -123,7 +123,7 @@ def test_env_mode_blocks_unsloth_studio_without_sentinels(tmp_path):
         "env-mode without sentinels must refuse to rm -rf $VENV_DIR; "
         f"stdout={res.stdout!r} stderr={res.stderr!r}"
     )
-    assert "does not look like an Unsloth Studio install" in res.stderr
+    assert "does not look like an Unsloth+ Studio install" in res.stderr
     assert (studio_home / "unsloth_studio" / "bin" / "python").is_file()
 
 
@@ -719,7 +719,7 @@ def test_check_health_accepts_matching_studio_root_id():
     expected_id = "a" * 64
     rc = _run_check_health(
         expected_id,
-        f'{{"status":"healthy","service":"Unsloth UI Backend","studio_root_id":"{expected_id}"}}',
+        f'{{"status":"healthy","service":"Unsloth+ UI Backend","studio_root_id":"{expected_id}"}}',
     )
     assert rc == 0, f"matching studio_root_id must allow attach (rc={rc})"
 
@@ -729,7 +729,7 @@ def test_check_health_rejects_mismatched_studio_root_id():
     other_id = "b" * 64
     rc = _run_check_health(
         expected_id,
-        f'{{"status":"healthy","service":"Unsloth UI Backend","studio_root_id":"{other_id}"}}',
+        f'{{"status":"healthy","service":"Unsloth+ UI Backend","studio_root_id":"{other_id}"}}',
     )
     assert rc != 0, "mismatched studio_root_id must reject attach (workspace isolation)"
 
@@ -738,7 +738,7 @@ def test_check_health_rejects_missing_studio_root_id_field():
     expected_id = "a" * 64
     rc = _run_check_health(
         expected_id,
-        '{"status":"healthy","service":"Unsloth UI Backend"}',
+        '{"status":"healthy","service":"Unsloth+ UI Backend"}',
     )
     assert rc != 0, "missing studio_root_id field must reject attach"
 
@@ -746,7 +746,7 @@ def test_check_health_rejects_missing_studio_root_id_field():
 def test_check_health_no_baked_id_accepts_any_healthy_backend():
     rc = _run_check_health(
         "",
-        '{"status":"healthy","service":"Unsloth UI Backend","studio_root_id":"deadbeef"}',
+        '{"status":"healthy","service":"Unsloth+ UI Backend","studio_root_id":"deadbeef"}',
     )
     assert rc == 0, "no baked id → accept any healthy Unsloth backend"
 
@@ -763,7 +763,7 @@ def test_check_health_handles_arbitrary_id_token():
     expected_id = "f0" + ("ed" * 31)
     rc = _run_check_health(
         expected_id,
-        f'{{"status":"healthy","service":"Unsloth UI Backend","studio_root_id":"{expected_id}"}}',
+        f'{{"status":"healthy","service":"Unsloth+ UI Backend","studio_root_id":"{expected_id}"}}',
     )
     assert rc == 0, "arbitrary 64-hex install id must round-trip cleanly (no JSON escape issue)"
 
@@ -1820,7 +1820,7 @@ def test_env_mode_blocks_interpreterless_venv_without_sentinels(tmp_path):
         "env-mode without sentinels must refuse to replace $VENV_DIR; "
         f"stdout={res.stdout!r} stderr={res.stderr!r}"
     )
-    assert "does not look like an Unsloth Studio install" in res.stderr
+    assert "does not look like an Unsloth+ Studio install" in res.stderr
     assert (venv / "important.txt").is_file(), "unrelated workspace data must survive"
 
 

@@ -279,7 +279,7 @@ def test_wsl_shortcut_script_copies_the_packaged_ico_instead_of_downloading(tmp_
     end = source.index("\\$hasIcon = \\$false", start)
     packaged = tmp_path / "packaged.ico"
     packaged.write_bytes(b"\x00\x00\x01\x00packaged")
-    icon_dir = tmp_path / "Unsloth Studio"
+    icon_dir = tmp_path / "Unsloth+ Studio"
     block = subprocess.run(
         [
             "bash",

@@ -181,7 +181,7 @@ def _colab_login_html(username: str, password: str) -> str:
     <div style="display: inline-block; padding: 20px; background: #ffffff; border: 2px solid #000000;
                 border-radius: 12px; margin: 10px 0; font-family: system-ui, -apple-system, sans-serif;">
         <h2 style="color: #000000; margin: 0 0 12px 0; font-size: 22px; font-weight: 800;">
-            Unsloth Studio Login (Colab)
+            Unsloth+ Studio Login (Colab)
         </h2>
         <p style="color: #333333; margin: 0 0 12px 0; font-size: 14px; font-weight: bold;">
             Log in as <code style="color: #000000 !important; background: #f3f3f3 !important;">{username}</code> with this password. This cell is visible only in
@@ -196,7 +196,7 @@ def _colab_login_html(username: str, password: str) -> str:
 
 def _show_colab_login_credentials(username: str, password: str) -> None:
     from IPython.display import HTML, display
-    logger.info(f"🔐 Unsloth Studio login — user: {username}")
+    logger.info(f"🔐 Unsloth+ Studio login — user: {username}")
     display(HTML(_colab_login_html(username, password)))
 
 
@@ -235,7 +235,7 @@ def _ready_card_html(
                    display: flex; align-items: center; gap: 12px;">
             <img src="https://github.com/unslothai/unsloth/raw/main/studio/frontend/public/unsloth-gem.png"
                  height="48" style="display:block;">
-            Unsloth Studio is Ready!
+            Unsloth+ Studio is Ready!
         </h2>
         <p style="color: #333333; margin: 0 0 8px 0; font-size: 15px; font-weight: bold;">
             {embed_note}
@@ -253,14 +253,14 @@ def _ready_card_html(
                    display: flex; align-items: center; gap: 12px;">
             <img src="https://github.com/unslothai/unsloth/raw/main/studio/frontend/public/unsloth-gem.png"
                  height="48" style="display:block;">
-            Unsloth Studio is Ready!
+            Unsloth+ Studio is Ready!
         </h2>
         <a href="{url}" onclick="var w=window.open(this.href,'_blank');if(!w){{return true;}}return false;"
            style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px;
                   background: #000000; color: white; text-decoration: none; border-radius: 8px;
                   font-weight: 800; font-size: 16px; cursor: pointer;">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            Open Unsloth Studio
+            Open Unsloth+ Studio
         </a>
         <p style="color: #333333; margin: 12px 0 0 0; font-size: 14px; font-weight: bold;">
             If the link doesn't work, you can scroll down to view the UI generated directly in Colab.
@@ -283,7 +283,7 @@ def show_link(
     from IPython.display import display, HTML
 
     url = _url if _url is not None else get_colab_url(port)
-    logger.info(f"🌐 Unsloth Studio URL: {url}")
+    logger.info(f"🌐 Unsloth+ Studio URL: {url}")
     display(
         HTML(
             _ready_card_html(
@@ -362,7 +362,7 @@ def _is_studio_healthy(port: int, timeout: float = 2.0) -> bool:
     import json, urllib.request
     try:
         with urllib.request.urlopen(f"http://localhost:{port}/api/health", timeout = timeout) as r:
-            return json.loads(r.read()).get("service") == "Unsloth UI Backend"
+            return json.loads(r.read()).get("service") == "Unsloth+ UI Backend"
     except Exception:
         return False
 
@@ -399,7 +399,7 @@ def _shareable_link_html(
                   background: #000000; color: white; text-decoration: none; border-radius: 8px;
                   font-weight: 800; font-size: 16px; cursor: pointer;">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
-            Open Unsloth Studio
+            Open Unsloth+ Studio
         </a>
         <p style="color: #333333; margin: 12px 0 0 0; font-size: 14px; font-weight: bold;">
             This Cloudflare HTTPS link works from any device, so you can share it with anyone.
@@ -451,7 +451,7 @@ def _embed_html_iframe(url: str, port: int) -> bool:
   <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;background:#000;">
     <img src="https://github.com/unslothai/unsloth/raw/main/studio/frontend/public/unsloth-gem.png"
          height="26" style="display:block;">
-    <span style="color:#fff;font-weight:700;font-size:15px;letter-spacing:-0.2px;">Unsloth Studio</span>
+    <span style="color:#fff;font-weight:700;font-size:15px;letter-spacing:-0.2px;">Unsloth+ Studio</span>
     <span style="margin-left:auto;color:#666;font-size:11px;font-family:monospace;">{short_url}</span>
   </div>
   <iframe
@@ -477,7 +477,7 @@ def _show_and_embed(
     cloudflare_requested: bool = False,
 ):
     url = get_colab_url(port)
-    logger.info(f"🌐 Unsloth Studio URL: {url}")
+    logger.info(f"🌐 Unsloth+ Studio URL: {url}")
     if cloudflare_url:
         logger.info(f"🔗 Shareable Cloudflare link: {cloudflare_url}")
 
@@ -534,7 +534,7 @@ def start(port: int = 8888, *, cloudflare: "bool | None" = None):
     from utils.stale_packaging import drop_stale_packaging
 
     drop_stale_packaging()
-    logger.info("🦥 Starting Unsloth Studio...")
+    logger.info("🦥 Starting Unsloth+ Studio...")
     use_cloudflare = _colab_wants_cloudflare(cloudflare)
 
     if _is_studio_healthy(port):
@@ -552,7 +552,7 @@ def start(port: int = 8888, *, cloudflare: "bool | None" = None):
                 time.sleep(300)
                 print("=", end = "", flush = True)
         except KeyboardInterrupt:
-            logger.info("\nUnsloth Studio keepalive stopped.")
+            logger.info("\nUnsloth+ Studio keepalive stopped.")
         finally:
             _stop_cloudflare_tunnel()
         return
@@ -578,10 +578,10 @@ def start(port: int = 8888, *, cloudflare: "bool | None" = None):
             cloudflare = False,
         )
     except SystemExit as exc:
-        logger.error(f"❌ Unsloth Studio failed to start: {exc}")
+        logger.error(f"❌ Unsloth+ Studio failed to start: {exc}")
         return
     except Exception as exc:
-        logger.error(f"❌ Unsloth Studio failed to start: {exc}")
+        logger.error(f"❌ Unsloth+ Studio failed to start: {exc}")
         return
 
     # run_server may auto-increment the port.
@@ -603,7 +603,7 @@ def start(port: int = 8888, *, cloudflare: "bool | None" = None):
 
     if not server_ready:
         logger.error(
-            f"❌ Unsloth Studio did not become healthy on port {actual_port}. "
+            f"❌ Unsloth+ Studio did not become healthy on port {actual_port}. "
             "Check for errors above."
         )
         return
@@ -623,7 +623,7 @@ def start(port: int = 8888, *, cloudflare: "bool | None" = None):
             time.sleep(300)
             print("=", end = "", flush = True)
     except KeyboardInterrupt:
-        logger.info("\nUnsloth Studio keepalive stopped.")
+        logger.info("\nUnsloth+ Studio keepalive stopped.")
     finally:
         _stop_cloudflare_tunnel()
 

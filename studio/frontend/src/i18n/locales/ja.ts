@@ -1357,7 +1357,7 @@ export const ja = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "{name} のアカウントメニュー",
     updateAvailable: "アップデートが利用可能です",
     resize: {
@@ -3854,7 +3854,7 @@ export const ja = {
         refreshRate: "更新間隔",
         refreshRateDescription: "フローティングモニターを開いている間、メモリと GPU の使用量を読み取る頻度です。",
         refreshEvery: "{seconds} 秒ごと",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "他のアプリ",
         otherInUse: "その他の使用",
         freeLabel: "空き",
@@ -5163,7 +5163,7 @@ export const ja = {
       reportIssue: "問題を報告",
       license: {
         sectionTitle: "ライセンス",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "GNU AGPL v3.0 の下でオープンソース化されています。",
         libraryLabel: "Unsloth Core",
@@ -9180,7 +9180,7 @@ export const ja = {
     },
     sections: {
       recommended: "おすすめ",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "その他のモデル",
       npu: "NPU",
       exported: "エクスポート済み",

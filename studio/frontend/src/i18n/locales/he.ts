@@ -1391,7 +1391,7 @@ export const he = {
     alpha: "אלפא",
     beta: "בטא",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "תפריט חשבון {name}",
     updateAvailable: "עדכון זמין",
     resize: {
@@ -3938,7 +3938,7 @@ export const he = {
         refreshRate: "קצב רענון",
         refreshRateDescription: "באיזו תדירות המוניטור הצף קורא את השימוש בזיכרון וב-GPU כשהוא פתוח.",
         refreshEvery: "כל {seconds} שנ׳",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "אפליקציות אחרות",
         otherInUse: "שימוש אחר",
         freeLabel: "פנוי",
@@ -5288,7 +5288,7 @@ export const he = {
       reportIssue: "דווח על תקלה",
       license: {
         sectionTitle: "רישיון",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "קוד פתוח תחת GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9352,7 +9352,7 @@ export const he = {
     },
     sections: {
       recommended: "מומלצים",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "מודלים אחרים",
       npu: "NPU",
       exported: "מיוצאים",

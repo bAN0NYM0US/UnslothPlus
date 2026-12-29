@@ -361,7 +361,7 @@ def classify(
             )
         elif "NotInstalled" in preflight:
             reason = (
-                "Unsloth Studio itself is not installed, so there is no backend to "
+                "Unsloth+ Studio itself is not installed, so there is no backend to "
                 "observe. Open the app once and let it finish installing, then re-run"
             )
         elif "AttachedReady" in preflight or "OwnedReady" in preflight:

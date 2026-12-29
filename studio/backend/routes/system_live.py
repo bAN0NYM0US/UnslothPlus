@@ -160,7 +160,7 @@ def _read_processes(psutil: Any) -> tuple[Optional[list[_Process]], Optional[flo
                 rows.append(
                     _Process(
                         pid = process.pid,
-                        name = "Unsloth Studio" if process.pid == root.pid else process.name(),
+                        name = "Unsloth+ Studio" if process.pid == root.pid else process.name(),
                         cpu_s = times.user + times.system,
                         rss_bytes = process.memory_info().rss,
                         threads = process.num_threads(),

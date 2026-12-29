@@ -86,7 +86,7 @@ def tool_error(
     tag: Optional[str] = None,
 ) -> ToolError:
     """``hint`` goes on after the scrub, which would read a route like /v1/models as a path and drop it."""
-    text = _scrub(_brief(message)).strip() or "Unsloth Studio returned an error"
+    text = _scrub(_brief(message)).strip() or "Unsloth+ Studio returned an error"
     if len(text) > _MAX_MESSAGE_CHARS:
         text = text[:_MAX_MESSAGE_CHARS] + "…"
     if hint:

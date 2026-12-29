@@ -31,7 +31,7 @@ def build(
     tag = f"py3-none-{platform}"
     dist_info = f"{NAME}-{VERSION}.dist-info"
     init = (
-        '"""Prebuilt int8 GEMM for Unsloth Studio (loaded with ctypes by diffusion_int8_cutlass)."""\n'
+        '"""Prebuilt int8 GEMM for Unsloth+ Studio (loaded with ctypes by diffusion_int8_cutlass)."""\n'
         "import os\n\n"
         f"ABI_VERSION = {ABI_VERSION}\n"
         f"CUTLASS_SHA = {cutlass_sha!r}\n"
@@ -41,7 +41,7 @@ def build(
         "Metadata-Version: 2.1\n"
         f"Name: {DIST}\n"
         f"Version: {VERSION}\n"
-        "Summary: Prebuilt CUTLASS int8 GEMM with a fused torchao dequant epilogue for Unsloth Studio\n"
+        "Summary: Prebuilt CUTLASS int8 GEMM with a fused torchao dequant epilogue for Unsloth+ Studio\n"
         "License: AGPL-3.0-only\n"
         "Requires-Python: >=3.9\n"
     ).encode()

@@ -18,7 +18,7 @@ fi
 jupyter_port_digits="${JUPYTER_PORT//[[:space:]_]/}"
 jupyter_port_digits="${jupyter_port_digits#+}"
 if [[ "$jupyter_port_digits" =~ ^[0-9]+$ ]] && (( 10#$jupyter_port_digits == UNSLOTH_STUDIO_PORT )); then
-    printf "\033[1;31mERROR:\033[0m JUPYTER_PORT=%s is Unsloth Studio's port inside the container (UNSLOTH_STUDIO_PORT).\n" "$UNSLOTH_STUDIO_PORT" >&2
+    printf "\033[1;31mERROR:\033[0m JUPYTER_PORT=%s is Unsloth+ Studio's port inside the container (UNSLOTH_STUDIO_PORT).\n" "$UNSLOTH_STUDIO_PORT" >&2
     printf "       Leave JupyterLab on 8888 and map the host side instead: -p 9000:8888\n" >&2
     exit 1
 fi
@@ -131,14 +131,14 @@ elif [[ -n "${UNSLOTH_STUDIO_PASSWORD:-}" ]]; then
     STUDIO_NOTE="user unsloth, password from UNSLOTH_STUDIO_PASSWORD env"
     UNSLOTH_STUDIO_PASSWORD_STATE=initial
 else
-    STUDIO_NOTE="user unsloth, generated password printed below once Unsloth Studio is up"
+    STUDIO_NOTE="user unsloth, generated password printed below once Unsloth+ Studio is up"
     UNSLOTH_STUDIO_PASSWORD_STATE=generated
 fi
 unset UNSLOTH_STUDIO_PASSWORD
 export UNSLOTH_STUDIO_PASSWORD_STATE
 _studio_scheme=http
 [[ -n "${UNSLOTH_STUDIO_SSL_CERTFILE:-}" && -n "${UNSLOTH_STUDIO_SSL_KEYFILE:-}" ]] && _studio_scheme=https
-echo "Unsloth Studio  -> ${_studio_scheme}://localhost:${UNSLOTH_STUDIO_PORT}   (${STUDIO_NOTE})"
+echo "Unsloth+ Studio  -> ${_studio_scheme}://localhost:${UNSLOTH_STUDIO_PORT}   (${STUDIO_NOTE})"
 echo "JupyterLab      -> http://localhost:${JUPYTER_PORT}   (${JUPYTER_NOTE})"
 if [[ "${UNSLOTH_JUPYTER_CLOUDFLARE}" == "1" ]]; then
     echo "JupyterLab tunnel-> enabled; public trycloudflare URL appears below once it is up"

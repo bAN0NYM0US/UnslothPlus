@@ -1355,7 +1355,7 @@ export const ko = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "{name} 계정 메뉴",
     updateAvailable: "업데이트 사용 가능",
     resize: {
@@ -3867,7 +3867,7 @@ export const ko = {
         refreshRate: "새로 고침 빈도",
         refreshRateDescription: "플로팅 모니터가 열려 있는 동안 메모리와 GPU 사용량을 읽는 빈도입니다.",
         refreshEvery: "{seconds}초마다",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "다른 앱",
         otherInUse: "기타 사용",
         freeLabel: "여유",
@@ -5178,7 +5178,7 @@ export const ko = {
       reportIssue: "문제 보고",
       license: {
         sectionTitle: "라이선스",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "GNU AGPL v3.0에 따라 공개된 오픈 소스입니다.",
         libraryLabel: "Unsloth Core",
@@ -9218,7 +9218,7 @@ export const ko = {
     },
     sections: {
       recommended: "추천",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "기타 모델",
       npu: "NPU",
       exported: "내보낸 모델",

@@ -161,7 +161,7 @@ def refuse_gguf_on_mlx(model_name, gguf_file):
         "`UNSLOTH_FORCE_GPU_PATH=1` and `UNSLOTH_FORCE_CPU=1` before `import unsloth`, `pip install gguf`, and "
         'pass the repo or folder as `model_name` with `gguf_file = "<file>.gguf"`. The GGUF is dequantized to '
         "16-bit at load.\n"
-        "  3. To only run the GGUF, use llama.cpp or Unsloth Studio."
+        "  3. To only run the GGUF, use llama.cpp or Unsloth+ Studio."
     )
 
 

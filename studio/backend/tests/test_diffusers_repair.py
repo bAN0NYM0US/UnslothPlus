@@ -182,7 +182,7 @@ def test_a_peer_that_started_during_a_slow_prefetch_stops_startup(monkeypatch, t
     recorded = []
     monkeypatch.setattr(dr, "_record_failure", lambda *a: recorded.append(True))
     monkeypatch.setattr(dr, "_peer_holds_pass", lambda: True)
-    with pytest.raises(dr.PeerInstallInProgress, match = "Start Unsloth Studio again"):
+    with pytest.raises(dr.PeerInstallInProgress, match = "Start Unsloth+ Studio again"):
         dr._run_repair(lambda _line: None)
     assert started == ["--prefetch-diffusers-main"]
     assert recorded == [], "the peer's manifest is not ours to mark"
@@ -195,7 +195,7 @@ def test_our_own_install_stopped_at_the_deadline_stops_startup(monkeypatch, tmp_
     pid_file, started = _slow_installer(monkeypatch, tmp_path, timeout_s = 2)
     recorded = []
     monkeypatch.setattr(dr, "_record_failure", lambda *a: recorded.append(True))
-    with pytest.raises(dr.InstallInterrupted, match = "Start Unsloth Studio again"):
+    with pytest.raises(dr.InstallInterrupted, match = "Start Unsloth+ Studio again"):
         dr._run_repair(lambda _line: None, prefetch = False)
     assert started == ["--repair-diffusers-main"]
     assert recorded == [], "the next start has to retry, not skip, a half-finished install"
@@ -209,7 +209,7 @@ def test_a_peer_still_in_the_pass_at_the_deadline_stops_startup_in_time(monkeypa
     monkeypatch.setattr(dr, "_record_failure", lambda *a: recorded.append(True))
     monkeypatch.setattr(dr, "_peer_holds_pass", lambda: True)
     started = time.monotonic()
-    with pytest.raises(dr.PeerInstallInProgress, match = "Start Unsloth Studio again"):
+    with pytest.raises(dr.PeerInstallInProgress, match = "Start Unsloth+ Studio again"):
         dr._run_repair(lambda _line: None, prefetch = False)
     assert time.monotonic() - started < 2 + 40
     assert recorded == []

@@ -65,9 +65,6 @@ mod tcp_listeners;
 mod update;
 mod webview_permissions;
 mod window_visibility;
-#[cfg(windows)]
-mod windows_error_boxes;
-mod windows_job;
 mod x11_threads;
 
 use log::{info, warn};
@@ -2495,7 +2492,6 @@ fn main() {
         info!("GPU rendering: setting=off; WebView2 starts with --disable-gpu");
     }
     let nvidia_launch = nvidia_video_memory::apply_at_launch(config_dir.as_deref());
-    windows_job::initialize();
 
     extend_csp_with_hf_endpoints(&mut context);
     // Restore while hidden, else the 760x560 setup size overwrites the saved layout.

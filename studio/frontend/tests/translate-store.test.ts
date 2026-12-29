@@ -390,7 +390,7 @@ test("a failed save leaves the shared history as it was", async () => {
   assert.deepEqual(sources(), ["Where is the station?", "First"]);
 });
 
-test("History comes from Unsloth Studio, so every browser shows the same list", async () => {
+test("History comes from Unsloth+ Studio, so every browser shows the same list", async () => {
   server.entries = [makeEntry("pc", 5)];
   storage.set("unsloth_translate_history", JSON.stringify([makeEntry("phone", 9, "Bye")]));
   await state().syncHistory();
@@ -407,7 +407,7 @@ test("History comes from Unsloth Studio, so every browser shows the same list", 
   assert.equal(storage.has("unsloth_translate_history"), false, "unsent entries go too");
 });
 
-test("with History off, a translation is never sent to Unsloth Studio", async () => {
+test("with History off, a translation is never sent to Unsloth+ Studio", async () => {
   state().setPrefs({ saveHistory: false });
   state().setSource("Secret");
   await state().translate();

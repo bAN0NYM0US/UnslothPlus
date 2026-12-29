@@ -221,7 +221,7 @@ def test_labext_and_branding() -> None:
 
 
 def main() -> int:
-    print("=== Unsloth Studio/notebook feature validation ===")
+    print("=== Unsloth+ Studio/notebook feature validation ===")
     for t in (
         test_colab_compat,
         test_nb_view,

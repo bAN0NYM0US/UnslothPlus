@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
-# The shared icon is kept while any "Unsloth Studio*.lnk" remains, reciprocal of uninstall.ps1.
+# The shared icon is kept while any "Unsloth+ Studio*.lnk" remains, reciprocal of uninstall.ps1.
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -24,32 +24,32 @@ sed -n '/_drop_shared_icon_if_unused() {/,/^[[:space:]]*}$/p' "$UNINSTALL_SH" > 
 
 make_user() {
     _u=$(mktemp -d "$_TMP_ROOT/user.XXXXXX")
-    mkdir -p "$_u/AppData/Local/Unsloth Studio"
-    : > "$_u/AppData/Local/Unsloth Studio/unsloth.ico"
+    mkdir -p "$_u/AppData/Local/Unsloth+ Studio"
+    : > "$_u/AppData/Local/Unsloth+ Studio/unsloth.ico"
     if [ -n "${1:-}" ]; then
         mkdir -p "$_u/$(dirname "$1")"
         : > "$_u/$1"
     fi
     echo "$_u"
 }
-ICO='AppData/Local/Unsloth Studio/unsloth.ico'
-DIR='AppData/Local/Unsloth Studio'
+ICO='AppData/Local/Unsloth+ Studio/unsloth.ico'
+DIR='AppData/Local/Unsloth+ Studio'
 SM='AppData/Roaming/Microsoft/Windows/Start Menu/Programs'
 
-u=$(make_user "$SM/Unsloth Studio.lnk")
+u=$(make_user "$SM/Unsloth+ Studio.lnk")
 _drop_shared_icon_if_unused "$u"
 assert_file "native Start Menu shortcut -> icon kept" "$u/$ICO"
 assert_dir  "native Start Menu shortcut -> dir kept"  "$u/$DIR"
 
-u=$(make_user "Desktop/Unsloth Studio.lnk")
+u=$(make_user "Desktop/Unsloth+ Studio.lnk")
 _drop_shared_icon_if_unused "$u"
 assert_file "native Desktop shortcut -> icon kept" "$u/$ICO"
 
-u=$(make_user "Desktop/Unsloth Studio (WSL - OtherDistro).lnk")
+u=$(make_user "Desktop/Unsloth+ Studio (WSL - OtherDistro).lnk")
 _drop_shared_icon_if_unused "$u"
 assert_file "other WSL distro shortcut -> icon kept" "$u/$ICO"
 
-u=$(make_user "OneDrive/Desktop/Unsloth Studio.lnk")
+u=$(make_user "OneDrive/Desktop/Unsloth+ Studio.lnk")
 _drop_shared_icon_if_unused "$u"
 assert_file "OneDrive Desktop shortcut -> icon kept" "$u/$ICO"
 

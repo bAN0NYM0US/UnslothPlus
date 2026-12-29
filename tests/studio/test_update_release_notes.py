@@ -754,7 +754,7 @@ def test_a_slow_page_still_loads(notes_module, monkeypatch):
 def test_platform_headings_split_on_a_slash_as_well_as_a_comma(notes_module, heading):
     body = (
         "The announcement.\n\n"
-        "### To update Unsloth or install a new Unsloth Studio, you must use:\n\n"
+        "### To update Unsloth or install a new Unsloth+ Studio, you must use:\n\n"
         f"{heading}\n\n```\ncurl -fsSL https://unsloth.ai/install.sh | sh\n```\n\n"
         "### Kimi K3\n\n- a real change\n"
     )
@@ -2335,7 +2335,7 @@ def test_a_comment_written_as_an_item_first_content_is_a_block(notes_module, run
             "v0.1.43-beta",
             ["## Mac Updates", "## Windows Updates", "## Blackwell GPUs Update"],
             [
-                "To update Unsloth or install a new Unsloth Studio",
+                "To update Unsloth or install a new Unsloth+ Studio",
                 "### macOS, Linux, WSL:",
                 "### Windows:",
                 "irm https://unsloth.ai/install.ps1",
@@ -2348,7 +2348,7 @@ def test_a_comment_written_as_an_item_first_content_is_a_block(notes_module, run
             [
                 "## What's Changed",
                 "## New Contributors",
-                "To update Unsloth or install a new Unsloth Studio",
+                "To update Unsloth or install a new Unsloth+ Studio",
                 "Ensure your version is",
                 "curl -fsSL https://unsloth.ai/install.sh",
                 "irm https://unsloth.ai/install.ps1",
@@ -2396,7 +2396,7 @@ def test_a_heading_that_only_reads_like_boilerplate_is_kept(notes_module):
 def test_an_install_block_introduced_by_a_paragraph_is_dropped(notes_module):
     body = (
         "The announcement.\n\n"
-        "To update Unsloth or install a new Unsloth Studio, you must use the below.\n"
+        "To update Unsloth or install a new Unsloth+ Studio, you must use the below.\n"
         "Ensure your version is `2026.6.9` for the latest.\n\n"
         "MacOS, Linux, WSL:\n```\ncurl -fsSL https://unsloth.ai/install.sh | sh\n```\n\n"
         "Windows:\n```\nirm https://unsloth.ai/install.ps1 | iex\n```\n\n"
@@ -2433,12 +2433,12 @@ def test_a_platform_heading_opens_an_install_block_on_its_own(notes_module):
 
 def test_only_a_paragraph_of_its_own_opens_an_install_block(notes_module):
     continuation = (
-        "Unsloth Studio 2026.5.2 is out.\n"
+        "Unsloth+ Studio 2026.5.2 is out.\n"
         "To update Unsloth, run the installer.\n\n"
         "## Fixes\n\n- a real fix\n"
     )
     stripped = notes_module.strip_release_body(continuation)
-    assert "Unsloth Studio 2026.5.2 is out." in stripped
+    assert "Unsloth+ Studio 2026.5.2 is out." in stripped
     assert "To update Unsloth, run the installer." in stripped
     assert "- a real fix" in stripped
 

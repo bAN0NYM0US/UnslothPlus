@@ -77,7 +77,7 @@ STOPPED_BY_TEXT = {
     "model": "stopped by you",
     "chat_deleted": "stopped when the chat was deleted",
     "account": "stopped when the account was disabled",
-    "shutdown": "stopped when Unsloth Studio shut down",
+    "shutdown": "stopped when Unsloth+ Studio shut down",
     "ceiling": "stopped at the background time limit",
 }
 
@@ -720,7 +720,7 @@ def execute_background_task(
         if task is None:
             return (
                 f'Error: there is no background task "{ref}" in this chat. Background tasks end '
-                "when Unsloth Studio restarts, and ended ones are forgotten after a day.\n"
+                "when Unsloth+ Studio restarts, and ended ones are forgotten after a day.\n"
                 + list_text(thread_id)
             )
 

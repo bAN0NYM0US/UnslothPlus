@@ -297,7 +297,7 @@ export default function unslothSubagent(pi: ExtensionAPI): void {
 	}
 
 	pi.registerProvider(provider, {
-		name: "Unsloth Studio",
+		name: "Unsloth+ Studio",
 		baseUrl,
 		apiKey,
 		api: "openai-completions",

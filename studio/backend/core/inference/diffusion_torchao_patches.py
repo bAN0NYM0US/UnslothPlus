@@ -454,7 +454,7 @@ def _guard_peft_torchao_dispatcher(original):
             warned[0] = True
             kept = ", ".join(cls.__name__ for cls in classes) or "none of them"
             logger.warning(
-                f"Unsloth Studio: This torchao no longer ships "
+                f"Unsloth+ Studio: This torchao no longer ships "
                 f"{' and '.join(missing) or 'a tensor subclass'}, which peft's "
                 f"torchao LoRA dispatcher imports to run one isinstance check "
                 f"({message}), so that dispatcher raised for every LoRA layer. "

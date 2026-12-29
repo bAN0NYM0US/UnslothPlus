@@ -9,8 +9,8 @@ TOOLSET_MODULE = "unsloth_level_tools"
 GAME_TOOLSET_MODULE = "unsloth_game_tools"
 _SOURCE = Path(__file__).with_name(f"{TOOLSET_MODULE}.py")
 _GAME_SOURCE = Path(__file__).with_name(f"{GAME_TOOLSET_MODULE}.py")
-_HOOK_MARKER = "# Unsloth level tools (installed by Unsloth Studio)"
-_GAME_HOOK_MARKER = "# Unsloth game tools (installed by Unsloth Studio)"
+_HOOK_MARKER = "# Unsloth level tools (installed by Unsloth+ Studio)"
+_GAME_HOOK_MARKER = "# Unsloth game tools (installed by Unsloth+ Studio)"
 
 
 def _hook(marker: str, module: str, label: str) -> str:

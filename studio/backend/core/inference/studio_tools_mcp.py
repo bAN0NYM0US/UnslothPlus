@@ -106,7 +106,7 @@ def _revoke(key_id: int) -> None:
     try:
         storage.delete_internal_api_key(key_id)
     except Exception:  # noqa: BLE001 - the key still expires on its own
-        logger.exception("Could not revoke the Unsloth Studio chat tools key %s", key_id)
+        logger.exception("Could not revoke the Unsloth+ Studio chat tools key %s", key_id)
 
 
 async def _call(
@@ -227,7 +227,7 @@ def _stop_scoped_loads(loop: Any, key: str) -> None:
         asyncio.run_coroutine_threadsafe(stop_scoped_loads(key), loop).result(timeout = _STOP_WAIT_S)
     except Exception:  # noqa: BLE001 - the job then fails on its revoked key
         logger.warning(
-            "Could not stop the loads of an Unsloth Studio chat tools call", exc_info = True
+            "Could not stop the loads of an Unsloth+ Studio chat tools call", exc_info = True
         )
 
 
@@ -252,21 +252,21 @@ def call(
         return f"Error: MCP tool '{name}' cancelled"
     account = current_account()
     if keyless_caller(account):
-        return f"Error: MCP tool '{name}' failed: Unsloth Studio tools need an API key or a signed-in session."
+        return f"Error: MCP tool '{name}' failed: Unsloth+ Studio tools need an API key or a signed-in session."
     root_path = _root_path.get()
     app = _studio_app
     loop = server_loop()
     if app is None or loop is None:
         return (
-            f"Error: MCP tool '{name}' failed: Unsloth Studio tools are not ready yet. Try again."
+            f"Error: MCP tool '{name}' failed: Unsloth+ Studio tools are not ready yet. Try again."
         )
     limit = _DEFAULT_WAIT_S if timeout is None or timeout >= 9999 else max(1.0, float(timeout))
     limit = min(limit, _KEY_MAX_S - _KEY_GRACE_S)
     try:
         key, row = _mint(account, limit)
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Could not mint an Unsloth Studio chat tools key: %s", exc)
-        return f"Error: MCP tool '{name}' failed: Unsloth Studio could not authorize this call."
+        logger.warning("Could not mint an Unsloth+ Studio chat tools key: %s", exc)
+        return f"Error: MCP tool '{name}' failed: Unsloth+ Studio could not authorize this call."
     from core.inference.llama_keepwarm import current_request_counted
     from core.inference.load_policy import forget_counted_parent, note_counted_parent
 
@@ -324,7 +324,7 @@ def call(
         except concurrent.futures.CancelledError:
             return f"Error: MCP tool '{name}' cancelled"
         except Exception as exc:  # noqa: BLE001
-            logger.exception("Unsloth Studio chat tool %s failed", name)
+            logger.exception("Unsloth+ Studio chat tool %s failed", name)
             return f"Error: MCP tool '{name}' failed: {exc}"
         if name == "generate_video" and cancel_event is not None and _still_running(result):
             _watch_turn(cancel_event, ticket)

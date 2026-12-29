@@ -1238,7 +1238,7 @@ def _loopback_candidate_bases(base: str) -> list:
     return bases or [base]
 
 
-_STUDIO_SERVICE_MARKER = "Unsloth UI Backend"
+_STUDIO_SERVICE_MARKER = "Unsloth+ UI Backend"
 
 
 def _recorded_loopback_bases(address: Optional[str], port: str) -> list:
@@ -1751,7 +1751,7 @@ class HttpChatBackend:
                 raise RuntimeError(
                     f"The model '{path}' is no longer loaded: the Unsloth server now serves "
                     f"{_served_label(serving)}, not {_served_label(loaded)}. Rerun the command, "
-                    "or load it again in Unsloth Studio."
+                    "or load it again in Unsloth+ Studio."
                 )
         if self._native_resident and not self._native_status(self._native_resident):
             raise RuntimeError("The loaded model changed. Run unsloth chat again.")

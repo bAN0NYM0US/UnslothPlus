@@ -1469,7 +1469,7 @@ export const nl = {
     alpha: "ALFA",
     beta: "BÈTA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Accountmenu van {name}",
     updateAvailable: "Update beschikbaar",
     resize: {
@@ -4098,7 +4098,7 @@ export const nl = {
         refreshRate: "Verversingssnelheid",
         refreshRateDescription: "Hoe vaak de zwevende monitor geheugen- en GPU-gebruik leest terwijl hij open is.",
         refreshEvery: "Elke {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Andere apps",
         otherInUse: "Overig in gebruik",
         freeLabel: "Vrij",
@@ -5557,7 +5557,7 @@ export const nl = {
       reportIssue: "Een probleem melden",
       license: {
         sectionTitle: "Licentie",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Open source onder de GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9757,7 +9757,7 @@ export const nl = {
     },
     sections: {
       recommended: "Aanbevolen",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Andere modellen",
       npu: "NPU",
       exported: "Geëxporteerd",

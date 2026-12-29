@@ -18,7 +18,7 @@ test("chats model matchers delegate to the shared matcher", () => {
 
 test("title and url haystacks match words in any order", () => {
   const haystack = createHaystackCache((item: { title: string; url: string }) => [item.title, item.url]);
-  const entry = { title: "Unsloth Studio · GitHub", url: "https://github.com/unslothai/unsloth" };
+  const entry = { title: "Unsloth+ Studio · GitHub", url: "https://github.com/unslothai/unsloth" };
   assert.ok(haystackHasTerms(haystack(entry), searchTerms("github unsloth")));
   assert.ok(haystackHasTerms(haystack(entry), searchTerms("STUDIO unslothai")));
   assert.ok(!haystackHasTerms(haystack(entry), searchTerms("github gitlab")));

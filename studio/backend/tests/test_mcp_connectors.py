@@ -713,7 +713,7 @@ def test_pasted_configs_fill_environment_references_only_for_a_local_owner(studi
         ("b", "https://b.example/mcp", None),
     ]
     assert errors == [
-        "c: ${MISSING} is not set where Unsloth Studio runs.",
+        "c: ${MISSING} is not set where Unsloth+ Studio runs.",
         "d: only environment variable references can be imported.",
     ]
     assert parse_mcp_config(config) == (
@@ -1798,7 +1798,7 @@ def test_github_setup_prefills_read_only_permissions_and_keeps_token_private():
     link = urlsplit(entry.token_url)
     assert link.netloc == "github.com" and link.path == "/settings/personal-access-tokens/new"
     query = parse_qs(link.query)
-    assert query.pop("name") == ["Unsloth Studio"]
+    assert query.pop("name") == ["Unsloth+ Studio"]
     assert query.pop("description")
     assert query == {key: ["read"] for key in ("contents", "issues", "pull_requests", "metadata")}
     row = _add(

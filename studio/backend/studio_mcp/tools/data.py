@@ -32,7 +32,7 @@ HUB_DATASETS = "/api/hub/datasets"
 UPLOAD_EXTS = (".csv", ".json", ".jsonl", ".parquet")
 IMAGE_EXTS = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp"}
 STALE_REF = (
-    "Unsloth Studio does not know the dataset {ref}. A ref lasts until Unsloth Studio restarts: "
+    "Unsloth+ Studio does not know the dataset {ref}. A ref lasts until Unsloth+ Studio restarts: "
     'call datasets(action="list") for a current one.'
 )
 MAX_CAPTION_CHARS = 2000
@@ -112,7 +112,7 @@ async def datasets(
     <<start_training: Put a listed or uploaded dataset's ``ref`` in start_training's config.local_datasets.>>
     "upload_images" (``name``, ``images``, optional ``captions``): add captioned images to the image dataset ``name``, creating it if needed.
     <<start_training: Pass that ``name`` as config.data_dir to start_training kind "diffusion".>>
-    A ref lasts until Unsloth Studio restarts; then list or upload again.
+    A ref lasts until Unsloth+ Studio restarts; then list or upload again.
     ``hf_token`` is for gated datasets."""
     caller = current_caller()
     if hf_token:
@@ -149,7 +149,7 @@ async def datasets(
         )
         stored = saved.get("stored_path")
         if not isinstance(stored, str) or not stored:
-            raise ToolError("Unsloth Studio did not say where it saved the upload.")
+            raise ToolError("Unsloth+ Studio did not say where it saved the upload.")
         return DatasetsResult(
             uploaded = DatasetUpload(
                 id = leaf_name(stored),

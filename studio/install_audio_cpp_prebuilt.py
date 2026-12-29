@@ -2105,7 +2105,7 @@ def _report_denied(exc: PermissionError, target: Path) -> int:
         in_use = kept = False
     if in_use:
         print(
-            f"error: the audio.cpp runtime is in use ({exc}); stop Unsloth Studio and retry",
+            f"error: the audio.cpp runtime is in use ({exc}); stop Unsloth+ Studio and retry",
             file = sys.stderr,
         )
         return EXIT_BUSY

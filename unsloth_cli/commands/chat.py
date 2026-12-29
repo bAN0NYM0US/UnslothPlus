@@ -441,7 +441,7 @@ def chat(
 
     from unsloth_cli._npu import npu_model_path, npu_needs_studio_message
 
-    # An NPU model runs inside Unsloth Studio, never in this process: no HF config to resolve.
+    # An NPU model runs inside Unsloth+ Studio, never in this process: no HF config to resolve.
     npu_path = None if attach_native else npu_model_path(model)
     found_server, warm_config = {}, None
     if not (picker_guard or npu_path or no_server or is_mlx_distributed):

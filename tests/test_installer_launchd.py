@@ -460,7 +460,7 @@ def test_package_lookup_ignores_a_studio_package_planted_in_cwd(tmp_path):
 def test_installer_asks_no_launchd_question():
     source = INSTALL_SH.read_text(encoding = "utf-8")
     assert not re.search(r"printf[^\n]*launchd[^\n]*\?", source)
-    assert _GATE.search(source).start() < source.index("Start Unsloth Studio now? [Y/n]")
+    assert _GATE.search(source).start() < source.index("Start Unsloth+ Studio now? [Y/n]")
 
 
 def _uninstall_removal_script(uid: str = "501") -> str:

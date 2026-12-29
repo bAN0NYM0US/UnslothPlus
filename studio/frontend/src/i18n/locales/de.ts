@@ -1362,7 +1362,7 @@ export const de = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Kontomenü von {name}",
     updateAvailable: "Update verfügbar",
     resize: {
@@ -3933,7 +3933,7 @@ export const de = {
         refreshRate: "Aktualisierungsrate",
         refreshRateDescription: "Wie oft der schwebende Monitor Speicher- und GPU-Auslastung liest, solange er geöffnet ist.",
         refreshEvery: "Alle {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Andere Apps",
         otherInUse: "Sonstige Nutzung",
         freeLabel: "Frei",
@@ -5269,7 +5269,7 @@ export const de = {
       reportIssue: "Problem melden",
       license: {
         sectionTitle: "Lizenz",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Open Source unter der GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9388,7 +9388,7 @@ export const de = {
     },
     sections: {
       recommended: "Empfohlen",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Weitere Modelle",
       npu: "NPU",
       exported: "Exportiert",

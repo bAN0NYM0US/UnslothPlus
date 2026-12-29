@@ -465,9 +465,9 @@ def _stage_windows_leg(workflow, tmp_path: Path, artifact: str) -> list[str]:
     bundles = tmp_path / f"bundles-{artifact}"
     bundles.mkdir(parents = True, exist_ok = True)
     arch = "arm64" if artifact == "windows-arm64" else "x64"
-    installer = bundles / f"Unsloth Studio_0.1.50_{arch}-setup.exe"
+    installer = bundles / f"Unsloth+ Studio_0.1.50_{arch}-setup.exe"
     installer.write_bytes(b"installer")
-    signature = bundles / f"Unsloth Studio_0.1.50_{arch}-setup.exe.sig"
+    signature = bundles / f"Unsloth+ Studio_0.1.50_{arch}-setup.exe.sig"
     signature.write_text("signature", encoding = "utf-8")
 
     staged = tmp_path / "desktop-release-assets"

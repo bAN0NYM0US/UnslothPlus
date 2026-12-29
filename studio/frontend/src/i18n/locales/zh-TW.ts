@@ -1401,7 +1401,7 @@ export const zhTW = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "{name} 的帳號選單",
     updateAvailable: "有可用的更新",
     resize: {
@@ -3914,7 +3914,7 @@ export const zhTW = {
         refreshRate: "重新整理頻率",
         refreshRateDescription: "浮動監視器開啟時讀取記憶體與 GPU 使用量的頻率。",
         refreshEvery: "每 {seconds} 秒",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "其他應用程式",
         otherInUse: "其他使用",
         freeLabel: "可用",
@@ -5294,7 +5294,7 @@ export const zhTW = {
       reportIssue: "回報問題",
       license: {
         sectionTitle: "授權",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "依 GNU AGPL v3.0 開放原始碼。",
         libraryLabel: "Unsloth Core",
@@ -9286,7 +9286,7 @@ export const zhTW = {
     },
     sections: {
       recommended: "推薦",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "其他模型",
       npu: "NPU",
       exported: "已匯出",

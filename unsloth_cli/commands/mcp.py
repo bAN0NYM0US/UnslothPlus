@@ -37,7 +37,7 @@ from unsloth_cli.commands.start import (
 )
 
 mcp_app = typer.Typer(
-    help = "Connect coding agents to the Unsloth Studio MCP server.",
+    help = "Connect coding agents to the Unsloth+ Studio MCP server.",
     no_args_is_help = True,
     context_settings = {"help_option_names": ["-h", "--help"]},
 )
@@ -350,14 +350,14 @@ def _resolve_base(url: Optional[str]) -> str:
 @mcp_app.command("add")
 def add(
     agent: Agent = typer.Argument(..., help = "The agent to set up."),
-    url: Optional[str] = typer.Option(None, "--url", help = "Unsloth Studio address."),
+    url: Optional[str] = typer.Option(None, "--url", help = "Unsloth+ Studio address."),
     env_var: str = typer.Option("UNSLOTH_API_KEY", "--env-var", help = "Env var with the key."),
     name: str = typer.Option("unsloth-studio", "--name", help = "Server name in the config."),
     timeout: int = typer.Option(300, "--timeout", min = 240, help = "Codex tool timeout (s)."),
     output: Optional[Path] = typer.Option(None, "--output", help = "generic: merge into this file."),
     dry_run: bool = typer.Option(False, "--dry-run", help = "Show the change; write nothing."),
 ) -> None:
-    """Add the Unsloth Studio MCP server to an agent's config. The API key stays in an env var."""
+    """Add the Unsloth+ Studio MCP server to an agent's config. The API key stays in an env var."""
     if not _ENV_VAR_RE.match(env_var):
         _fail(f"--env-var {env_var!r} is not a valid environment variable name.")
     if not _NAME_RE.match(name):
@@ -387,12 +387,12 @@ def add(
         path = output
 
     if state == "written":
-        typer.echo(f"Unsloth Studio MCP set up for {agent.value} in {path}")
+        typer.echo(f"Unsloth+ Studio MCP set up for {agent.value} in {path}")
     elif state == "unchanged":
-        typer.echo(f"Unsloth Studio MCP for {agent.value} is already set up in {path} (unchanged).")
+        typer.echo(f"Unsloth+ Studio MCP for {agent.value} is already set up in {path} (unchanged).")
     elif state == "dry-run":
         typer.echo("Dry run: nothing was written.")
-    typer.echo(f"Set {env_var} to an Unsloth Studio API key (Settings → API) where it starts.")
+    typer.echo(f"Set {env_var} to an Unsloth+ Studio API key (Settings → API) where it starts.")
     if not os.environ.get(env_var):
         typer.echo(f"{env_var} is not set in this shell.")
     if agent is Agent.claude_code:
@@ -509,7 +509,7 @@ def gather_mcp_facts(env_var: str = "UNSLOTH_API_KEY", timeout: float = 5.0) -> 
     status, detail = _probe(f"{facts.base}/mcp/", key, timeout, _INITIALIZE)
     if status == 404:
         facts.mcp = "off"
-    elif status == 405:  # an Unsloth Studio from before MCP: its page catch-all takes GET only
+    elif status == 405:  # an Unsloth+ Studio from before MCP: its page catch-all takes GET only
         facts.mcp = "absent"
     elif status == 401:
         facts.mcp, facts.mcp_detail = "refused", detail
@@ -524,24 +524,24 @@ def mcp_verdict(facts: McpFacts) -> Tuple[bool, List[str], List[str]]:
     """(healthy, hints, advice). Advice never makes the verdict fail."""
     var, hints = facts.env_var, []
     key_hints = {
-        "missing": f"Set {var} to an Unsloth Studio API key (Settings → API).",
+        "missing": f"Set {var} to an Unsloth+ Studio API key (Settings → API).",
         "unsent": f"{facts.base} is not on this machine; set UNSLOTH_STUDIO_URL to test the key.",
-        "unverified": f"{facts.base} did not prove it is this machine's Unsloth Studio, so {var} "
+        "unverified": f"{facts.base} did not prove it is this machine's Unsloth+ Studio, so {var} "
         "was not sent. If it is (for example through an SSH tunnel), set UNSLOTH_STUDIO_URL.",
-        "invalid": f"Unsloth Studio refused the key in {var}. Create one in Settings → API.",
-        "error": f"Unsloth Studio failed while checking the key: {facts.key_detail}",
+        "invalid": f"Unsloth+ Studio refused the key in {var}. Create one in Settings → API.",
+        "error": f"Unsloth+ Studio failed while checking the key: {facts.key_detail}",
     }
     mcp_hints = {
-        "off": "Turn on Settings → Agents → Allow agent connections, or start Unsloth Studio "
+        "off": "Turn on Settings → Agents → Allow agent connections, or start Unsloth+ Studio "
         "with UNSLOTH_STUDIO_ENABLE_MCP=1.",
-        "absent": "This Unsloth Studio has no MCP server. Update it: unsloth studio update",
+        "absent": "This Unsloth+ Studio has no MCP server. Update it: unsloth studio update",
         "refused": f"The MCP server refused the key: {facts.mcp_detail}",
         "error": f"The MCP server did not answer properly: {facts.mcp_detail}",
     }
     if facts.base is None:
         where = os.environ.get("UNSLOTH_STUDIO_URL") or _DEFAULT_BASE
         hints.append(
-            f"Unsloth Studio is not reachable at {where}. Start it, or set UNSLOTH_STUDIO_URL."
+            f"Unsloth+ Studio is not reachable at {where}. Start it, or set UNSLOTH_STUDIO_URL."
         )
     else:
         hints += [key_hints[facts.key]] if facts.key in key_hints else []
@@ -549,7 +549,7 @@ def mcp_verdict(facts: McpFacts) -> Tuple[bool, List[str], List[str]]:
         if facts.mcp in mcp_hints and not (facts.mcp == "refused" and facts.key != "valid"):
             hints.append(mcp_hints[facts.mcp])
     advice = [
-        f"{label} gives a tool {s:g} s; Unsloth Studio tools can wait {_MCP_WAIT_CAP_S} s. {fix}"
+        f"{label} gives a tool {s:g} s; Unsloth+ Studio tools can wait {_MCP_WAIT_CAP_S} s. {fix}"
         for label, s, fix in facts.timeouts
         if s < _MCP_WAIT_CAP_S
     ]
@@ -568,7 +568,7 @@ def mcp_doctor(env_var: str = "UNSLOTH_API_KEY", timeout: float = 5.0) -> int:
     }
     if facts.base and facts.key in checked:
         key += f", {checked[facts.key]}"
-    typer.echo("=== Unsloth Studio MCP ===")
+    typer.echo("=== Unsloth+ Studio MCP ===")
     typer.echo(f"  server: {facts.base or 'not reachable'}")
     typer.echo(f"  API key ({env_var}): {key}")
     if facts.base:

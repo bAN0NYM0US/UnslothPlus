@@ -61,7 +61,7 @@ def require_converter_deps() -> None:
     missing = [m for m in CONVERTER_MODULES if importlib.util.find_spec(m) is None]
     if missing:
         raise RuntimeError(
-            f"The Q4NX converter needs {', '.join(missing)}, which this Unsloth Studio install "
+            f"The Q4NX converter needs {', '.join(missing)}, which this Unsloth+ Studio install "
             "lacks (a GGUF-only install has no torch)."
         )
 

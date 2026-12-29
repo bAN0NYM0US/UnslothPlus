@@ -2636,7 +2636,7 @@ class LlamaFlagCatalogResponse(BaseModel):
     )
     managed: list[str] = Field(
         default_factory = list,
-        description = "Flags Unsloth Studio owns; validate_extra_args rejects these outright",
+        description = "Flags Unsloth+ Studio owns; validate_extra_args rejects these outright",
     )
     switch_flags: list[str] = Field(
         default_factory = list,
@@ -8192,7 +8192,7 @@ class AudioRunResponse(BaseModel):
     )
     applied: Dict[str, Any] = Field(
         default_factory = dict,
-        description = "Values Unsloth Studio used for settings it can change, e.g. duration_s",
+        description = "Values Unsloth+ Studio used for settings it can change, e.g. duration_s",
     )
     warnings: List[str] = Field(default_factory = list)
 
@@ -8385,7 +8385,7 @@ class AudioVoiceListResponse(BaseModel):
 
 
 class AudioCatalogModel(BaseModel):
-    """One audio.cpp model Unsloth Studio can offer: an umbrella folder or a Community repo."""
+    """One audio.cpp model Unsloth+ Studio can offer: an umbrella folder or a Community repo."""
 
     id: str
     repo_id: str
@@ -8440,10 +8440,10 @@ class VideoJobCreateRequest(BaseModel):
         description = "'<width>x<height>', a resolution preset of the loaded family. Left out, a clip "
         "with a start or end picture takes a canvas near the picture's shape.",
     )
-    # Unsloth Studio extensions; a plain OpenAI request leaves them all out.
+    # Unsloth+ Studio extensions; a plain OpenAI request leaves them all out.
     seed: MediaSeed = Field(
         None,
-        description = "Seed for a repeatable take. Omitted or -1: Unsloth Studio draws one and returns "
+        description = "Seed for a repeatable take. Omitted or -1: Unsloth+ Studio draws one and returns "
         "it on the job.",
     )
     negative_prompt: Optional[str] = Field(
@@ -8486,7 +8486,7 @@ class VideoJobCreateRequest(BaseModel):
         None,
         max_length = 3,
         description = "Voice or score references, at most 3 of up to 24 MB each: a file upload, a "
-        'base64 data URL or an Unsloth Studio audio id {"input_id" | "clip_id" | "voice_id": ...}. '
+        'base64 data URL or an Unsloth+ Studio audio id {"input_id" | "clip_id" | "voice_id": ...}. '
         "The prompt calls them <Audio 1>, <Audio 2>, ... in order. They need a reference image "
         "to go with. Inline audio counts toward the request body's 32 MB, so send larger or "
         "several clips as ids (POST /v1/audio/inputs stores one).",
@@ -8564,11 +8564,11 @@ class VideoJob(BaseModel):
     prompt: Optional[str] = None
     size: str
     seconds: str
-    # Unsloth Studio extension: the seed this take used; null on jobs from before seeds were kept.
+    # Unsloth+ Studio extension: the seed this take used; null on jobs from before seeds were kept.
     seed: Optional[int] = None
     error: Optional[VideoJobError] = None
     remixed_from_video_id: Optional[str] = None
-    # Unsloth Studio extension, while queued: 1-based queue place (1 is next) and estimated seconds until start.
+    # Unsloth+ Studio extension, while queued: 1-based queue place (1 is next) and estimated seconds until start.
     queue_position: Optional[int] = None
     eta_seconds: Optional[float] = None
 

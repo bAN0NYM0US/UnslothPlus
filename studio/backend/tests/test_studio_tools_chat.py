@@ -62,7 +62,7 @@ def studio_home(tmp_path, monkeypatch):
 
 @pytest.fixture
 def server_loop(monkeypatch):
-    """Stands in for Unsloth Studio's own event loop, which the chat tool loop hands work to."""
+    """Stands in for Unsloth+ Studio's own event loop, which the chat tool loop hands work to."""
     loop = asyncio.new_event_loop()
     thread = threading.Thread(target = loop.run_forever, daemon = True)
     thread.start()
@@ -140,7 +140,7 @@ def add_row(account, **fields):
     from models.mcp_servers import McpServerCreate
     from routes.mcp_servers import create_mcp_server
 
-    payload = McpServerCreate(display_name = "Unsloth Studio", url = URL, **fields)
+    payload = McpServerCreate(display_name = "Unsloth+ Studio", url = URL, **fields)
     create = create_mcp_server(payload, current_subject = account.username)
     return run_as(account, asyncio.run, create)
 
@@ -208,7 +208,7 @@ def test_a_call_runs_as_the_owner_through_the_bridge_with_a_deleted_short_lived_
     minted = minted_keys(monkeypatch)
 
     def no_session(*a, **k):
-        raise AssertionError("the Unsloth Studio tools row must not use a pooled session")
+        raise AssertionError("the Unsloth+ Studio tools row must not use a pooled session")
 
     monkeypatch.setattr(mcp_client, "_call_session_tool", no_session)
     result = call_tool_sync(timeout = None, scope = "thread:1")
@@ -447,7 +447,7 @@ def test_a_chat_tool_loads_only_beside_and_is_told_to_ask_the_user(server_loop, 
     result = bridge(OWNER, "generate_audio", {"workflow": "music", "text": "lofi", "model": music})
     assert policies == ["beside_only"] and "[not_loaded kind=audio]" in result, result
     assert "load_model" not in result and "unload_model" not in result
-    assert "on the Audio page in Unsloth Studio" in result
+    assert "on the Audio page in Unsloth+ Studio" in result
 
 
 def _http_request(caller = None):
@@ -503,7 +503,7 @@ def test_chat_works_with_agent_access_off_and_its_key_cannot_use_mcp(server_loop
     headers = {**MCP_HEADERS, "Authorization": f"Bearer {app.state.seen[0]['token']}"}
     refused = http.post("/mcp/", json = listing, headers = headers)
     assert refused.status_code == 401
-    assert refused.json() == {"detail": "Workflow keys cannot use Unsloth Studio MCP"}
+    assert refused.json() == {"detail": "Workflow keys cannot use Unsloth+ Studio MCP"}
     (key,) = [k for k in storage.list_api_keys("unsloth", True) if k["name"] == KEY_NAME]
     assert revoked == [key["id"]]
     storage.revoke_internal_api_key(key["id"])
@@ -774,7 +774,7 @@ def test_the_chat_schemas_offer_only_the_kinds_it_may_load():
 
 
 KINDS_ONLY = "only image, video and speech-to-text"
-CATALOG_ONLY = "only models in the Unsloth Studio catalog"
+CATALOG_ONLY = "only models in the Unsloth+ Studio catalog"
 
 
 @pytest.mark.parametrize(

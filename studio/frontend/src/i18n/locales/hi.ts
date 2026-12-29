@@ -1360,7 +1360,7 @@ export const hi = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "{name} का खाता मेनू",
     updateAvailable: "अपडेट उपलब्ध है",
     resize: {
@@ -3901,7 +3901,7 @@ export const hi = {
         refreshRate: "रीफ़्रेश दर",
         refreshRateDescription: "खुला रहने पर फ़्लोटिंग मॉनिटर कितनी बार मेमोरी और GPU उपयोग पढ़ता है।",
         refreshEvery: "हर {seconds} से.",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "अन्य ऐप्स",
         otherInUse: "अन्य उपयोग",
         freeLabel: "खाली",
@@ -5224,7 +5224,7 @@ export const hi = {
       reportIssue: "समस्या रिपोर्ट करें",
       license: {
         sectionTitle: "लाइसेंस",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "GNU AGPL v3.0 के तहत ओपन सोर्स।",
         libraryLabel: "Unsloth Core",
@@ -9296,7 +9296,7 @@ export const hi = {
     },
     sections: {
       recommended: "अनुशंसित",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "अन्य मॉडल",
       npu: "NPU",
       exported: "एक्सपोर्ट किए गए",

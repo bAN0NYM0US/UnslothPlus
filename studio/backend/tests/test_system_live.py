@@ -29,7 +29,7 @@ def _sample(
     cpu_s = 0.0,
     child = None,
 ):
-    processes = [_Process(pid = 1, name = "Unsloth Studio", cpu_s = cpu_s, rss_bytes = 100, threads = 12)]
+    processes = [_Process(pid = 1, name = "Unsloth+ Studio", cpu_s = cpu_s, rss_bytes = 100, threads = 12)]
     if child is not None:
         processes.append(child)
     return _Sample(
@@ -52,7 +52,7 @@ def test_first_reading_is_a_baseline_with_no_rates():
     assert reading["process"]["threads"] == 12
     assert reading["process"]["started_at"] == 1_000.0
     assert reading["process"]["processes"] == [
-        {"pid": 1, "name": "Unsloth Studio", "cpu_percent": None, "rss_bytes": 100, "threads": 12}
+        {"pid": 1, "name": "Unsloth+ Studio", "cpu_percent": None, "rss_bytes": 100, "threads": 12}
     ]
 
 
@@ -85,7 +85,7 @@ def test_processes_rate_per_pid_and_a_new_child_has_no_rate_yet():
     rows = reading["process"]["processes"]
     assert [(row["name"], row["cpu_percent"]) for row in rows] == [
         ("llama-server", 100.0),
-        ("Unsloth Studio", 0.0),
+        ("Unsloth+ Studio", 0.0),
     ]
     assert reading["process"]["threads"] == 16
     restarted = _Process(pid = 9, name = "llama-server", cpu_s = 0.5, rss_bytes = 6_000, threads = 4)
@@ -214,7 +214,7 @@ def test_process_rows_match_psutils_own_walk(monkeypatch, grandchild):
     rows = _tree_rows()
     monkeypatch.setattr(system_live, "linux_descendant_pids", lambda pid: None)
     walked = _tree_rows()
-    assert rows[0] == walked[0] and rows[0][1] == "Unsloth Studio"
+    assert rows[0] == walked[0] and rows[0][1] == "Unsloth+ Studio"
     assert set(rows) == set(walked) and len(rows) == len(walked)
     assert set(grandchild) <= {pid for pid, _ in rows}
 
@@ -234,7 +234,7 @@ def test_a_child_that_exits_during_the_walk_is_left_out(monkeypatch):
     gone = subprocess.Popen([sys.executable, "-c", ""])
     gone.wait()
     monkeypatch.setattr(system_live, "linux_descendant_pids", lambda pid: [gone.pid])
-    assert [name for _, name in _tree_rows()] == ["Unsloth Studio"]
+    assert [name for _, name in _tree_rows()] == ["Unsloth+ Studio"]
 
 
 def test_route_requires_auth():

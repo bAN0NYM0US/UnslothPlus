@@ -17,7 +17,7 @@ from studio_mcp.outputs import ExportJobRef
 from studio_mcp.tools import EXPORT_STATUS, PUBLISHES, present, route_json
 
 RUNNING = (
-    "Another export is running. Unsloth Studio exports one at a time, so try again when it ends."
+    "Another export is running. Unsloth+ Studio exports one at a time, so try again when it ends."
 )
 
 
@@ -28,7 +28,7 @@ def checked_save_directory(value: str) -> str:
         raise ToolError("save_directory must name a folder.")
     if text.startswith(("/", "\\", "~")) or re.match(r"^[A-Za-z]:", text):
         raise ToolError(
-            "save_directory must be relative to Unsloth Studio's exports folder, not an absolute path."
+            "save_directory must be relative to Unsloth+ Studio's exports folder, not an absolute path."
         )
     if ".." in re.split(r"[\\/]", text):
         raise ToolError("save_directory must not contain '..'.")

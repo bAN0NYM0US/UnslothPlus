@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""Unsloth Studio passes explicit cache snapshots because HF reads cache env vars at import."""
+"""Unsloth+ Studio passes explicit cache snapshots because HF reads cache env vars at import."""
 
 from __future__ import annotations
 

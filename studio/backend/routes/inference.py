@@ -680,7 +680,7 @@ def _reject_unresumable_thought(payload, llama_backend, reject) -> None:
         raise reject(
             400,
             "This llama.cpp build cannot resume a response that stopped mid-thought. "
-            "Update Unsloth Studio for a newer Unsloth optimized llama.cpp, or use Retry.",
+            "Update Unsloth+ Studio for a newer Unsloth optimized llama.cpp, or use Retry.",
         )
 
 
@@ -4823,7 +4823,7 @@ async def artifact_preview_page(token: str):
     if entry is None or time.monotonic() - entry[0] > _ARTIFACT_PAGE_TTL_SECONDS:
         _artifact_pages.pop(token, None)
         return Response(
-            content = "This preview has expired. Open it again from the chat in Unsloth Studio.",
+            content = "This preview has expired. Open it again from the chat in Unsloth+ Studio.",
             status_code = 404,
             media_type = "text/plain; charset=utf-8",
             headers = {"Cache-Control": "no-store"},
@@ -6788,7 +6788,7 @@ def _full_access_tip(code_tools: list[str]) -> str:
     else:
         subject = "The " + ", ".join(code_tools[:-1]) + f" and {code_tools[-1]} tools run"
     return (
-        subject + " where Unsloth Studio is running, with the code sandbox and the "
+        subject + " where Unsloth+ Studio is running, with the code sandbox and the "
         "approval prompts disabled, so you can inspect and change whatever that "
         "process can reach. That is not necessarily the device the user is viewing "
         "this on, and it may be a remote host or a container that mounts only some "
@@ -6949,7 +6949,7 @@ def _skill_tool_tip(
         if can_run_scripts
         else " No local python or terminal tool is available, so a skill's bundled scripts cannot "
         "run: follow its written instructions, never claim to have run a script, and when a step "
-        "needs one, tell the user it needs Unsloth Studio's local Tools."
+        "needs one, tell the user it needs Unsloth+ Studio's local Tools."
     )
     return (
         "Enabled Agent Skills are listed below. Use their descriptions to select one when "
@@ -12475,7 +12475,7 @@ def _serves_alias_load_settings(switch):
             f"The alias '{alias['name']}' has its own load settings, and '{alias['model']}' is "
             "loaded with different ones. This request could not reload it: that needs 'Switch "
             "model by request' on under Settings > API and an API key that may load models. Or "
-            "load the model with these settings in Unsloth Studio.",
+            "load the model with these settings in Unsloth+ Studio.",
         )
 
     return wrapper
@@ -12666,16 +12666,16 @@ async def _unavailable_model_message(requested_model: str) -> str:
             # Check `downloaded`: resolver-withheld checkpoints never enter the catalog.
             return (
                 f"The model '{requested_model}' is not downloaded on this server, and none of "
-                "the downloaded models is a chat model. Download one in Unsloth Studio, "
+                "the downloaded models is a chat model. Download one in Unsloth+ Studio, "
                 "or list what is here with GET /v1/models."
             )
         return (
             f"The model '{requested_model}' is not downloaded on this server, and no "
-            "models are downloaded yet. Download one in Unsloth Studio."
+            "models are downloaded yet. Download one in Unsloth+ Studio."
         )
     return (
         f"The model '{requested_model}' is not downloaded on this server. "
-        f"Available models: {available}. Download more in Unsloth Studio, "
+        f"Available models: {available}. Download more in Unsloth+ Studio, "
         "or list them with GET /v1/models."
     )
 
@@ -12710,7 +12710,7 @@ async def _no_model_loaded_error(
             if fastapi_request is not None and await _keyless_caller_held_back(fastapi_request):
                 return status, (
                     f"No model is loaded, and keyless API access cannot load '{named}' by "
-                    "request. Load it in Unsloth Studio, or send an Unsloth API key."
+                    "request. Load it in Unsloth+ Studio, or send an Unsloth API key."
                 )
             return status, _no_model_loaded_detail(base)
         message = await _unavailable_model_message(named)
@@ -13420,7 +13420,7 @@ async def _reject_unservable_model(
         _loaded_satisfies, requested_model
     ):
         message = (
-            f"The NPU model '{requested_model}' is not loaded. Load it in Unsloth Studio, or turn "
+            f"The NPU model '{requested_model}' is not loaded. Load it in Unsloth+ Studio, or turn "
             "on 'Switch model by request' under Settings > API to load it from a request."
         )
         path = getattr(getattr(fastapi_request, "url", None), "path", None)
@@ -13556,19 +13556,19 @@ async def _reject_unservable_model(
         message = (
             f"The model '{requested_model}' is downloaded but not loaded, and keyless API "
             "access can only use the loaded model. Send an Unsloth API key to switch "
-            "models by request, or load it in Unsloth Studio."
+            "models by request, or load it in Unsloth+ Studio."
         )
     elif switchable:
         status_code, code = 503, "model_switch_failed"
         message = (
             f"The model '{requested_model}' is downloaded, but this server could not "
-            "switch to it. Retry shortly, or load it in Unsloth Studio."
+            "switch to it. Retry shortly, or load it in Unsloth+ Studio."
         )
     elif torn:
         status_code, code = 404, "model_not_found"
         message = (
             f"The model '{requested_model}' is only partly downloaded on this server, so it "
-            "cannot be served. Finish the download in Unsloth Studio."
+            "cannot be served. Finish the download in Unsloth+ Studio."
         )
     elif trained:
         status_code, code = 404, "model_not_found"
@@ -13581,7 +13581,7 @@ async def _reject_unservable_model(
         message = (
             f"The model '{requested_model}' is downloaded but not loaded, and "
             "'Switch model by request' is off, so this server can only serve the "
-            "loaded model. Turn it on in Unsloth Studio under Settings > API."
+            "loaded model. Turn it on in Unsloth+ Studio under Settings > API."
         )
     else:
         status_code, code = 404, "model_not_found"
@@ -13950,11 +13950,11 @@ async def _npu_path_for_display_name(
     if may_load:
         message = (
             f"No NPU model is named '{requested_model}'. GET /api/npu/models lists them, "
-            "with the name Unsloth Studio shows in hf_repo."
+            "with the name Unsloth+ Studio shows in hf_repo."
         )
     else:
         message = (
-            f"The NPU model '{requested_model}' is not loaded. Load it in Unsloth Studio, or turn "
+            f"The NPU model '{requested_model}' is not loaded. Load it in Unsloth+ Studio, or turn "
             "on 'Switch model by request' under Settings > API to load it from a request."
         )
     raise _refuse(404, message, "model_not_found")
@@ -61776,7 +61776,7 @@ async def transcribe_audio_input(
 
 @studio_router.get("/audio/catalog", response_model = AudioCatalogResponse)
 async def audio_catalog(current_subject: str = Depends(get_current_subject)):
-    """The audio.cpp models Unsloth Studio can offer, filtered to what this account may see."""
+    """The audio.cpp models Unsloth+ Studio can offer, filtered to what this account may see."""
     from core.inference.audio_cpp_catalog import audio_catalog_payload
 
     try:
@@ -61789,7 +61789,7 @@ async def audio_catalog(current_subject: str = Depends(get_current_subject)):
         logger.debug("audio.cpp catalog failed", exc_info = True)
         raise HTTPException(
             status_code = 503,
-            detail = "Unsloth Studio could not list audio models right now.",
+            detail = "Unsloth+ Studio could not list audio models right now.",
         ) from None
 
     def _estimate_rows() -> None:
@@ -61817,7 +61817,7 @@ async def audio_catalog(current_subject: str = Depends(get_current_subject)):
 
 @studio_router.get("/media/catalog")
 async def media_catalog(current_subject: str = Depends(get_current_subject)):
-    """The image and video models Unsloth Studio can offer, filtered to what this account may see."""
+    """The image and video models Unsloth+ Studio can offer, filtered to what this account may see."""
     from core.inference.diffusion_device import resolve_diffusion_device_target
     from core.inference.media_catalog import MediaCatalogResponse, media_catalog_payload
 
@@ -61837,7 +61837,7 @@ async def media_catalog(current_subject: str = Depends(get_current_subject)):
         logger.debug("media catalog failed", exc_info = True)
         raise HTTPException(
             status_code = 503,
-            detail = "Unsloth Studio could not list image and video models right now.",
+            detail = "Unsloth+ Studio could not list image and video models right now.",
         ) from None
     return MediaCatalogResponse(models = rows)
 

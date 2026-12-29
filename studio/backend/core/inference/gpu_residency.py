@@ -1372,7 +1372,7 @@ def mlx_worker_footprint_mib(orch) -> Optional[int]:
 
 
 _CHAT_LOADING_MESSAGE = (
-    "Unsloth Studio is loading a chat model on this GPU. Retry once it has finished loading."
+    "Unsloth+ Studio is loading a chat model on this GPU. Retry once it has finished loading."
 )
 
 

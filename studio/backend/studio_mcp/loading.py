@@ -185,7 +185,7 @@ def outcome(job: LoadJob) -> LoadResult:
         return job.result
     if job.status == "cancelled":
         raise ToolError(f"The load of {job.model} was cancelled")
-    raise ToolError(job.error or f"Unsloth Studio did not load {job.model}")
+    raise ToolError(job.error or f"Unsloth+ Studio did not load {job.model}")
 
 
 async def wait_load(ctx: Optional[Context], job: LoadJob, deadline: float) -> LoadResult:
@@ -445,7 +445,7 @@ async def load_llm(
                 raise
             raise tool_error(str(error), hint) from error
         if not isinstance(payload, dict):
-            raise ToolError("Unsloth Studio did not confirm the load")
+            raise ToolError("Unsloth+ Studio did not confirm the load")
         loaded = opt_text(payload.get("model")) or model
         chat = before.get("llm") or []
         status = await _read_json(caller, "/api/inference/status") if chat else None
@@ -489,7 +489,7 @@ async def load_llm(
 async def _watch_llm(
     caller: Caller, kind: str, model: str, before: dict[str, list[str]], job: LoadJob
 ) -> LoadResult:
-    """Follow a chat load Unsloth Studio is already running, until it serves ``model`` or stops loading it."""
+    """Follow a chat load Unsloth+ Studio is already running, until it serves ``model`` or stops loading it."""
     poll = _llm_poll(caller, model)
     misses = 0
     while True:
@@ -498,13 +498,13 @@ async def _watch_llm(
         if not isinstance(status, dict):
             misses += 1
             if misses >= _IDLE_POLLS:
-                raise ToolError(f"Unsloth Studio stopped answering while loading {model}")
+                raise ToolError(f"Unsloth+ Studio stopped answering while loading {model}")
             continue
         misses = 0
         if not any(_same(name, model) for name in strings(status.get("loading"))):
             if any(_same_id(name, model) for name in strings(status.get("serving"))):
                 return await finish_load(caller, kind, model, before, {})
-            raise ToolError(f"Unsloth Studio stopped loading {model} before it was ready")
+            raise ToolError(f"Unsloth+ Studio stopped loading {model} before it was ready")
         try:
             progress = await asyncio.wait_for(poll(), timeout = READ_S)
         except Exception:
@@ -795,7 +795,7 @@ async def _media_ready(
             idle += 1
             if idle >= _IDLE_POLLS:
                 raise ToolError(
-                    f"Unsloth Studio stopped reporting the {kind} load without loading {model}. "
+                    f"Unsloth+ Studio stopped reporting the {kind} load without loading {model}. "
                     "Another model load or a training run may be using the GPU; check studio_status and try again."
                 )
         else:
@@ -806,7 +806,7 @@ async def _media_ready(
         await asyncio.sleep(POLL_INTERVAL_S)
     status = await route_json("GET", routes["status"], caller = caller)
     if not _resident_matches(status, model, body):
-        raise ToolError(f"Unsloth Studio did not finish loading {model} as the {kind} model")
+        raise ToolError(f"Unsloth+ Studio did not finish loading {model} as the {kind} model")
     return status
 
 
@@ -840,7 +840,7 @@ async def _unload_media(caller: Caller, kind: str) -> UnloadResult:
         before = as_dict(status_read.result())
     except asyncio.TimeoutError:
         raise ToolError(
-            f"Unsloth Studio did not answer the {kind} status read within {READ_S:.0f} s. Loads this "
+            f"Unsloth+ Studio did not answer the {kind} status read within {READ_S:.0f} s. Loads this "
             f"call stopped were ended, but a resident {kind} model may still be loaded; try unload_model again."
         ) from None
     model = (
@@ -856,7 +856,7 @@ async def _unload_media(caller: Caller, kind: str) -> UnloadResult:
         # Load ids changed mid-read: a blind unload could end a newer load.
         if not unloaded:
             raise ToolError(
-                f"Unsloth Studio could not identify the loaded {kind} model while loads were changing; "
+                f"Unsloth+ Studio could not identify the loaded {kind} model while loads were changing; "
                 "nothing was unloaded. Try unload_model again."
             )
     elif resident is None:
@@ -1063,7 +1063,7 @@ async def download_stt(
             return
         if model in strings(as_dict(state).get("downloaded_models")):
             return
-        raise ToolError(f"Unsloth Studio stopped downloading {model} before it finished")
+        raise ToolError(f"Unsloth+ Studio stopped downloading {model} before it finished")
 
 
 async def load_stt(
@@ -1094,7 +1094,7 @@ async def load_stt(
     resident = opt_text(loaded.get("loaded_model")) if isinstance(loaded, dict) else None
     if resident is None:
         raise ToolError(
-            f"Unsloth Studio did not keep {model} loaded; another load may have replaced it"
+            f"Unsloth+ Studio did not keep {model} loaded; another load may have replaced it"
         )
     return LoadResult(kind = "stt", model = resident)
 
@@ -1168,7 +1168,7 @@ async def unload_stt(caller: Caller, model: Optional[str]) -> UnloadResult:
 
 
 async def unload_all(caller: Caller) -> UnloadAllResult:
-    """Unload every chat slot, then the image, video and speech-to-text models. The embedding model is Unsloth Studio's own and stays. A step that fails does not stop the rest; the error then names what was unloaded and what was not."""
+    """Unload every chat slot, then the image, video and speech-to-text models. The embedding model is Unsloth+ Studio's own and stays. A step that fails does not stop the rest; the error then names what was unloaded and what was not."""
     failed: list[str] = []
 
     async def unload(name: str, target: str) -> None:
@@ -1183,7 +1183,7 @@ async def unload_all(caller: Caller) -> UnloadAllResult:
         try:
             return await asyncio.wait_for(_llm_resident(caller), READ_S)
         except asyncio.TimeoutError:
-            raise ToolError("Unsloth Studio did not say which chat models are loaded") from None
+            raise ToolError("Unsloth+ Studio did not say which chat models are loaded") from None
 
     unloaded: list[SlotModel] = []
     for job in LOADS.running(caller.account_id):

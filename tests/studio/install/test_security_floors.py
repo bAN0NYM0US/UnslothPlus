@@ -127,6 +127,6 @@ def test_the_limits_agree_with_the_versions_windows_gets() -> None:
 
 def test_every_pass_asks_after_the_studio_requirements() -> None:
     source = pathlib.Path(ips.__file__).read_text(encoding = "utf-8")
-    assert source.index('REQ_ROOT / "studio.txt", "Unsloth Studio deps"') < source.index(
+    assert source.index('REQ_ROOT / "studio.txt", "Unsloth+ Studio deps"') < source.index(
         "\n    _ensure_security_floors()\n"
     )

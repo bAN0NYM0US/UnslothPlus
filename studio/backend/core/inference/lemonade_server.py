@@ -426,7 +426,7 @@ class LemonadeServer:
 
     def note(self, message: str) -> None:
         stamp = time.strftime("%Y-%m-%d %H:%M:%S")
-        self._write_log(f"{stamp} [Info] (Unsloth Studio) {message}")
+        self._write_log(f"{stamp} [Info] (Unsloth+ Studio) {message}")
 
     def _write_log(
         self,

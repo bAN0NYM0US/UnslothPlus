@@ -48,7 +48,7 @@ test("More rows skip the seed, UNOFFERED and unsupported rows, and keep Communit
       folder: "Broken-GGUF",
       workflows: [],
       unsupported_reason:
-        "Unsloth Studio could not tell which model family this is.",
+        "Unsloth+ Studio could not tell which model family this is.",
     }),
     row({ folder: "Zeta-GGUF", display_name: "Zeta", status: "wip" }),
     row({ folder: "Beta-GGUF", display_name: "Beta", status: "experimental" }),

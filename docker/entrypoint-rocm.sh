@@ -5,7 +5,7 @@ set -euo pipefail
 # Relink the Studio code into the home before anything reads the venv; fatal on failure.
 if [[ -x /usr/local/bin/unsloth-studio-home ]]; then
     /usr/local/bin/unsloth-studio-home || {
-        echo "ERROR: could not link Unsloth Studio's code into ${UNSLOTH_STUDIO_HOME:-/opt/unsloth-studio}; see the messages above" >&2
+        echo "ERROR: could not link Unsloth+ Studio's code into ${UNSLOTH_STUDIO_HOME:-/opt/unsloth-studio}; see the messages above" >&2
         exit 1
     }
 fi

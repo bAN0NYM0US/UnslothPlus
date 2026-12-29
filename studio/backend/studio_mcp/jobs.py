@@ -104,7 +104,7 @@ async def follow(
         result = await asyncio.wait_for(read(rows), timeout = first)
     except asyncio.TimeoutError:
         raise ToolError(
-            f"Unsloth Studio did not report on the {name} job within {first:g} s; call get_job again"
+            f"Unsloth+ Studio did not report on the {name} job within {first:g} s; call get_job again"
         ) from None
     start = _moment(result.structured_content)
     waits = job_id is not None or kind.follows_current

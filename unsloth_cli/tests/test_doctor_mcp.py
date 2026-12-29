@@ -53,7 +53,7 @@ def _facts(**kw):
         (_facts(mcp = "refused", mcp_detail = "Workflow keys cannot use"), "Workflow keys cannot use"),
         (_facts(mcp = "error", mcp_detail = "timed out"), "timed out"),
         (_facts(key = "unsent"), "UNSLOTH_STUDIO_URL"),
-        (_facts(key = "unverified"), "did not prove it is this machine's Unsloth Studio"),
+        (_facts(key = "unverified"), "did not prove it is this machine's Unsloth+ Studio"),
     ],
 )
 def test_verdict_problems(facts, needle):
@@ -157,7 +157,7 @@ def test_timeouts_read_from_codex_and_claude(env, monkeypatch):
         '[mcp_servers.other]\nurl = "http://h/mcp/"\ntool_timeout_sec = 400\n\n'
         '[mcp_servers.unrelated]\ncommand = "x"\n'
     )
-    # Another server is ours only when its URL is this Unsloth Studio's, not any /mcp/ URL.
+    # Another server is ours only when its URL is this Unsloth+ Studio's, not any /mcp/ URL.
     found = mcp_mod._codex_timeouts("unsloth-studio")
     assert [(label, s) for label, s, _ in found] == [("Codex unsloth-studio", 60)]
     found = mcp_mod._codex_timeouts("unsloth-studio", ("http://h/mcp/",))
@@ -188,7 +188,7 @@ def test_doctor_mcp_skips_gpus_and_exits_1_on_problems(env, monkeypatch):
     monkeypatch.setattr(doctor_mod, "_gpu_checks", lambda t: pytest.fail("GPU checks ran"))
     result = CliRunner().invoke(_cli(), ["--mcp"])
     assert result.exit_code == 1, result.output
-    assert "=== Unsloth Studio MCP ===" in result.output
+    assert "=== Unsloth+ Studio MCP ===" in result.output
     assert "API key (UNSLOTH_API_KEY): set, accepted" in result.output
     assert "Verdict: PROBLEMS FOUND" in result.output
     assert "LEAKCANARY" not in result.output and "sk-unsloth" not in result.output

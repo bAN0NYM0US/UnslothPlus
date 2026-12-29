@@ -607,7 +607,7 @@ test("the Decisions row stays hidden while the Decision API is off", () => {
   );
 });
 
-test("Unsloth Studio is the first preset, any loopback port, and never a custom row", () => {
+test("Unsloth+ Studio is the first preset, any loopback port, and never a custom row", () => {
   const url = "http://127.0.0.1/mcp/studio-tools";
   assert.equal(UNSLOTH_STUDIO_TOOLS_MCP_URL, url);
   const urls = [

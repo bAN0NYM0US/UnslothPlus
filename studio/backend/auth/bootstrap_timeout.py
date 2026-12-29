@@ -116,14 +116,14 @@ def enforce_bootstrap_password_deadline(
 
     if still_default is None:
         message = (
-            "\nUnsloth Studio was exposed on the network and auth storage stayed unreadable for "
+            "\nUnsloth+ Studio was exposed on the network and auth storage stayed unreadable for "
             f"{_format_duration(STORAGE_RETRY_WINDOW_SECONDS)} after the first-login deadline, so "
             "whether the default admin password was changed is unknown. "
             "Shutting down to avoid leaving an unsecured public instance running."
         )
     else:
         message = (
-            "\nUnsloth Studio was exposed on the network but its default admin "
+            "\nUnsloth+ Studio was exposed on the network but its default admin "
             f"password was not changed within {_format_duration(timeout_seconds)}. "
             "Shutting down to avoid leaving an unsecured public instance running.\n"
             "Next time, sign in and change the password on first login, or set "

@@ -85,7 +85,7 @@ def _unknown_settings(config: dict[str, Any], kind: str, model: Any) -> None:
     if problems:
         raise ToolError(
             f"Unknown training setting{'s' if len(problems) > 1 else ''}: {', '.join(problems[:10])}. "
-            "Unsloth Studio would ignore it, so nothing was started."
+            "Unsloth+ Studio would ignore it, so nothing was started."
         )
 
 
@@ -212,7 +212,7 @@ async def _checked_trainable(
     leaf = re.split(r"[\\/]", name.rstrip("/\\"))[-1].lower()
     if looks_like_audio_cpp(name):
         raise ToolError(
-            f"{shown} runs on audio.cpp, which Unsloth Studio can run but not train. {TRAINABLE_TTS}"
+            f"{shown} runs on audio.cpp, which Unsloth+ Studio can run but not train. {TRAINABLE_TTS}"
         )
     if validated.model_format == "gguf" or leaf.endswith(("-gguf", ".gguf")):
         source = re.sub(r"(?i)-gguf$", "", shown.split(":", 1)[0])
@@ -237,11 +237,11 @@ async def _checked_trainable(
             audio_type = None
     if audio_type in AUDIO_CPP_AUDIO_TYPES:
         raise ToolError(
-            f"{shown} runs on audio.cpp, which Unsloth Studio can run but not train. {TRAINABLE_TTS}"
+            f"{shown} runs on audio.cpp, which Unsloth+ Studio can run but not train. {TRAINABLE_TTS}"
         )
     if audio_type in NATIVE_OUTPUT_AUDIO_TYPES:
         raise ToolError(
-            f"{shown} is a text-to-speech model Unsloth Studio can run but not train. {TRAINABLE_TTS}"
+            f"{shown} is a text-to-speech model Unsloth+ Studio can run but not train. {TRAINABLE_TTS}"
         )
     if audio_type in TTS_AUDIO_TYPES and not validated.is_dataset_audio:
         return validated.model_copy(update = {"is_dataset_audio": True}), (
@@ -294,7 +294,7 @@ async def start_training(
             await _acknowledge_start(start_request_id)
         raise
     if not isinstance(payload, dict) or not opt_text(payload.get("job_id")):
-        raise ToolError("Unsloth Studio did not start the training job")
+        raise ToolError("Unsloth+ Studio did not start the training job")
     return TrainingStarted(
         job_id = payload["job_id"],
         status = opt_text(payload.get("status")) or "queued",

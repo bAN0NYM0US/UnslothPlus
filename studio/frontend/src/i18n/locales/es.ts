@@ -1361,7 +1361,7 @@ export const es = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Menú de cuenta de {name}",
     updateAvailable: "Actualización disponible",
     resize: {
@@ -3926,7 +3926,7 @@ export const es = {
         refreshRate: "Frecuencia de actualización",
         refreshRateDescription: "Con qué frecuencia el monitor flotante lee el uso de memoria y GPU mientras está abierto.",
         refreshEvery: "Cada {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Otras apps",
         otherInUse: "Otro uso",
         freeLabel: "Libre",
@@ -5261,7 +5261,7 @@ export const es = {
       reportIssue: "Reportar un problema",
       license: {
         sectionTitle: "Licencia",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Código abierto bajo la GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9370,7 +9370,7 @@ export const es = {
     },
     sections: {
       recommended: "Recomendados",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Otros modelos",
       npu: "NPU",
       exported: "Exportados",

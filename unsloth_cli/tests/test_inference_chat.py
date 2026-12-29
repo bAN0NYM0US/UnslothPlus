@@ -1173,7 +1173,7 @@ def test_chat_no_arg_chats_with_picked_trained_model(monkeypatch):
 
 
 class _HealthResponse:
-    def __init__(self, body = b'{"status": "healthy", "service": "Unsloth UI Backend"}'):
+    def __init__(self, body = b'{"status": "healthy", "service": "Unsloth+ UI Backend"}'):
         self._body = body
 
     def read(self, _limit = None):
@@ -1324,7 +1324,7 @@ def test_loopback_requests_bypass_an_exported_proxy(monkeypatch):
     class Studio(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
             seen.append(self.headers.get("Authorization"))
-            body = b'{"status": "healthy", "service": "Unsloth UI Backend"}'
+            body = b'{"status": "healthy", "service": "Unsloth+ UI Backend"}'
             self.send_response(200)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -2396,7 +2396,7 @@ def test_load_gguf_backend_exits_cleanly_on_invalid_extra_args(monkeypatch):
     fake_args = types.ModuleType("core.inference.llama_server_args")
 
     def _raise(_args):
-        raise ValueError("llama-server flag '--model' is managed by Unsloth Studio")
+        raise ValueError("llama-server flag '--model' is managed by Unsloth+ Studio")
 
     fake_args.validate_extra_args = _raise
     fake_tensor_fallback = types.ModuleType("core.inference.tensor_fallback")

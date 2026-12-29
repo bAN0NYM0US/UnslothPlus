@@ -1860,7 +1860,7 @@ DESCRIPTOR = core.ComponentDescriptor(
 
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description = "Install a prebuilt whisper.cpp (whisper-server) for Unsloth Studio"
+        description = "Install a prebuilt whisper.cpp (whisper-server) for Unsloth+ Studio"
     )
     parser.add_argument(
         "--install-dir",

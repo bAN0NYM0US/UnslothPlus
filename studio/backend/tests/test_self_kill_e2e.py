@@ -49,4 +49,4 @@ def test_full_access_terminal_no_longer_kills_the_server(tmp_path):
         timeout = 300,
     )
     assert result.returncode == 0, (result.returncode, result.stdout[-2000:], result.stderr[-2000:])
-    assert "SURVIVED Blocked: this command would also stop Unsloth Studio itself" in result.stdout
+    assert "SURVIVED Blocked: this command would also stop Unsloth+ Studio itself" in result.stdout

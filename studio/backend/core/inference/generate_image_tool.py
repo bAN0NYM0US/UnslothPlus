@@ -25,12 +25,12 @@ GENERATE_IMAGE_TOOL_NAME = "generate_image"
 EDIT_PICTURE_TOOL_NAME = "edit_picture"
 
 ERR_NO_PROMPT = "Error: generate_image needs a prompt."
-ERR_NOT_LOADED = "Error: no image model is loaded in Unsloth Studio. Load one on the Images page, then try again."
+ERR_NOT_LOADED = "Error: no image model is loaded in Unsloth+ Studio. Load one on the Images page, then try again."
 ERR_EDIT_ONLY = (
-    "Error: the image model loaded in Unsloth Studio only edits images. "
+    "Error: the image model loaded in Unsloth+ Studio only edits images. "
     "Load a text-to-image model on the Images page."
 )
-ERR_BUSY = "Error: another image is generating in Unsloth Studio. Try again when it finishes."
+ERR_BUSY = "Error: another image is generating in Unsloth+ Studio. Try again when it finishes."
 ERR_STOPPED = "Error: image generation was stopped."
 ERR_TIMEOUT = "Error: image generation took too long and was stopped."
 ERR_OTHER_ACCOUNT = (
@@ -57,10 +57,10 @@ STILL_DRAWING_TEMPORARY = (
     "The provider is still drawing this picture and charges for it either way. This chat is temporary, so the "
     "Images gallery lists the picture only after the chat is saved. Do not order it again; tell the user so."
 )
-ERR_NO_LOOP = "Error: Unsloth Studio could not reach its server loop to run this tool. Try again."
+ERR_NO_LOOP = "Error: Unsloth+ Studio could not reach its server loop to run this tool. Try again."
 
 _DESCRIPTION = (
-    "Generate one image with the image model loaded in Unsloth Studio. Write the full prompt "
+    "Generate one image with the image model loaded in Unsloth+ Studio. Write the full prompt "
     "yourself from the user's request: subject, setting, style, lighting and composition. Steps "
     "and guidance follow the loaded model's own defaults; the size defaults to {width}x{height}."
 )
@@ -357,7 +357,7 @@ def mcp_loras_note(offers: list[_ChatLora]) -> str:
 
 def _loras_property(offers: list[_ChatLora]) -> dict:
     description = (
-        "Optional LoRA adapters installed in Unsloth Studio for the loaded image model. Use them only when the "
+        "Optional LoRA adapters installed in Unsloth+ Studio for the loaded image model. Use them only when the "
         "user asks for one or its style clearly fits the request. The list replaces the adapters the model was "
         "loaded with for this image; omit it to keep those. Weight 0 to 2; 0 turns an adapter off. "
         + _listed(offers)

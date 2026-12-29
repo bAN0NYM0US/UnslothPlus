@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""The ASGI gate in front of the Unsloth Studio MCP app. ``/mcp`` is always mounted, so the gate is what keeps it hidden: while the owner's switch is off every request gets the same 404 as an unknown path, except that a valid full-access key is told why. Once on, a browser page from a foreign Origin is refused, and only a valid Unsloth Studio API key gets through; keyless access, UI sessions and workflow keys never do, whatever the keyless scope."""
+"""The ASGI gate in front of the Unsloth+ Studio MCP app. ``/mcp`` is always mounted, so the gate is what keeps it hidden: while the owner's switch is off every request gets the same 404 as an unknown path, except that a valid full-access key is told why. Once on, a browser page from a foreign Origin is refused, and only a valid Unsloth+ Studio API key gets through; keyless access, UI sessions and workflow keys never do, whatever the keyless scope."""
 
 from __future__ import annotations
 
@@ -25,27 +25,27 @@ MOUNT = "/mcp"
 HF_TOKEN_HEADER = b"x-unsloth-hf-token"
 HF_TOKEN_MAX_LENGTH = 512
 
-NEED_KEY = "Unsloth Studio MCP needs an Unsloth Studio API key (sk-unsloth-…). Create one in Settings > API."
+NEED_KEY = "Unsloth+ Studio MCP needs an Unsloth+ Studio API key (sk-unsloth-…). Create one in Settings > API."
 UNSET_KEY = (
     "The Authorization header holds the text {token}, not a key: UNSLOTH_API_KEY is not set where "
-    "this agent runs. Set it to an Unsloth Studio API key and restart the agent."
+    "this agent runs. Set it to an Unsloth+ Studio API key and restart the agent."
 )
 ONE_HEADER = "Send one Authorization header"
 INVALID_KEY = "Invalid or expired API key"
-WORKFLOW_KEY = "Workflow keys cannot use Unsloth Studio MCP"
-INFERENCE_ONLY_KEY = "Inference only API keys cannot use Unsloth Studio MCP; use a full access key"
+WORKFLOW_KEY = "Workflow keys cannot use Unsloth+ Studio MCP"
+INFERENCE_ONLY_KEY = "Inference only API keys cannot use Unsloth+ Studio MCP; use a full access key"
 RETIRED_TOKEN = (
-    "The MCP static token is no longer supported; use an Unsloth Studio API key (sk-unsloth-…)"
+    "The MCP static token is no longer supported; use an Unsloth+ Studio API key (sk-unsloth-…)"
 )
 # Only valid full-access keys see this; others get bare 404.
 OFF_HINT = (
-    "Unsloth Studio MCP is off. The owner turns it on in Settings > Agents > Allow agent connections, "
-    "or starts Unsloth Studio with UNSLOTH_STUDIO_ENABLE_MCP=1."
+    "Unsloth+ Studio MCP is off. The owner turns it on in Settings > Agents > Allow agent connections, "
+    "or starts Unsloth+ Studio with UNSLOTH_STUDIO_ENABLE_MCP=1."
 )
 MAX_REQUEST_BYTES = 4 * 1024 * 1024
 TOO_LARGE = (
-    "Unsloth Studio MCP requests are limited to 4 MiB. Send larger media as an Unsloth Studio id "
-    "(gallery_id, input_id, clip_id or voice_id) or, from the Unsloth Studio computer, as a file path."
+    "Unsloth+ Studio MCP requests are limited to 4 MiB. Send larger media as an Unsloth+ Studio id "
+    "(gallery_id, input_id, clip_id or voice_id) or, from the Unsloth+ Studio computer, as a file path."
 )
 
 
@@ -201,7 +201,7 @@ class StudioMcpGate:
 
         headers = scope.get("headers") or []
         if _origin_refused(scope, headers):
-            await send_json(send, 403, {"detail": "Origin not allowed for Unsloth Studio MCP"})
+            await send_json(send, 403, {"detail": "Origin not allowed for Unsloth+ Studio MCP"})
             return
 
         authorization = [value for name, value in headers if name.lower() == b"authorization"]

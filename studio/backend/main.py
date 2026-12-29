@@ -1376,7 +1376,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title = "Unsloth UI Backend",
+    title = "Unsloth+ UI Backend",
     version = UNSLOTH_VERSION,
     description = "Backend API for Unsloth UI - Training and Model Management",
     lifespan = lifespan,
@@ -1449,7 +1449,7 @@ app.add_middleware(FirstResponseGateMiddleware, event = _first_response_sent)
 if os.environ.get("UNSLOTH_STUDIO_MCP_TOKEN", "").strip():
     logger.warning(
         "UNSLOTH_STUDIO_MCP_TOKEN is no longer used and /mcp refuses it. "
-        "Agents connect with an Unsloth Studio API key (sk-unsloth-…) from Settings > API."
+        "Agents connect with an Unsloth+ Studio API key (sk-unsloth-…) from Settings > API."
     )
 
 
@@ -2603,7 +2603,7 @@ async def liveness_check():
     """Cheap process liveness for desktop port validation."""
     alive = {
         "status": "alive",
-        "service": "Unsloth UI Backend",
+        "service": "Unsloth+ UI Backend",
         "desktop_protocol_version": 1,
         # Must match studio/src-tauri/src/preflight/version.rs and desktop-capabilities.
         "desktop_manageability_version": 2,
@@ -2681,7 +2681,7 @@ async def health_check(request: Request, detect_hardware: bool = False):
     base = {
         "status": "healthy",
         "timestamp": datetime.now().isoformat(),
-        "service": "Unsloth UI Backend",
+        "service": "Unsloth+ UI Backend",
         # True if no snapshot: CHAT_ONLY goes False before a CPU fallback.
         "chat_only": snapshot[0] if snapshot is not None else True,
         "desktop_protocol_version": 1,
@@ -2840,7 +2840,7 @@ def studio_download_transport_capabilities(
     dependencies = [Depends(get_current_subject), Depends(auth_policy.require_owner)],
 )
 async def shutdown_server(request: Request, current_subject: str = Depends(get_current_subject)):
-    """Gracefully shut down the Unsloth Studio server.
+    """Gracefully shut down the Unsloth+ Studio server.
 
     Called by the frontend quit dialog so users can stop the server from the UI
     without the CLI or killing the process manually.

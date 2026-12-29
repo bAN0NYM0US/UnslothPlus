@@ -18,7 +18,7 @@ ENTRYPOINT = DOCKER / "entrypoint.sh"
 LEGACY = ".unsloth-studio-legacy"
 
 # Asserted against both the script source and real stderr.
-RESTORE_NEEDS_APP_HINT = "run --restore under an image that has the Unsloth Studio code in"
+RESTORE_NEEDS_APP_HINT = "run --restore under an image that has the Unsloth+ Studio code in"
 
 pytestmark = pytest.mark.skipif(shutil.which("bash") is None, reason = "needs bash")
 

@@ -586,7 +586,7 @@ def test_verify_public_url_accepts_studio_marker(monkeypatch):
 
     def handler(req):
         seen["url"] = req.full_url
-        return _FakeResponse(b'{"status":"healthy","service":"Unsloth UI Backend"}')
+        return _FakeResponse(b'{"status":"healthy","service":"Unsloth+ UI Backend"}')
 
     _patch_urlopen(monkeypatch, handler)
     assert ct.verify_public_url("https://words.trycloudflare.com") is True
@@ -599,7 +599,7 @@ def test_verify_public_url_waits_for_dns_before_probing_the_hostname(monkeypatch
 
     def handler(req):
         order.append(("probe", req.full_url))
-        return _FakeResponse(b'{"service":"Unsloth UI Backend"}')
+        return _FakeResponse(b'{"service":"Unsloth+ UI Backend"}')
 
     _patch_urlopen(monkeypatch, handler)
     assert ct.verify_public_url("https://words.trycloudflare.com") is True
@@ -627,7 +627,7 @@ def test_verify_public_url_retries_then_succeeds(monkeypatch):
         calls.append(req.full_url)
         if len(calls) < 3:
             raise OSError("Name or service not known")
-        return _FakeResponse(b'{"service":"Unsloth UI Backend"}')
+        return _FakeResponse(b'{"service":"Unsloth+ UI Backend"}')
 
     _patch_urlopen(monkeypatch, handler)
     monkeypatch.setattr(ct.time, "sleep", lambda _s: None)
@@ -706,7 +706,7 @@ def _edge_response(status: bytes, body: bytes) -> bytes:
 
 
 def test_edge_probe_selects_the_tunnel_by_sni(monkeypatch):
-    seen = _fake_edge(monkeypatch, _edge_response(b"200 OK", b'{"service":"Unsloth UI Backend"}'))
+    seen = _fake_edge(monkeypatch, _edge_response(b"200 OK", b'{"service":"Unsloth+ UI Backend"}'))
     assert ct._probe_edge("104.16.0.1", "words.trycloudflare.com") is True
     assert seen["address"] == ("104.16.0.1", 443)
     assert seen["sni"] == "words.trycloudflare.com"
@@ -719,7 +719,7 @@ def test_edge_probe_selects_the_tunnel_by_sni(monkeypatch):
 def _long_health_body() -> bytes:
     # ModelScope hub source: /api/health carries a ~20 KB page map after the leading fields.
     return (
-        b'{"status":"healthy","service":"Unsloth UI Backend","modelscope_pages":{"aliases":"'
+        b'{"status":"healthy","service":"Unsloth+ UI Backend","modelscope_pages":{"aliases":"'
         + b"x" * 20000
         + b'"}}'
     )
@@ -875,7 +875,7 @@ def test_blocked_edge_falls_back_to_the_hostname(monkeypatch):
 
     def handler(_req):
         order.append("hostname")
-        return _FakeResponse(b'{"service":"Unsloth UI Backend"}')
+        return _FakeResponse(b'{"service":"Unsloth+ UI Backend"}')
 
     monkeypatch.setattr(ct, "_edge_addresses", lambda: ["104.16.0.1"])
     monkeypatch.setattr(ct, "_probe_edge", probe)

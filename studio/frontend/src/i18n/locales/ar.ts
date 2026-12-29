@@ -1356,7 +1356,7 @@ export const ar = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "قائمة حساب {name}",
     updateAvailable: "يتوفر تحديث",
     resize: {
@@ -3891,7 +3891,7 @@ export const ar = {
         refreshRate: "معدل التحديث",
         refreshRateDescription: "عدد مرات قراءة الشاشة العائمة لاستخدام الذاكرة وGPU أثناء فتحها.",
         refreshEvery: "كل {seconds} ث",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "تطبيقات أخرى",
         otherInUse: "استخدام آخر",
         freeLabel: "متاح",
@@ -5211,7 +5211,7 @@ export const ar = {
       reportIssue: "الإبلاغ عن مشكلة",
       license: {
         sectionTitle: "الترخيص",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "مفتوح المصدر بموجب GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9273,7 +9273,7 @@ export const ar = {
     },
     sections: {
       recommended: "موصى به",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "نماذج أخرى",
       npu: "NPU",
       exported: "مُصدَّرة",

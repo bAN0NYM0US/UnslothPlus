@@ -199,5 +199,5 @@ async def resolve_by(
         return await asyncio.wait_for(resolve(caller, **kwargs), timeout)
     except asyncio.TimeoutError:
         raise tool_error(
-            "Unsloth Studio did not list its training runs and exports in time; call load_model again."
+            "Unsloth+ Studio did not list its training runs and exports in time; call load_model again."
         ) from None

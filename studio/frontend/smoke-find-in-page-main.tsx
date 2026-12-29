@@ -42,7 +42,7 @@ declare global {
 }
 
 const PARAGRAPHS = [
-  "Unsloth Studio runs 500+ open models entirely offline, and this line exists so a search for unsloth has somewhere to land.",
+  "Unsloth+ Studio runs 500+ open models entirely offline, and this line exists so a search for unsloth has somewhere to land.",
   "Training with Unsloth is about twice as fast and uses roughly 70% less VRAM, or about 80% less on reinforcement learning.",
   "The Hub picker fills in hyperparameters for you; the export step writes GGUF, 16-bit safetensors or adapters.",
   "Data Recipes turns unstructured documents into a training-ready dataset through a graph of processing nodes.",

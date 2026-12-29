@@ -16,7 +16,7 @@ Exit 0: every peer copy transferred intact. Exit 1: at least one dropped data, s
 do NOT set ``GGML_CUDA_P2P`` here. Exit 2: could not run (no torch, <2 GPUs).
 
 llama.cpp tests ``GGML_CUDA_P2P`` for presence, so ``=0`` does not disable it: unset it.
-Unsloth Studio does, and gates the flag on verified NVLink.
+Unsloth+ Studio does, and gates the flag on verified NVLink.
 """
 
 from __future__ import annotations
@@ -259,7 +259,7 @@ def main() -> int:
 
     print(
         f"PASS: all {checked} peer-copy tests transferred intact.\n"
-        "P2P is safe on this host. Unsloth Studio still gates GGML_CUDA_P2P on\n"
+        "P2P is safe on this host. Unsloth+ Studio still gates GGML_CUDA_P2P on\n"
         "verified NVLink, so to enable it here anyway:\n"
         "\n"
         "  data-center cards (A100, H100, L40S, RTX 6000 Ada, ...):\n"

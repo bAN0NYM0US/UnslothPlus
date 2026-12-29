@@ -1,5 +1,5 @@
 name: "Windows: antivirus or security software blocked the installer"
-description: The installer, updater or Unsloth Studio was blocked, quarantined or deleted by security software on Windows
+description: The installer, updater or Unsloth+ Studio was blocked, quarantined or deleted by security software on Windows
 title: "[Blocked] "
 # GitHub silently drops unknown labels; each must exist in the repo (checked by a test).
 labels: [bug, windows, antivirus-false-positive]

@@ -240,8 +240,8 @@ OWNER_ALWAYS = (
     " loaded is set to Always. Unload that model first, or choose When they fit."
 )
 MANAGED_ALWAYS = (
-    "Loading this model would unload the chat model unsloth/Qwen3-0.6B, which Unsloth Studio is"
-    " set to keep loaded. Unload that model first, or ask the Unsloth Studio owner."
+    "Loading this model would unload the chat model unsloth/Qwen3-0.6B, which Unsloth+ Studio is"
+    " set to keep loaded. Unload that model first, or ask the Unsloth+ Studio owner."
 )
 ALWAYS_TAG = "[multi_model_always kind=chat] "
 TOOL_HINT = "Wait for the load to finish, then retry."
@@ -430,7 +430,7 @@ def _problem(code, status):
     "resp, chat, says",
     [
         (_problem("not_loaded", 400), False, "with load_model(kind='tts') first."),
-        (_problem("not_loaded", 400), True, "on the Audio page in Unsloth Studio, then try again."),
+        (_problem("not_loaded", 400), True, "on the Audio page in Unsloth+ Studio, then try again."),
         # Only the user can: no tool, and no hint repeating the route's message.
         (_problem("needs_user_load", 403), False, "kind=audio page=Audio] Not here. (HTTP 403)"),
         (_problem("needs_user_load", 403), True, "kind=audio page=Audio] Not here. (HTTP 403)"),

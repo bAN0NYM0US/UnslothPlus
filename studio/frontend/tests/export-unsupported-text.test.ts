@@ -11,7 +11,7 @@ registerBundlerResolver();
 const { exportUnsupportedText } = await import("../src/features/export/lib/unsupported-text.ts");
 
 const NO_TORCH_MESSAGE =
-  "This install was set up without the training stack (--no-torch), so export is disabled. Reinstall Unsloth Studio without --no-torch to enable export.";
+  "This install was set up without the training stack (--no-torch), so export is disabled. Reinstall Unsloth+ Studio without --no-torch to enable export.";
 
 test("a Desktop Chat only install is pointed at the full install upgrade", () => {
   const text = exportUnsupportedText("no_torch", NO_TORCH_MESSAGE, true);

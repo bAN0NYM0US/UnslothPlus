@@ -37,7 +37,7 @@ _DOWNLOAD_TIMEOUT = 60
 
 # A registered connection does not mean the hostname resolves; probe before advertising.
 _PUBLIC_PROBE_PATH = "/api/health"
-_PUBLIC_PROBE_MARKER = "Unsloth UI Backend"
+_PUBLIC_PROBE_MARKER = "Unsloth+ UI Backend"
 _PUBLIC_PROBE_MARKER_RE = re.compile(
     rb'"service"\s*:\s*"' + re.escape(_PUBLIC_PROBE_MARKER.encode()) + rb'"'
 )

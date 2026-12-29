@@ -3792,7 +3792,7 @@ def _studio_auth_dir_markers() -> tuple:
 
 # Names neither the path nor the value: this string goes back to the model.
 _STUDIO_CREDENTIAL_BLOCKED = (
-    "Blocked for safety: Unsloth Studio's authentication directory holds this install's own "
+    "Blocked for safety: Unsloth+ Studio's authentication directory holds this install's own "
     "credentials and is not readable by tools."
 )
 _PYTHON_TOO_DEEP_TO_SCREEN = (
@@ -14418,7 +14418,7 @@ _FULL_ACCESS_SUBSTITUTIONS = (
     ("Execute Python code in a sandbox and", "Execute Python code and"),
     (
         "; absolute paths like /mnt/data or /tmp/outputs do not exist.",
-        ". This runs wherever Unsloth Studio is running, which may be a remote host "
+        ". This runs wherever Unsloth+ Studio is running, which may be a remote host "
         "or a container with only some paths mounted.{clause}",
     ),
     (
@@ -14428,7 +14428,7 @@ _FULL_ACCESS_SUBSTITUTIONS = (
     ),
     (
         " You are on Windows, and this runs on the user's own machine.",
-        " You are on Windows, and this runs wherever Unsloth Studio is running, "
+        " You are on Windows, and this runs wherever Unsloth+ Studio is running, "
         "which may be a remote host or a container with only some paths "
         "mounted.{clause}",
     ),
@@ -14681,7 +14681,7 @@ EDIT_FILE_TOOL = {
 
 _EDIT_FILE_FULL_ACCESS_CLAUSE = (
     " The code sandbox is disabled, so an absolute path resolves as written and "
-    "edits the real file there, anywhere the Unsloth Studio process can reach."
+    "edits the real file there, anywhere the Unsloth+ Studio process can reach."
 )
 
 EDIT_FILE_TOOL_FULL_ACCESS = {

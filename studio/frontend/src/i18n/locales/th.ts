@@ -1405,7 +1405,7 @@ export const th = {
     alpha: "อัลฟ่า",
     beta: "เบต้า",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "เมนูบัญชีของ {name}",
     updateAvailable: "มีอัปเดตใหม่",
     resize: {
@@ -3941,7 +3941,7 @@ export const th = {
         refreshRate: "อัตราการรีเฟรช",
         refreshRateDescription: "ความถี่ที่มอนิเตอร์แบบลอยอ่านการใช้หน่วยความจำและ GPU ขณะเปิดอยู่",
         refreshEvery: "ทุก {seconds} วินาที",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "แอปอื่น",
         otherInUse: "การใช้งานอื่น",
         freeLabel: "ว่าง",
@@ -5336,7 +5336,7 @@ export const th = {
       reportIssue: "รายงานปัญหา",
       license: {
         sectionTitle: "สัญญาอนุญาต",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "โอเพนซอร์สภายใต้ GNU AGPL v3.0",
         libraryLabel: "Unsloth Core",
@@ -9387,7 +9387,7 @@ export const th = {
     },
     sections: {
       recommended: "แนะนำ",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "โมเดลอื่นๆ",
       npu: "NPU",
       exported: "ส่งออกแล้ว",

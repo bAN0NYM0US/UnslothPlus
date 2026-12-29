@@ -171,7 +171,7 @@ def inference(
     model = target
     from unsloth_cli._npu import npu_model_path, npu_needs_studio_message
 
-    # An NPU model runs inside Unsloth Studio, never in this process.
+    # An NPU model runs inside Unsloth+ Studio, never in this process.
     npu_path = npu_model_path(model)
     if npu_path and (no_server or is_mlx_distributed):
         typer.echo(f"Error: {npu_needs_studio_message(npu_path, no_server = True)}", err = True)

@@ -68,7 +68,7 @@ def _not_here(name):
 
     def use(*args, **kwargs):
         raise ImportError(
-            f"{name} needs {package}, which Unsloth Studio does not install{why}. "
+            f"{name} needs {package}, which Unsloth+ Studio does not install{why}. "
             f"To add it, run: pip install {package}"
         )
 

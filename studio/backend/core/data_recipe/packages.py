@@ -32,7 +32,7 @@ _OFFLINE = re.compile(
 )
 _DISK_FULL = re.compile(r"no space left|not enough space|os error (?:28|112)\b", re.IGNORECASE)
 REASONS = {
-    "offline": "Unsloth Studio could not reach the package server. Check the internet connection.",
+    "offline": "Unsloth+ Studio could not reach the package server. Check the internet connection.",
     "disk_full": "There is not enough free disk space.",
     "failed": "The installation did not finish. The server log has the details.",
 }

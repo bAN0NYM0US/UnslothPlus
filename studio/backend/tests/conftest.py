@@ -920,7 +920,7 @@ def pytest_configure(config):
 def pytest_addoption(parser):
     group = parser.getgroup(
         "unsloth-e2e",
-        "Unsloth Studio end-to-end test options",
+        "Unsloth+ Studio end-to-end test options",
     )
     group.addoption(
         "--unsloth-model",

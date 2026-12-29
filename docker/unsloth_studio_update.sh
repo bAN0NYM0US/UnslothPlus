@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Update Unsloth Studio inside a running container and restart it. The torch/CUDA stack stays.
+# Update Unsloth+ Studio inside a running container and restart it. The torch/CUDA stack stays.
 # llama.cpp goes to the newest release first; if that fails, the previous build stays.
 #
 #   docker exec <container> unsloth-studio-update              # latest PyPI release
@@ -60,7 +60,7 @@ if [ -z "$PY" ] && [ -L "$STUDIO_HOME/bin/unsloth" ]; then
     venv_bin="$(dirname "$(readlink -f "$STUDIO_HOME/bin/unsloth")")"
     [ -x "$venv_bin/python" ] && PY="$venv_bin/python"
 fi
-[ -n "$PY" ] || { echo "unsloth-studio-update: could not find the Unsloth Studio venv under $STUDIO_HOME" >&2; exit 1; }
+[ -n "$PY" ] || { echo "unsloth-studio-update: could not find the Unsloth+ Studio venv under $STUDIO_HOME" >&2; exit 1; }
 
 # The editable tree may sit behind a symlink from the home into the image's copy: work
 # on the real path, but keep pip pointed at the home path (SRC_INSTALL) so the recorded
@@ -116,7 +116,7 @@ find_supctl() {
     [ -x "$SUPCTL" ] && { "$SUPCTL" status studio >/dev/null 2>&1 || _st=$?; } || _st=4
 }
 
-log "Unsloth Studio venv: $PY"
+log "Unsloth+ Studio venv: $PY"
 log "before: unsloth $(version_of)"
 
 LOCK="$SRC_DIR/.src-update.lock"
@@ -161,7 +161,7 @@ if [ -s "$KEEP_ROLLBACK" ]; then
                 fi
             fi
         else
-            log "--no-restart: Unsloth Studio may still be running the interrupted update; restart it to load the restored install"
+            log "--no-restart: Unsloth+ Studio may still be running the interrupted update; restart it to load the restored install"
         fi
     else
         echo "unsloth-studio-update: could not put the previous packages back (see the CRITICAL lines above); fix the cause and run this again. Nothing else was changed." >&2
@@ -376,7 +376,7 @@ if [ -n "$REF" ]; then
         fi
     fi
     if [ ! -d "$SRC" ]; then
-        echo "unsloth-studio-update: no source tree at $SRC (a wheel install has none, and a broken src link points at nothing); --ref needs the image's Unsloth Studio checkout. Use a plain update instead; nothing was changed." >&2
+        echo "unsloth-studio-update: no source tree at $SRC (a wheel install has none, and a broken src link points at nothing); --ref needs the image's Unsloth+ Studio checkout. Use a plain update instead; nothing was changed." >&2
         exit 1
     fi
     log "installing from git: unsloth @${REF}, unsloth-zoo @${_zoo_ref}"
@@ -400,7 +400,7 @@ if [ -n "$REF" ]; then
     mv -T "$SRC" "$PREV_SRC"
     if ! mv -T "$STAGE" "$SRC"; then
         mv -T "$PREV_SRC" "$SRC" && SWAPPED=0
-        echo "unsloth-studio-update: could not move the new source tree into place; Unsloth Studio was not changed." >&2
+        echo "unsloth-studio-update: could not move the new source tree into place; Unsloth+ Studio was not changed." >&2
         exit 1
     fi
     STAGE=""
@@ -433,9 +433,9 @@ log "after:  unsloth $(version_of)"
 
 if ! studio_tree_ok; then
     if restore && studio_tree_ok; then
-        log "the update could not start Unsloth Studio, so the previous install was restored and Unsloth Studio was not restarted."
+        log "the update could not start Unsloth+ Studio, so the previous install was restored and Unsloth+ Studio was not restarted."
     else
-        log "CRITICAL: the previous install could not be restored cleanly; Unsloth Studio will fail to start until this is fixed."
+        log "CRITICAL: the previous install could not be restored cleanly; Unsloth+ Studio will fail to start until this is fixed."
     fi
     log "If a new dependency is missing, re-run with --with-deps."
     exit 1
@@ -510,19 +510,19 @@ if [ "$RESTART" = "1" ]; then
             done
             if [ "$_up" = "1" ]; then
                 commit_update
-                log "Unsloth Studio is answering on port ${_port}"
+                log "Unsloth+ Studio is answering on port ${_port}"
             else
-                back_out "Unsloth Studio did not answer on port ${_port} within ${_wait}s (see docker logs)"
+                back_out "Unsloth+ Studio did not answer on port ${_port} within ${_wait}s (see docker logs)"
             fi
         fi
     else
         commit_update
-        log "supervisor not managing 'studio' here; restart Unsloth Studio yourself"
+        log "supervisor not managing 'studio' here; restart Unsloth+ Studio yourself"
         log "  (e.g. 'docker restart <container>')"
     fi
 else
     commit_update
-    log "--no-restart: restart Unsloth Studio to load the update"
+    log "--no-restart: restart Unsloth+ Studio to load the update"
     log "  docker exec <container> supervisorctl restart studio"
 fi
 

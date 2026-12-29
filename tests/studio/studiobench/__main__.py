@@ -1606,7 +1606,7 @@ def assert_liveness(args) -> int:
 
 def parse_args(argv: list):
     ap = argparse.ArgumentParser(
-        prog = "studiobench", description = "A real-path performance benchmark for Unsloth Studio."
+        prog = "studiobench", description = "A real-path performance benchmark for Unsloth+ Studio."
     )
     ap.add_argument(
         "--tier",

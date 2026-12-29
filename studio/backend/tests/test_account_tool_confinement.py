@@ -711,7 +711,7 @@ def test_default_layout_denies_exactly_the_previous_macos_roots(tmp_path, monkey
     home = tmp_path / "home"
     (home / "Documents").mkdir(parents = True)
     monkeypatch.setenv("HOME", str(home))
-    monkeypatch.setenv("UNSLOTH_STUDIO_PROJECTS_HOME", str(home / "Documents" / "Unsloth Studio"))
+    monkeypatch.setenv("UNSLOTH_STUDIO_PROJECTS_HOME", str(home / "Documents" / "Unsloth+ Studio"))
     shared_tmp = tmp_path / "tmp"
     shared_tmp.mkdir()
     monkeypatch.setattr(_tempfile, "gettempdir", lambda: str(shared_tmp))

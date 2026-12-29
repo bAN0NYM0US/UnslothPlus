@@ -56,8 +56,8 @@ def off_key():
 
 
 OFF_HINT_TEXT = (
-    "Unsloth Studio MCP is off. The owner turns it on in Settings > Agents > Allow agent connections, "
-    "or starts Unsloth Studio with UNSLOTH_STUDIO_ENABLE_MCP=1."
+    "Unsloth+ Studio MCP is off. The owner turns it on in Settings > Agents > Allow agent connections, "
+    "or starts Unsloth+ Studio with UNSLOTH_STUDIO_ENABLE_MCP=1."
 )
 OFF_HINT_BODY = {
     "jsonrpc": "2.0",
@@ -331,7 +331,7 @@ def test_a_valid_key_passes_and_a_revoked_one_does_not():
 
 @pytest.mark.parametrize(
     "workflow,detail",
-    [(False, "Invalid or expired API key"), (True, "Workflow keys cannot use Unsloth Studio MCP")],
+    [(False, "Invalid or expired API key"), (True, "Workflow keys cannot use Unsloth+ Studio MCP")],
 )
 def test_an_unknown_or_workflow_key_is_refused(workflow, detail):
     seed_owner()
@@ -501,7 +501,7 @@ def test_the_static_token_is_retired(monkeypatch):
         )
     assert response.status_code == 401
     assert response.json() == {
-        "detail": "The MCP static token is no longer supported; use an Unsloth Studio API key (sk-unsloth-…)"
+        "detail": "The MCP static token is no longer supported; use an Unsloth+ Studio API key (sk-unsloth-…)"
     }
     assert response.headers["www-authenticate"] == "Bearer"
 
@@ -564,7 +564,7 @@ def test_origin_allowlist(key_spy, base_url, origin, allowed, live_key):
         assert response.status_code == 200, response.text
     else:
         assert response.status_code == 403
-        assert response.json() == {"detail": "Origin not allowed for Unsloth Studio MCP"}
+        assert response.json() == {"detail": "Origin not allowed for Unsloth+ Studio MCP"}
         assert key_spy == []
 
 
@@ -671,7 +671,7 @@ def test_a_turned_off_tool_leaves_the_listing_live_and_its_call_is_refused(live_
         refused = _rpc(http, cancel, key)
         assert refused["isError"] is True
         assert refused["content"][0]["text"] == (
-            "[tool_disabled] cancel is turned off in Unsloth Studio. "
+            "[tool_disabled] cancel is turned off in Unsloth+ Studio. "
             "The owner can turn it on in Settings > Agents."
         )
         put([])

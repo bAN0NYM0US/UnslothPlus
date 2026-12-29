@@ -1955,7 +1955,7 @@ def test_a_run_asks_the_loaded_model_for_text_only(monkeypatch):
 
 @pytest.fixture
 def projects_home(tmp_path, monkeypatch):
-    # Project folders otherwise land in the real ~/Documents/Unsloth Studio.
+    # Project folders otherwise land in the real ~/Documents/Unsloth+ Studio.
     monkeypatch.setenv("UNSLOTH_STUDIO_PROJECTS_HOME", str(tmp_path / "projects"))
 
 

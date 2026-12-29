@@ -330,7 +330,7 @@ def _require_local(request: Request) -> None:
     if not client_ip.is_direct_local_request(request):
         raise HTTPException(
             status_code = 403,
-            detail = "Connect Claude Desktop from the computer running Unsloth Studio.",
+            detail = "Connect Claude Desktop from the computer running Unsloth+ Studio.",
         )
 
 

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""Installs Unsloth Studio's Python dependencies. setup.sh and setup.ps1 call it with the venv's `pip` and `python` on PATH."""
+"""Installs Unsloth+ Studio's Python dependencies. setup.sh and setup.ps1 call it with the venv's `pip` and `python` on PATH."""
 
 from __future__ import annotations
 
@@ -2734,7 +2734,7 @@ def _gfx_has_a_wheel_route(gfx: "str | None") -> bool:
 
 
 # No Linux index here has these kernels (#8529, #11815); sync with install.sh, setup.sh.
-_GFX90C_OVERRIDE_HINT = "gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth Studio) and re-run this installer. Unsloth does not test this."
+_GFX90C_OVERRIDE_HINT = "gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth+ Studio) and re-run this installer. Unsloth does not test this."
 _LINUX_UNCOVERED_AMD_GFX: "frozenset[str]" = frozenset(
     {"gfx1010", "gfx1011", "gfx1012", "gfx1153", "gfx803", "gfx90c"}
 )
@@ -11069,9 +11069,9 @@ def install_python_stack() -> int:
         _ensure_int8_gemm()
         _ensure_triton_helper()
 
-    if not _skip_step(REQ_ROOT / "studio.txt", "Unsloth Studio deps", no_deps = False):
+    if not _skip_step(REQ_ROOT / "studio.txt", "Unsloth+ Studio deps", no_deps = False):
         pip_install(
-            "Installing Unsloth Studio dependencies",
+            "Installing Unsloth+ Studio dependencies",
             "--no-cache-dir",
             req = REQ_ROOT / "studio.txt",
         )

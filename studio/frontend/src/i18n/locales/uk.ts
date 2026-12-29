@@ -1464,7 +1464,7 @@ export const uk = {
     alpha: "АЛЬФА",
     beta: "БЕТА",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Меню облікового запису: {name}",
     updateAvailable: "Доступне оновлення",
     resize: {
@@ -4086,7 +4086,7 @@ export const uk = {
         refreshRate: "Частота оновлення",
         refreshRateDescription: "Як часто плаваючий монітор зчитує використання пам'яті та GPU, поки він відкритий.",
         refreshEvery: "Кожні {seconds} с",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Інші застосунки",
         otherInUse: "Інше використання",
         freeLabel: "Вільно",
@@ -5543,7 +5543,7 @@ export const uk = {
       reportIssue: "Повідомити про проблему",
       license: {
         sectionTitle: "Ліцензія",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Відкритий код за ліцензією GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9730,7 +9730,7 @@ export const uk = {
     },
     sections: {
       recommended: "Рекомендовані",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Інші моделі",
       npu: "NPU",
       exported: "Експортовані",

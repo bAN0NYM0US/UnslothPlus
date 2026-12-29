@@ -1863,9 +1863,9 @@ def test_windows_spellings_of_the_root_are_read_as_paths(monkeypatch, tmp_path):
     assert not tools._marker_is_a_path_segment(
         r"cat /mnt/backup" + home + r"\auth\config.json", marker
     )
-    assert tools._quoted_words(r'find "C:\Users\me\Unsloth Studio" -type f') == [
+    assert tools._quoted_words(r'find "C:\Users\me\Unsloth+ Studio" -type f') == [
         "find",
-        r"C:\Users\me\Unsloth Studio",
+        r"C:\Users\me\Unsloth+ Studio",
         "-type",
         "f",
     ]

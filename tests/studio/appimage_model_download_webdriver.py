@@ -263,7 +263,7 @@ def _write_backend_fixture(home: Path, request_log: Path) -> None:
                     if path in ("/api/liveness", "/api/health"):
                         return self.send_json({{
                             "status": "alive",
-                            "service": "Unsloth UI Backend",
+                            "service": "Unsloth+ UI Backend",
                             "version": {FIXTURE_BACKEND_VERSION!r},
                             "desktop_protocol_version": 1,
                             "desktop_manageability_version": 2,

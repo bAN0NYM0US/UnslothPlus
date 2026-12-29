@@ -184,7 +184,7 @@ def _refuse_message_weights(
                             return
                     raise _bad_request(
                         f"{param} line {number}: per-message 'weight' {message.get('weight')!r} is not "
-                        "supported; Unsloth Studio trains every assistant message. Remove the message "
+                        "supported; Unsloth+ Studio trains every assistant message. Remove the message "
                         "or its weight."
                     )
 
@@ -202,7 +202,7 @@ async def create_file(
 ):
     if purpose != "fine-tune":
         raise _bad_request(
-            f"Unsloth Studio stores files for fine-tuning only; got purpose '{purpose}'."
+            f"Unsloth+ Studio stores files for fine-tuning only; got purpose '{purpose}'."
         )
     saved = await local_datasets.upload_dataset_response(file)
     return await asyncio.to_thread(_file_object, Path(saved.stored_path))

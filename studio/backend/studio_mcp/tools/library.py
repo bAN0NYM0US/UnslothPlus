@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""The Unsloth Studio library: ``list_media`` pages through the galleries and ``voices`` manages saved voices."""
+"""The Unsloth+ Studio library: ``list_media`` pages through the galleries and ``voices`` manages saved voices."""
 
 from __future__ import annotations
 
@@ -170,13 +170,13 @@ async def _voice_list(caller: Caller) -> list[VoiceRow]:
 
 
 async def list_media(
-    kind: Annotated[MediaKind, Field(description = "Which Unsloth Studio library to list.")],
+    kind: Annotated[MediaKind, Field(description = "Which Unsloth+ Studio library to list.")],
     limit: Annotated[int, Field(ge = 1, le = 50, description = "Items per page.")] = 20,
     cursor: Annotated[
         Optional[str], Field(description = "next_cursor from the previous page of the same kind.")
     ] = None,
 ) -> MediaPage:
-    """List earlier work saved in Unsloth Studio, newest first: images, audio clips, videos, transcripts or saved voices. Each row has its id, which other tools take as gallery_id, clip_id, video_id or voice_id, and for images, audio and videos a download_url that works without the API key for about an hour. Pass next_cursor back as cursor for the next page; image and video pages count rows, so deleting items between calls can shift them by a row."""
+    """List earlier work saved in Unsloth+ Studio, newest first: images, audio clips, videos, transcripts or saved voices. Each row has its id, which other tools take as gallery_id, clip_id, video_id or voice_id, and for images, audio and videos a download_url that works without the API key for about an hour. Pass next_cursor back as cursor for the next page; image and video pages count rows, so deleting items between calls can shift them by a row."""
     caller = current_caller()
     rest = _cursor(kind, cursor)
     if kind == "image":
@@ -223,7 +223,7 @@ async def voices(
         Optional[str], Field(max_length = 64, description = "The reference's language.")
     ] = None,
 ) -> VoicesResult:
-    """Manage the voices saved in Unsloth Studio, which generate_audio takes as reference={"voice_id": ...}. save stores source under name (with its transcript and language when known); rename changes a voice's name, transcript or language; delete removes it for good."""
+    """Manage the voices saved in Unsloth+ Studio, which generate_audio takes as reference={"voice_id": ...}. save stores source under name (with its transcript and language when known); rename changes a voice's name, transcript or language; delete removes it for good."""
     caller = current_caller()
     if action == "list":
         return VoicesResult(action = action, voices = await _voice_list(caller))
@@ -240,7 +240,7 @@ async def voices(
         return VoicesResult(action = action, voice = _voice(caller, saved))
     if voice_id is None or not _ID.match(voice_id):
         raise ToolError(
-            f"{action} needs voice_id, an Unsloth Studio voice id from list_media(kind='voice')."
+            f"{action} needs voice_id, an Unsloth+ Studio voice id from list_media(kind='voice')."
         )
     if action == "rename":
         changes = present(name = name, transcript = transcript, language = language)

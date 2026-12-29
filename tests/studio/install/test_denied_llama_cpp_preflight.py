@@ -174,7 +174,7 @@ def test_acl_suite_runs_every_complete_windows_entrypoint() -> None:
         "Creating virtual environment",
         "Installing PyTorch",
         "Installing unsloth",
-        "Unsloth Studio Installed",
+        "Unsloth+ Studio Installed",
     ):
         assert marker in ACL_PS1
     assert ".unsloth-studio-owned" in ACL_PS1

@@ -1,6 +1,6 @@
 # studiobench
 
-A performance benchmark, profiler and A/B simulator for Unsloth Studio that runs the **real path**.
+A performance benchmark, profiler and A/B simulator for Unsloth+ Studio that runs the **real path**.
 
 ## Run it yourself
 

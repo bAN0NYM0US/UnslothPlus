@@ -1353,7 +1353,7 @@ export const zhCN = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "{name} 账号菜单",
     updateAvailable: "有可用更新",
     resize: {
@@ -3844,7 +3844,7 @@ export const zhCN = {
         refreshRate: "刷新频率",
         refreshRateDescription: "浮动监视器打开时读取内存和 GPU 使用情况的频率。",
         refreshEvery: "每 {seconds} 秒",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "其他应用",
         otherInUse: "其他占用",
         freeLabel: "空闲",
@@ -5133,7 +5133,7 @@ export const zhCN = {
       reportIssue: "报告问题",
       license: {
         sectionTitle: "许可证",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "基于 GNU AGPL v3.0 开源。",
         libraryLabel: "Unsloth Core",
@@ -9115,7 +9115,7 @@ export const zhCN = {
     },
     sections: {
       recommended: "推荐",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "其他模型",
       npu: "NPU",
       exported: "已导出",

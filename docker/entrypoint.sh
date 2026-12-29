@@ -10,7 +10,7 @@ set -euo pipefail
 # Relink the Studio code into the home before the CUDA tool selection reads the venv.
 if [[ -x /usr/local/bin/unsloth-studio-home ]]; then
     /usr/local/bin/unsloth-studio-home || {
-        echo "ERROR: could not link Unsloth Studio's code into ${UNSLOTH_STUDIO_HOME:-/opt/unsloth-studio}; see the messages above" >&2
+        echo "ERROR: could not link Unsloth+ Studio's code into ${UNSLOTH_STUDIO_HOME:-/opt/unsloth-studio}; see the messages above" >&2
         exit 1
     }
 fi
@@ -151,7 +151,7 @@ PY
         echo "Unsloth: host driver ${rm_ver} supports CUDA ${host_cuda}, older than this image's CUDA ${compat_cuda}. The image's forward-compat driver failed on this GPU (CUDA error ${compat_rc}; it only works on data center GPUs), so using the host driver: CUDA 12 minor version compatibility runs the image's CUDA ${compat_cuda} stack on it. Set UNSLOTH_CUDA_COMPAT=1 to keep the forward-compat driver." >&2
     fi
     if [[ "${host_ver}" -lt 12040 ]]; then
-        echo "WARNING: host driver supports CUDA ${host_cuda}; the bundled llama.cpp needs CUDA 12.4 (driver 550) or newer, so GGUF inference and Unsloth Studio chat fail on the GPU until the driver is upgraded. Training works." >&2
+        echo "WARNING: host driver supports CUDA ${host_cuda}; the bundled llama.cpp needs CUDA 12.4 (driver 550) or newer, so GGUF inference and Unsloth+ Studio chat fail on the GPU until the driver is upgraded. Training works." >&2
     fi
 }
 select_cuda_driver || true
@@ -320,7 +320,7 @@ fi
 
 if [[ "${has_gpu}" == "0" && "${allow_cpu}" == "1" ]]; then
     warn "UNSLOTH_ALLOW_CPU=1 and no GPU visible -- continuing on CPU."
-    warn "CPU mode covers Jupyter, GGUF tooling and llama.cpp (GGUF) Unsloth Studio chat."
+    warn "CPU mode covers Jupyter, GGUF tooling and llama.cpp (GGUF) Unsloth+ Studio chat."
     warn "Training and loading Unsloth models (FastLanguageModel) still require an NVIDIA GPU."
     sync_notebooks
     exec "$@"
@@ -353,7 +353,7 @@ Likely causes (in order of frequency):
 
   5. This host has no NVIDIA GPU at all (Docker Desktop on macOS, Windows
      without WSL2 GPU support, CPU-only Linux). Training and loading Unsloth
-     models need a GPU, but Jupyter, GGUF tooling and llama.cpp (GGUF) Unsloth Studio
+     models need a GPU, but Jupyter, GGUF tooling and llama.cpp (GGUF) Unsloth+ Studio
      chat work on CPU:
        docker run -e UNSLOTH_ALLOW_CPU=1 ...
 
@@ -429,7 +429,7 @@ if [ "$(uname -m)" = "aarch64" ]; then
             if [ "$_drv_major" -lt 580 ]; then
                 echo "WARNING: this arm64 image bakes a CUDA 13 llama.cpp (upstream ships no CUDA 12 arm64 build)." >&2
                 echo "         Host driver $_drv is < 580, which cannot load CUDA 13 binaries:" >&2
-                echo "         training (torch cu128) works, but GGUF export / Unsloth Studio chat will fail" >&2
+                echo "         training (torch cu128) works, but GGUF export / Unsloth+ Studio chat will fail" >&2
                 echo "         until the host driver is upgraded to >= 580." >&2
             fi
             ;;

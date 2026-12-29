@@ -196,7 +196,7 @@ class NpuModel:
     hf_revision: Optional[str] = None
     memory_needed_gb: Optional[float] = None
     fits_memory: Optional[bool] = None
-    # Set on a Q4NX folder converted in Unsloth Studio: {"folder", "base", "problem"}.
+    # Set on a Q4NX folder converted in Unsloth+ Studio: {"folder", "base", "problem"}.
     local: Optional[dict[str, Any]] = None
     recipe: str = FLM_RECIPE
 
@@ -732,7 +732,7 @@ class LemonadeNpuBackend:
         ):
             raise NpuError(
                 "The AMD NPU is turned off by UNSLOTH_STUDIO_ENABLE_NPU. Unset it or set it "
-                "to 1, then restart Unsloth Studio to use the NPU."
+                "to 1, then restart Unsloth+ Studio to use the NPU."
             )
         if hardware.get("supported"):
             return

@@ -61,5 +61,5 @@ def current_caller() -> Caller:
     else:
         caller = caller_from_scope(request.scope)
     if caller is None:
-        raise RuntimeError("Unsloth Studio MCP tools need a caller admitted by the /mcp gate.")
+        raise RuntimeError("Unsloth+ Studio MCP tools need a caller admitted by the /mcp gate.")
     return caller

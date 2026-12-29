@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""Cross platform llama.cpp prebuilt installer for Unsloth Studio"""
+"""Cross platform llama.cpp prebuilt installer for Unsloth+ Studio"""
 
 from __future__ import annotations
 
@@ -11037,7 +11037,7 @@ def install_prebuilt(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description = "Install and validate a prebuilt llama.cpp bundle for Unsloth Studio."
+        description = "Install and validate a prebuilt llama.cpp bundle for Unsloth+ Studio."
     )
     parser.add_argument("--install-dir", help = "Target ~/.unsloth/llama.cpp directory")
     parser.add_argument(

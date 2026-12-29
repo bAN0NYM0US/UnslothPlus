@@ -98,7 +98,7 @@ async def run_recipe(
     )
     job_id = opt_text(created.get("job_id")) if isinstance(created, dict) else None
     if job_id is None:
-        raise ToolError("Unsloth Studio did not start the recipe")
+        raise ToolError("Unsloth+ Studio did not start the recipe")
     return RecipeResult(mode = mode, job_id = job_id)
 
 

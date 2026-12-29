@@ -916,7 +916,7 @@ def connection_error_detail(
         return f"Nothing answered at {host}. Check the address and that the server is running."
     if studio_mcp and _is_loopback_url(url):
         return (
-            f"Unsloth Studio at {host} returned HTTP 404. Agent connections may be off. "
+            f"Unsloth+ Studio at {host} returned HTTP 404. Agent connections may be off. "
             "Its owner can turn on Settings → Agents → Allow agent connections."
         )
     if status in (404, 405, 410):
@@ -1185,7 +1185,7 @@ def _serialize_token_refresh(auth, lock: threading.Lock) -> None:
 
 
 OAUTH_FLOW_WEB = "web"
-OAUTH_CLIENT_NAME = "Unsloth Studio"
+OAUTH_CLIENT_NAME = "Unsloth+ Studio"
 
 
 class McpSignInRequired(RuntimeError):

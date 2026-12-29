@@ -86,11 +86,11 @@ def _setup_tree(tmp_path: Path, seconds: int) -> Path:
     repo_root = tmp_path / "repo"
     (repo_root / "studio").mkdir(parents = True)
     (repo_root / "studio" / "setup.sh").write_text(
-        f"echo 'Unsloth Studio Updated'\nsleep {seconds} &\nexit 0\n",
+        f"echo 'Unsloth+ Studio Updated'\nsleep {seconds} &\nexit 0\n",
         encoding = "utf-8",
     )
     (repo_root / "studio" / "setup.ps1").write_text(
-        "Write-Output 'Unsloth Studio Updated'\n"
+        "Write-Output 'Unsloth+ Studio Updated'\n"
         "Start-Process -NoNewWindow -FilePath ping.exe "
         f"-ArgumentList '-n','{seconds}','127.0.0.1'\n",
         encoding = "utf-8",
@@ -131,7 +131,7 @@ def test_a_desktop_update_closes_its_pipes_when_setup_leaves_a_process_behind(tm
         raise
     elapsed = time.monotonic() - started
     assert process.returncode == 0, err.decode("utf-8", "replace")
-    assert b"Unsloth Studio Updated" in out
+    assert b"Unsloth+ Studio Updated" in out
     if desktop:
         assert elapsed < holder_seconds - 10, elapsed
         assert b"leftover process holds it" in err

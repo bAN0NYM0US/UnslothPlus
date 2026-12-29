@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
-"""Download models ahead of time through Unsloth Studio's download manager, follow and stop those downloads, and wait for one before a load."""
+"""Download models ahead of time through Unsloth+ Studio's download manager, follow and stop those downloads, and wait for one before a load."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ ACTIVE = ("running", "cancelling")
 # Worst first: one failed part fails the whole download.
 PRECEDENCE = ("failed", "cancelling", "running", "cancelled", "idle", "completed")
 STATES = {"complete": "completed", "error": "failed"}
-WAITING = "Waiting for Unsloth Studio's download"
+WAITING = "Waiting for Unsloth+ Studio's download"
 MAX_LOAD_WAIT_S = 3600.0
 READ_TIMEOUT_S = 30.0
 
@@ -141,7 +141,7 @@ async def _default_variant(
         return None
     if chosen is None:
         raise ToolError(
-            f"Unsloth Studio found no GGUF variant of {model} to download. "
+            f"Unsloth+ Studio found no GGUF variant of {model} to download. "
             f"Pass variant (one of: {', '.join(quants) or 'none listed'})."
         )
     return chosen
@@ -178,7 +178,7 @@ async def _plan_parts(
     if plan.get("plan_failed"):
         raise ToolError(
             render(
-                f"Unsloth Studio could not list the files {model} needs, so it can't download them ahead of time. "
+                f"Unsloth+ Studio could not list the files {model} needs, so it can't download them ahead of time. "
                 "<<load_model: Call load_model, which downloads while it loads. | Loading it downloads it.>>",
                 caller_tools(),
             )
@@ -249,7 +249,7 @@ async def start(
             )
             if answer.get("accepted") is False and answer.get("attached") is not True:
                 raise ToolError(
-                    f"Unsloth Studio did not start downloading {body['repo_id']}: "
+                    f"Unsloth+ Studio did not start downloading {body['repo_id']}: "
                     f"another download of it is {opt_text(answer.get('state')) or 'in progress'}."
                 )
             generation = answer.get("generation")
@@ -299,7 +299,7 @@ async def status(caller: Caller, download_id: str) -> JobStatus:
         # A registry that pruned the run reads generation 0.
         if generation is not None and isinstance(current, int) and current not in (0, generation):
             stale = stale or (
-                f"Unsloth Studio started a newer download of {part[0]} after this one; "
+                f"Unsloth+ Studio started a newer download of {part[0]} after this one; "
                 f'follow it with get_job(kind="download", id="{format_id([part], [current])}").'
             )
             answer = None
@@ -393,7 +393,7 @@ async def wait_for_managed(
     variant: Optional[str],
     budget_s: Optional[float],
 ) -> None:
-    """Wait while Unsloth Studio's download manager is fetching ``model`` for this account. A read that fails proceeds."""
+    """Wait while Unsloth+ Studio's download manager is fetching ``model`` for this account. A read that fails proceeds."""
     keys = keys_for(caller, kind, model, variant)
     if len(keys) == 1 and keys[0][1] is None:
         try:
@@ -417,7 +417,7 @@ async def wait_for_managed(
         if left is not None and left <= 0:
             raise ToolError(
                 render(
-                    f"Unsloth Studio is still downloading {model}. "
+                    f"Unsloth+ Studio is still downloading {model}. "
                     f'Follow it with get_job(kind="download", id="{format_id(keys)}")'
                     "<<load_model: , then call load_model again>>.",
                     caller_tools(),

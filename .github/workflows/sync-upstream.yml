@@ -1,0 +1,54 @@
+name: Sync upstream (UnslothPlus)
+
+# Keeps the unslothplus branch on par with unslothai/unsloth: merges upstream/main,
+# re-applies the fork's branding + Windows purge (.unslothplus/resync.py), smoke-checks
+# the patched backend files, and pushes. On merge conflicts the workflow fails loudly;
+# resolve them locally (see docs/UNSLOTHPLUS.md) and push.
+#
+# Forks: GitHub disables scheduled workflows in forks by default. Enable Actions in
+# this fork (one click) for the daily cron, or run it manually via workflow_dispatch.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: unslothplus
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge upstream/main
+        run: |
+          git config user.name "unslothplus-sync"
+          git config user.email "sync@users.noreply.github.com"
+          git remote add upstream https://github.com/unslothai/unsloth.git 2>/dev/null || git remote set-url upstream https://github.com/unslothai/unsloth.git
+          git fetch upstream main
+          git merge upstream/main --no-edit
+      - name: Re-apply UnslothPlus branding + Windows purge
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 .unslothplus/resync.py
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "UnslothPlus: re-apply branding + Windows purge after upstream sync"
+          fi
+      - name: Smoke-check patched backend files
+        run: |
+          python3 -m py_compile \
+            studio/backend/core/inference/engine_strata.py \
+            studio/backend/core/inference/engine_maya.py \
+            unsloth_cli/commands/studio.py
+      - name: Push synced branch
+        run: git push origin unslothplus

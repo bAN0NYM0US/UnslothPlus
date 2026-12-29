@@ -196,7 +196,7 @@ def test_a_saved_flag_survives_a_load_with_an_unsloth_studio_setting(backend):
     server.options = "--q-len 4"
     npu.load(_VISION.id, 8192, flm_args = "--pmode turbo")
     assert server.bodies[-1]["flm_args"] == "--pmode turbo --q-len 4"
-    # The resident's own settings stay what Unsloth Studio asked for, so a reload compares equal.
+    # The resident's own settings stay what Unsloth+ Studio asked for, so a reload compares equal.
     assert npu._loaded.flm_args == "--pmode turbo"
 
 

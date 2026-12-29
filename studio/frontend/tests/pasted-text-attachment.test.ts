@@ -133,9 +133,9 @@ test("the file is named after the opening of the paste", () => {
   );
   assert.equal(
     pastedTextFileName(
-      "Introducing Unsloth Studio, the fastest way to finetune",
+      "Introducing Unsloth+ Studio, the fastest way to finetune",
     ),
-    "Introducing Unsloth Studio, the.txt",
+    "Introducing Unsloth+ Studio, the.txt",
   );
   assert.equal(
     pastedTextFileName(`${"z".repeat(60)} tail`),

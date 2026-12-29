@@ -43222,7 +43222,7 @@ class LlamaCppBackend:
             if arch in self._UNRUNNABLE_MEDIA_ARCHES and named_task is None:
                 return (
                     f"This is an image / video generation GGUF (architecture '{arch}'), "
-                    "which cannot run as a chat model. Unsloth Studio cannot run this "
+                    "which cannot run as a chat model. Unsloth+ Studio cannot run this "
                     "architecture at all: neither the Images page nor the Video page "
                     "accepts it."
                 )
@@ -43976,7 +43976,7 @@ class LlamaCppBackend:
             if arch in LlamaCppBackend._UNRUNNABLE_MEDIA_ARCHES and named_task is None:
                 return (
                     f"'{arch}' is an image / video generation GGUF, which llama-server "
-                    "cannot run as a chat/completion model. Unsloth Studio cannot run "
+                    "cannot run as a chat/completion model. Unsloth+ Studio cannot run "
                     "this architecture at all: neither the Images page nor the Video "
                     "page accepts it."
                 )
@@ -44021,7 +44021,7 @@ class LlamaCppBackend:
             if arch in LlamaCppBackend._AMBIGUOUS_IMAGE_ARCHES:
                 return (
                     f"'{arch}' is a diffusion (image-generation) GGUF, which "
-                    "llama-server cannot run as a chat/completion model. Unsloth Studio "
+                    "llama-server cannot run as a chat/completion model. Unsloth+ Studio "
                     f"could not tell which model family this file is -- '{arch}' is "
                     "shared by several -- so the Images page cannot assemble it either."
                 )
@@ -46177,14 +46177,14 @@ class LlamaCppBackend:
             return base + (
                 "This often means an unsupported secondary GPU; on AMD/ROCm, hide it "
                 f"with {var} (e.g. {var}=0 exposes only the first GPU) before "
-                "launching Unsloth Studio."
+                "launching Unsloth+ Studio."
             )
         if backend == "cuda":
             return base + (
                 "This often means an unsupported secondary GPU or a driver/CUDA "
                 "runtime mismatch; hide the extra GPU with CUDA_VISIBLE_DEVICES (e.g. "
                 "CUDA_VISIBLE_DEVICES=0 exposes only the first GPU) before launching "
-                "Unsloth Studio, or update the NVIDIA driver."
+                "Unsloth+ Studio, or update the NVIDIA driver."
             )
         return base + (
             "Check the llama-server log and your GPU driver, and make sure the "
@@ -62871,7 +62871,7 @@ class LlamaCppBackend:
                 _denied_scrubbed = scrub_denied_env(env)
                 if _denied_scrubbed:
                     logger.info(
-                        "dropped inherited %s: managed by Unsloth Studio",
+                        "dropped inherited %s: managed by Unsloth+ Studio",
                         ", ".join(_denied_scrubbed),
                     )
                 # After the scrub, which drops an inherited LLAMA_API_KEY.

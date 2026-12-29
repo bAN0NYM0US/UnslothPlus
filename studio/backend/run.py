@@ -209,7 +209,7 @@ def _install_uvicorn_startup_log_rewrite(bind_host: str) -> None:
     new_suffix = "(To stop: press Ctrl+C -- on macOS, Control+C not Command+C)"
     old_suffix_re = re.compile(r"\(Press CTRL\+C to quit\)")
     old_prefix = "Uvicorn running on "
-    new_prefix = "Unsloth Studio running on "
+    new_prefix = "Unsloth+ Studio running on "
 
     def _rewrite(text: str) -> str:
         if text.startswith(old_prefix):
@@ -463,7 +463,7 @@ def _verify_global_reachability(
             local_url = _working_local_url(port)
             if local_url:
                 print(
-                    f"{local_url_c}  You can access Unsloth Studio locally "
+                    f"{local_url_c}  You can access Unsloth+ Studio locally "
                     f"in the meantime: {local_url}{reset}",
                     flush = True,
                 )
@@ -619,7 +619,7 @@ def _emit_tool_policy_notice(host: str, secure: bool, enable_tools: "Optional[bo
 
 def _emit_secure_startup_output(port: int, enable_tools: "Optional[bool]" = None) -> None:
     print("")
-    print("🦥 Unsloth Studio is running (secure)")
+    print("🦥 Unsloth+ Studio is running (secure)")
     print("─" * 52)
     _print_cloudflare_line(secure = True)
     print(f"  On this machine only: http://127.0.0.1:{port}/")
@@ -1255,7 +1255,7 @@ def _resolve_port(
 
 def _abort_already_running(pid: int, port: int) -> "NoReturn":
     print(
-        f"Error: Unsloth Studio is already running on port {port} (PID {pid}). Run "
+        f"Error: Unsloth+ Studio is already running on port {port} (PID {pid}). Run "
         "`unsloth studio stop` first, or start this one on a different --port.",
         file = sys.stderr,
         flush = True,
@@ -2528,7 +2528,7 @@ _PARALLEL_DEFAULT_PLAIN = 4
 
 def _say_what_windows_blocked(error: BaseException) -> None:
     from utils.code_integrity import refused_library_message
-    message = refused_library_message(error, "Unsloth Studio", rest_works = False)
+    message = refused_library_message(error, "Unsloth+ Studio", rest_works = False)
     if message is not None:
         print(f"\n{message}\n", file = sys.stderr, flush = True)
 
@@ -2706,7 +2706,7 @@ def run_server(
 
     if not silent:
         print(
-            "Loading Unsloth Studio, please wait... (this can take a few minutes)",
+            "Loading Unsloth+ Studio, please wait... (this can take a few minutes)",
             flush = True,
         )
 
@@ -2781,7 +2781,7 @@ def run_server(
                 print(f"Port {original_port} is already in use by {name} (PID {pid}).")
             else:
                 print(f"Port {original_port} is already in use.")
-            print(f"Unsloth Studio will use port {port} instead.")
+            print(f"Unsloth+ Studio will use port {port} instead.")
             print(f"Open {_url_scheme}://localhost:{port} in your browser.")
             print("=" * 50)
             print("")
@@ -3217,7 +3217,7 @@ def run_server(
 def _build_arg_parser():
     import argparse
 
-    parser = argparse.ArgumentParser(description = "Run Unsloth UI Backend server")
+    parser = argparse.ArgumentParser(description = "Run Unsloth+ UI Backend server")
     parser.add_argument(
         "--host",
         default = "127.0.0.1",
@@ -3374,7 +3374,7 @@ if __name__ == "__main__":
     except Exception:
         sys.stderr.write("\n")
         sys.stderr.write("=" * 60 + "\n")
-        sys.stderr.write("ERROR: Unsloth Studio failed to start.\n")
+        sys.stderr.write("ERROR: Unsloth+ Studio failed to start.\n")
         sys.stderr.write("=" * 60 + "\n")
         traceback.print_exc(file = sys.stderr)
         sys.stderr.write("\n")

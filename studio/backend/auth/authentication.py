@@ -417,7 +417,7 @@ def _invalid_api_key_detail(token: str) -> str:
     if token == API_KEY_PLACEHOLDER:
         return (
             "This is the placeholder key from the example. Create an API key in "
-            f"Unsloth Studio under Settings > API and use it in place of {API_KEY_PLACEHOLDER}."
+            f"Unsloth+ Studio under Settings > API and use it in place of {API_KEY_PLACEHOLDER}."
         )
     return "Invalid or expired API key"
 

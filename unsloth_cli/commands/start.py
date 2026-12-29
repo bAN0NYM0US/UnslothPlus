@@ -470,7 +470,7 @@ _ENGINE_OPTION = typer.Option(
     None,
     "--engine",
     rich_help_panel = _PANEL_MODEL,
-    help = "Serve a safetensors model with vLLM or SGLang instead of Unsloth Studio's default "
+    help = "Serve a safetensors model with vLLM or SGLang instead of Unsloth+ Studio's default "
     "backend. The engine must already be installed (Settings > Inference engines).",
 )
 _ENGINE_PRECISION_OPTION = typer.Option(
@@ -3570,7 +3570,7 @@ def _refuse_npu_model(model: Optional[str]) -> None:
         model_id = npu_path.split(":", 1)[1]
         _fail(
             f"{model_id} is an AMD NPU model. `unsloth start` runs coding agents on GGUF models; "
-            f"chat with {model_id} in Unsloth Studio or with `unsloth chat {model_id}`."
+            f"chat with {model_id} in Unsloth+ Studio or with `unsloth chat {model_id}`."
         )
 
 
@@ -4100,7 +4100,7 @@ def _codex_provider_table(base: str, key: Optional[str] = None) -> str:
     )
     return (
         f"{_PROVIDER_HEADER}\n"
-        'name = "Unsloth Studio"\n'
+        'name = "Unsloth+ Studio"\n'
         f"base_url = {json.dumps(base + '/v1')}\n"
         f"{auth}\n"
         'wire_api = "responses"\n'
@@ -4214,7 +4214,7 @@ def _codex_model_catalog(
     entry = {
         "slug": model_id,
         "display_name": model_id,
-        "description": "Model served by Unsloth Studio",
+        "description": "Model served by Unsloth+ Studio",
         "supported_reasoning_levels": [],
         "shell_type": "default",
         "visibility": visibility,
@@ -6451,7 +6451,7 @@ def _connect(
                 key = _agent_api_key(base, None, minted_only = True)
             if key not in _cached_keys(_key_cache_path(), base, "minted"):
                 typer.echo(
-                    "Warning: Unsloth Studio only sends a Connection's saved API key for the key "
+                    "Warning: Unsloth+ Studio only sends a Connection's saved API key for the key "
                     "`unsloth start` issues, so drop --api-key / UNSLOTH_API_KEY unless this "
                     "Connection needs no key.",
                     err = True,
@@ -7323,7 +7323,7 @@ def _opencode_output_env(model: dict, max_tokens: Optional[int]) -> dict:
         return {}
     if not window:
         typer.echo(
-            "Warning: Unsloth Studio did not report the model's context length, so --max-tokens is ignored.",
+            "Warning: Unsloth+ Studio did not report the model's context length, so --max-tokens is ignored.",
             err = True,
         )
         return {}
@@ -7371,7 +7371,7 @@ def _opencode_provider(
         models[repo] = {**model_entry, "id": model["id"]}
     return {
         "npm": "@ai-sdk/openai-compatible",
-        "name": "Unsloth Studio",
+        "name": "Unsloth+ Studio",
         "options": provider_options,
         "models": models,
     }
@@ -8042,7 +8042,7 @@ def _vibe_env(
             agent_dir / "unsloth.toml",
             'agent_type = "subagent"\n'
             'active_model = "unsloth-local"\n'
-            'description = "Read-only local agent for codebase research via Unsloth Studio."\n'
+            'description = "Read-only local agent for codebase research via Unsloth+ Studio."\n'
             'enabled_tools = ["read_file", "grep"]\n',
         )
     env = {
@@ -8694,7 +8694,7 @@ def write_dsh_patch(
         compat["thinkingFormat"] = "chat-template"
         compat["chatTemplateKwargs"] = request_body
     provider = {
-        "displayName": "Unsloth Studio",
+        "displayName": "Unsloth+ Studio",
         "api": "openai-completions",
         "baseURL": f"{base}/v1",
         "apiKeyEnv": _DSH_ENV_KEY,
@@ -9097,7 +9097,7 @@ def _save_app_config(
 
 def _app_server_notice(base: str) -> None:
     if _keep_auto_served():
-        typer.echo(f"Unsloth Studio is still running at {base}; the app needs it running.")
+        typer.echo(f"Unsloth+ Studio is still running at {base}; the app needs it running.")
         typer.echo("Stop it with: unsloth studio stop")
 
 

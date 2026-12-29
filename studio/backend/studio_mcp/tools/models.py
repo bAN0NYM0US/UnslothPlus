@@ -53,19 +53,19 @@ MemoryMode = Annotated[
 SpeedMode = Annotated[
     Optional[Literal["off", "eager", "default", "max"]],
     Field(
-        description = "Image and video: how hard Unsloth Studio compiles the model for speed; unset uses the model's default."
+        description = "Image and video: how hard Unsloth+ Studio compiles the model for speed; unset uses the model's default."
     ),
 ]
 TransformerQuant = Annotated[
     Optional[Literal["auto", "none", "off", "int8", "fp8", "nvfp4", "mxfp8"]],
     Field(
-        description = 'Image only: quantize the transformer on load to save VRAM; unset or "auto" lets Unsloth Studio choose.'
+        description = 'Image only: quantize the transformer on load to save VRAM; unset or "auto" lets Unsloth+ Studio choose.'
     ),
 ]
 TextEncoderQuant = Annotated[
     Optional[Literal["auto", "none", "off", "fp8", "fp8_dynamic", "int8", "nvfp4"]],
     Field(
-        description = 'Image only: quantize the text encoder on load; unset or "auto" lets Unsloth Studio choose.'
+        description = 'Image only: quantize the text encoder on load; unset or "auto" lets Unsloth+ Studio choose.'
     ),
 ]
 H3Task = Annotated[
@@ -77,7 +77,7 @@ H3Task = Annotated[
 Device = Annotated[
     Optional[Literal["auto", "cpu", "gpu"]],
     Field(
-        description = 'llm, tts and audio: where the model runs. "cpu" keeps the GPU free, so a resident image or video model stays loaded; to keep the chat model loaded as well, also pass alongside=true. For kind "llm" it needs a GGUF model, and a vision GGUF still uses the GPU for its projector. "gpu" is never moved to the CPU silently; placement.device reports where the model ended up. Unset or "auto" leaves the choice to Unsloth Studio, which applies a saved placement. Saved llama.cpp arguments for the model (Settings > API), such as -ngl 0, still apply under "gpu".'
+        description = 'llm, tts and audio: where the model runs. "cpu" keeps the GPU free, so a resident image or video model stays loaded; to keep the chat model loaded as well, also pass alongside=true. For kind "llm" it needs a GGUF model, and a vision GGUF still uses the GPU for its projector. "gpu" is never moved to the CPU silently; placement.device reports where the model ended up. Unset or "auto" leaves the choice to Unsloth+ Studio, which applies a saved placement. Saved llama.cpp arguments for the model (Settings > API), such as -ngl 0, still apply under "gpu".'
     ),
 ]
 Alongside = Annotated[
@@ -96,7 +96,7 @@ GpuLayers = Annotated[
     Optional[int],
     Field(
         ge = 0,
-        description = "GGUF models: how many layers to put on the GPU (0 runs on the CPU); unset lets Unsloth Studio fit as many as it can.",
+        description = "GGUF models: how many layers to put on the GPU (0 runs on the CPU); unset lets Unsloth+ Studio fit as many as it can.",
     ),
 ]
 
@@ -191,7 +191,7 @@ async def _catalog_part(path: str, label: str, others: Optional[str]) -> list:
         listing = await route_json("GET", path)
     except ToolError as error:
         hint = f" Pass kind={others} to list the others." if others else ""
-        message = f"Unsloth Studio could not list the {label} catalog: {error}{hint}"
+        message = f"Unsloth+ Studio could not list the {label} catalog: {error}{hint}"
         raise ToolError(message) from None
     rows = as_dict(listing).get("models")
     return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
@@ -348,7 +348,7 @@ def _lookup_s(deadline: float) -> float:
     return max(_LOOKUP_FLOOR_S, deadline - time.monotonic())
 
 
-_CHAT_ONLY_CATALOG = "This chat loads and downloads only models in the Unsloth Studio catalog (list_models(source='catalog'))"
+_CHAT_ONLY_CATALOG = "This chat loads and downloads only models in the Unsloth+ Studio catalog (list_models(source='catalog'))"
 
 
 def _no_loads(caller: Caller, model: Optional[str]) -> None:
@@ -356,7 +356,7 @@ def _no_loads(caller: Caller, model: Optional[str]) -> None:
         named = f"'{model}'" if model else "a model"
         raise ToolError(
             "This chat runs on an inference only API key, so it cannot load, unload or download models. "
-            f"Ask the user to load {named} in Unsloth Studio."
+            f"Ask the user to load {named} in Unsloth+ Studio."
         )
 
 
@@ -443,7 +443,7 @@ async def _refuse_llm_kind_for_media(model: str, catalog: Any) -> None:
     if found in ("image", "video", "stt"):
         noun = problems.WHAT.get(found, "model")
         raise ToolError(
-            f"'{model}' is {'an' if noun[0] in 'aeiou' else 'a'} {noun} in the Unsloth Studio catalog, not a "
+            f"'{model}' is {'an' if noun[0] in 'aeiou' else 'a'} {noun} in the Unsloth+ Studio catalog, not a "
             f"chat model: call load_model(model='{model}', kind='{found}'), or leave kind out."
         )
 
@@ -479,13 +479,13 @@ _CHAT_HIDDEN = {
 
 _CHAT_TEXT = {
     "load_model": (
-        "Load an image, video or speech-to-text model from the Unsloth Studio catalog "
+        "Load an image, video or speech-to-text model from the Unsloth+ Studio catalog "
         '(list_models(source="catalog")) beside the chat model, downloading it first if needed, and wait '
         "until it is loaded. kind is inferred from the catalog. The chat model is never unloaded: a load "
         "that needs its memory is refused, and the user decides. ``evicted`` lists other models it unloaded."
     ),
     "download_model": (
-        'Download a model from the Unsloth Studio catalog (list_models(source="catalog")) ahead of time '
+        'Download a model from the Unsloth+ Studio catalog (list_models(source="catalog")) ahead of time '
         'without loading it; kind is inferred. Follow it with get_job(kind="download", id=<the returned id>); '
         "a speech-to-text download finishes before this returns. load_model waits for a running download."
     ),
@@ -550,11 +550,11 @@ async def list_models(
         Literal["local", "catalog"],
         Field(
             description = '"local" lists downloaded and loaded models; "catalog" lists image, video '
-            "and audio models Unsloth Studio can download."
+            "and audio models Unsloth+ Studio can download."
         ),
     ] = "local",
 ) -> ModelList:
-    """Models downloaded or loaded in Unsloth Studio: the id to pass <<load_model: to load_model | as a generate tool's ``model``>>, kind and whether loaded.
+    """Models downloaded or loaded in Unsloth+ Studio: the id to pass <<load_model: to load_model | as a generate tool's ``model``>>, kind and whether loaded.
     A model without a task is listed as "llm" (embedding and some text-to-speech models)<<load_model: ; give load_model its kind>>.
     ``model``: only that model, or any Hugging Face repo id, with its training defaults (gated repo: X-Unsloth-HF-Token header).
     ``workflow``: only audio models that can do it, such as "separate".
@@ -601,7 +601,7 @@ async def load_model(
         Optional[str],
         Field(
             description = "Load an export instead of model: its output name as export_model and "
-            'get_job(kind="export") report it, relative to Unsloth Studio\'s exports folder. A merged or '
+            'get_job(kind="export") report it, relative to Unsloth+ Studio\'s exports folder. A merged or '
             'LoRA export is found when its save_directory has two levels, such as "<run>/<name>"; '
             "variant picks a GGUF export's quantization. "
             "It becomes the active model: chat with it by leaving chat's model unset."
@@ -627,7 +627,7 @@ async def load_model(
             description = (
                 "Seconds to wait for the load, 0 to 240 (unset: 50). "
                 "Above 50, raise the client's tool timeout first: several end a call at 60 s. "
-                "The load keeps running in Unsloth Studio either way."
+                "The load keeps running in Unsloth+ Studio either way."
             )
         ),
     ] = None,
@@ -636,7 +636,7 @@ async def load_model(
     """Load a model, downloading it first if needed.
     ``model``: an id from list_models or a Hugging Face repo id; ``variant``: a GGUF quantization such as Q4_K_M.
     ``kind`` is inferred when unset; "llm" covers chat, vision, embedding and audio models, "stt" is speech-to-text.
-    ``max_seq_length`` 0 lets Unsloth Studio choose. An unset llm setting comes from the model's saved settings. ``hf_token``: for gated repos.
+    ``max_seq_length`` 0 lets Unsloth+ Studio choose. An unset llm setting comes from the model's saved settings. ``hf_token``: for gated repos.
     A load still running after ``wait_s`` seconds returns ``loaded`` false and a ``job_id``: follow it with get_job(kind="load", id=job_id, wait_s=…)<<cancel: , stop it with cancel(kind="load", id=job_id)>>. Repeating the call follows the same load.
     It may unload other models: ``evicted`` lists them, ``evicted_slots`` their kinds."""
     caller = current_caller()
@@ -656,7 +656,7 @@ async def load_model(
             )
         except asyncio.TimeoutError:
             raise ToolError(
-                f"Unsloth Studio could not tell the kind of '{model}' within wait_s; pass kind "
+                f"Unsloth+ Studio could not tell the kind of '{model}' within wait_s; pass kind "
                 "('llm', 'image', 'video' or 'stt'), or a longer wait_s."
             ) from None
     await _chat_may_load(
@@ -807,7 +807,7 @@ async def plan_load(
     """Preview a load_model call (same arguments), or list a GGUF repo's quantizations, without loading or downloading.
     ``variants``: the quantizations, their size and whether each is downloaded. ``download_bytes``: still to download. ``est_gpu_bytes``: GPU memory of a downloaded GGUF chat model.
     ``would_evict``: the loaded models it would unload; an upper bound when ``would_evict_exact`` is false.
-    ``would_refuse``: the load may be refused because Unsloth Studio is set to unload nothing; unload_model(kind="all"), alongside=true or device="cpu" avoid that."""
+    ``would_refuse``: the load may be refused because Unsloth+ Studio is set to unload nothing; unload_model(kind="all"), alongside=true or device="cpu" avoid that."""
     caller = current_caller()
     catalog = _catalog_lookup(caller, model)
 
@@ -841,7 +841,7 @@ async def plan_load(
     try:
         return await asyncio.wait_for(plan(), PLAN_S)
     except asyncio.TimeoutError:
-        raise ToolError(f"Unsloth Studio did not answer within {PLAN_S} s; try plan_load again.")
+        raise ToolError(f"Unsloth+ Studio did not answer within {PLAN_S} s; try plan_load again.")
 
 
 async def download_model(

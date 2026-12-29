@@ -447,7 +447,7 @@ def save_from_media(
                 raise AudioInputError(
                     400,
                     f"start_s is past the end of the audio ({total / rate:.2f} s); "
-                    "Unsloth Studio can only cut inside the track.",
+                    "Unsloth+ Studio can only cut inside the track.",
                 )
             last = total if end_s is None else min(total, max(first + 1, int(end_s * rate)))
             whole = not first and last == total

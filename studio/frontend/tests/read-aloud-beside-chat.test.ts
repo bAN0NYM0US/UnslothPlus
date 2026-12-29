@@ -167,7 +167,7 @@ test("read-aloud and memory copy is clear in every language", () => {
       assert.match(block, new RegExp(`\\b${key}:`), `${file} ${key}`);
     }
     assert.match(block, /modelLoaded:[^\n]*\{model\}/, file);
-    // Never "Studio" alone or "Unsloth Studio": Desktop shows these strings too.
+    // Never "Studio" alone or "Unsloth+ Studio": Desktop shows these strings too.
     const engine = block.match(/engineStudio: "([^"]*)"/)?.[1] ?? "";
     assert.match(engine, /Unsloth/, file);
     assert.doesNotMatch(engine, /Studio/, file);

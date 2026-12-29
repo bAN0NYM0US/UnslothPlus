@@ -1360,7 +1360,7 @@ export const ru = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Меню аккаунта {name}",
     updateAvailable: "Доступно обновление",
     resize: {
@@ -3907,7 +3907,7 @@ export const ru = {
         refreshRate: "Частота обновления",
         refreshRateDescription: "Как часто плавающий монитор считывает использование памяти и GPU, пока он открыт.",
         refreshEvery: "Каждые {seconds} с",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Другие приложения",
         otherInUse: "Прочее",
         freeLabel: "Свободно",
@@ -5229,7 +5229,7 @@ export const ru = {
       reportIssue: "Сообщить о проблеме",
       license: {
         sectionTitle: "Лицензия",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription:
           "Исходный код открыт и распространяется по лицензии GNU AGPL v3.0.",
@@ -9321,7 +9321,7 @@ export const ru = {
     },
     sections: {
       recommended: "Рекомендуемые",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Другие модели",
       npu: "NPU",
       exported: "Экспортированные",

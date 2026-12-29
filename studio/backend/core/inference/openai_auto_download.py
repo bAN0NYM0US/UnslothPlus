@@ -398,7 +398,7 @@ def _downloading_refusal(label: str, percent: Optional[float]) -> AutoDownloadRe
     return AutoDownloadRefusal(
         status = 503,
         code = "model_downloading",
-        message = (f"Downloading '{label}'{progress}. Retry shortly. Track it in Unsloth Studio."),
+        message = (f"Downloading '{label}'{progress}. Retry shortly. Track it in Unsloth+ Studio."),
         retry_after = _RETRY_AFTER_S,
     )
 
@@ -597,7 +597,7 @@ async def _admit_and_start(
             code = "model_not_supported",
             message = (
                 f"'{repo_id}' has no GGUF weights. Automatic download serves GGUF only; "
-                "load other formats from Unsloth Studio."
+                "load other formats from Unsloth+ Studio."
             ),
         )
 
@@ -624,7 +624,7 @@ async def _admit_and_start(
                     if unknown
                     else "ships custom code that runs on load"
                 )
-                + ". Load it once in Unsloth Studio to review and approve it, then retry."
+                + ". Load it once in Unsloth+ Studio to review and approve it, then retry."
             ),
         )
 
@@ -869,7 +869,7 @@ async def _dispatch(
         code = "model_downloading",
         message = (
             f"Downloading '{label}' ({_gb(expected_bytes)}). Retry shortly. "
-            "Track it in Unsloth Studio."
+            "Track it in Unsloth+ Studio."
         ),
         retry_after = _RETRY_AFTER_S,
     )

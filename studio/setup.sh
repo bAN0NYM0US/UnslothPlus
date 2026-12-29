@@ -1440,7 +1440,7 @@ print_installed_llama_prebuilt_release() {
 }
 
 echo ""
-printf "  ${C_TITLE}%s${C_RST}\n" "🦥 Unsloth Studio Setup"
+printf "  ${C_TITLE}%s${C_RST}\n" "🦥 Unsloth+ Studio Setup"
 printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
 verbose_substep "verbose diagnostics enabled"
 _LLAMA_ONLY="${UNSLOTH_STUDIO_LLAMA_ONLY:-0}"
@@ -1870,7 +1870,7 @@ _path_access_denied() {
         substep "Unsloth cannot confirm this folder is its own install while it is unreadable, so it will not tell you to remove it" "$C_WARN"
         substep "Restore access, or move the folder aside, then re-run setup:" "$C_WARN"
     else
-        substep "This folder lives outside the app, so reinstalling Unsloth Studio reuses it and fails the same way" "$C_WARN"
+        substep "This folder lives outside the app, so reinstalling Unsloth+ Studio reuses it and fails the same way" "$C_WARN"
         substep "Simplest fix: delete or rename $_pad_dir, then re-run setup (it is a managed cache and gets reinstalled)" "$C_WARN"
         substep "If deleting is denied too, it belongs to another user; restore access with:" "$C_WARN"
     fi
@@ -4143,7 +4143,7 @@ EOF
             substep "torch stays CPU-only: Unsloth training and GPU inference are unavailable."
             substep "No HIP SDK install and no UNSLOTH_ROCM_GFX_ARCH value gives this GPU one."
             if [ "$_setup_unsup_gfx" = gfx90c ]; then
-                substep "gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth Studio) and re-run this installer. Unsloth does not test this."
+                substep "gfx90c can run ROCm PyTorch's gfx900 kernels: export HSA_OVERRIDE_GFX_VERSION=9.0.0 (also when you start Unsloth+ Studio) and re-run this installer. Unsloth does not test this."
             fi
         fi
         if [ "$_setup_unsup_gfx" = gfx1153 ]; then
@@ -4211,7 +4211,7 @@ _master_root_note_is_honoured() {
     _mrn_legacy_studio=$(CDPATH= cd -P -- "${HOME:-}/.unsloth/studio" 2>/dev/null && pwd -P) \
         || _mrn_legacy_studio="${HOME:-}/.unsloth/studio"
     if [ "$_mrn_studio" = "$_mrn_legacy_studio" ]; then
-        echo "NOTE: the managed runtimes were installed under $_mrn_root, but Unsloth Studio itself is the" >&2
+        echo "NOTE: the managed runtimes were installed under $_mrn_root, but Unsloth+ Studio itself is the" >&2
         echo "      default install at $_mrn_studio, where no reader honours a recorded root. That" >&2
         echo "      root cannot be recorded, so a later launch or uninstall will not find them." >&2
         echo "      Set UNSLOTH_STUDIO_HOME=$_mrn_root/studio, or re-export UNSLOTH_HOME whenever" >&2
@@ -4222,7 +4222,7 @@ _master_root_note_is_honoured() {
     case "$STUDIO_HOME" in
         "$_mrn_root"|"$_mrn_root"/*) return 0 ;;
     esac
-    echo "NOTE: the managed runtimes were installed under $_mrn_root, but Unsloth Studio itself lives at" >&2
+    echo "NOTE: the managed runtimes were installed under $_mrn_root, but Unsloth+ Studio itself lives at" >&2
     echo "      $STUDIO_HOME, which is outside it. That root cannot be recorded, so a later launch" >&2
     echo "      or uninstall will not find them. Set UNSLOTH_STUDIO_HOME=$_mrn_root/studio, or" >&2
     echo "      re-export UNSLOTH_HOME whenever you run Unsloth." >&2
@@ -5523,9 +5523,9 @@ elif [ "$IS_COLAB" = true ]; then
     echo ""
     printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
     if [ "$_LLAMA_CPP_DEGRADED" = true ]; then
-        printf "  ${C_WARN}%s${C_RST}\n" "Unsloth Studio Setup Complete (limited: Unsloth optimized llama.cpp unavailable)"
+        printf "  ${C_WARN}%s${C_RST}\n" "Unsloth+ Studio Setup Complete (limited: Unsloth optimized llama.cpp unavailable)"
     else
-        printf "  ${C_TITLE}%s${C_RST}\n" "Unsloth Studio Setup Complete"
+        printf "  ${C_TITLE}%s${C_RST}\n" "Unsloth+ Studio Setup Complete"
     fi
     printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
     _print_llama_gpu_notes
@@ -5534,9 +5534,9 @@ elif [ "$IS_COLAB" = true ]; then
 else
     printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
     if [ "$_LLAMA_CPP_DEGRADED" = true ]; then
-        printf "  ${C_WARN}%s${C_RST}\n" "Unsloth Studio Installed (limited: Unsloth optimized llama.cpp unavailable)"
+        printf "  ${C_WARN}%s${C_RST}\n" "Unsloth+ Studio Installed (limited: Unsloth optimized llama.cpp unavailable)"
     else
-        printf "  ${C_TITLE}%s${C_RST}\n" "Unsloth Studio Installed"
+        printf "  ${C_TITLE}%s${C_RST}\n" "Unsloth+ Studio Installed"
     fi
     printf "  ${C_DIM}%s${C_RST}\n" "$RULE"
     _print_llama_gpu_notes

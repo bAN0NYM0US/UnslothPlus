@@ -213,7 +213,7 @@ def test_negative_prompt_follows_the_model_family(supports):
     assert ("negative_prompt" in schema["parameters"]["properties"]) is supports
     assert schema["parameters"]["required"] == ["prompt"]
     assert schema["description"].endswith(" Use tags.")
-    assert "Unsloth Studio" in schema["description"]
+    assert "Unsloth+ Studio" in schema["description"]
 
 
 def test_create_image_turn_adds_a_hint_but_does_not_force_the_tool():

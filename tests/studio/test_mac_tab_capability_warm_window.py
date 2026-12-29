@@ -19,8 +19,8 @@ APPEARANCE_STORE = REPO / "studio/frontend/src/features/settings/stores/appearan
 APP_SIDEBAR = REPO / "studio/frontend/src/components/app-sidebar.tsx"
 
 BASE = "http://127.0.0.1:18893"
-SETTLED = {"status": "healthy", "service": "Unsloth UI Backend", "device_type": "mac"}
-UNMEASURED = {"status": "healthy", "service": "Unsloth UI Backend", "hardware_detecting": True}
+SETTLED = {"status": "healthy", "service": "Unsloth+ UI Backend", "device_type": "mac"}
+UNMEASURED = {"status": "healthy", "service": "Unsloth+ UI Backend", "hardware_detecting": True}
 
 # Spelled out so cases run on a build without the constant; a drift test checks them.
 TRAIN = "train"

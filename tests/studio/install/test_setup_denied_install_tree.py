@@ -57,7 +57,7 @@ def test_every_denial_route_reports_instead_of_proceeding():
 def test_denied_install_reports_an_actionable_failure():
     body = _denial_reporter()
     assert "cannot be read: access is denied" in body
-    assert "reinstalling Unsloth Studio, to any drive, reuses it" in body
+    assert "reinstalling Unsloth+ Studio, to any drive, reuses it" in body
     assert "delete or rename $Path" in body
     assert "Controlled folder access" in body
     assert 'return "Access denied reading the existing $Label' in body

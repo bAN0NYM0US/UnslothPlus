@@ -10035,7 +10035,7 @@ class VideoBackend:
                     raise RuntimeError(
                         "The video load that was stopped before this one is still using memory after "
                         f"{VIDEO_NEXT_LOAD_WAIT_S / 60:.0f} minutes, so this model was not loaded beside it. Wait "
-                        "a moment and load it again, or restart Unsloth Studio if this message comes back."
+                        "a moment and load it again, or restart Unsloth+ Studio if this message comes back."
                     )
                 if not waited:
                     waited = True

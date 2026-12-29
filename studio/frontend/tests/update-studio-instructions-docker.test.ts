@@ -128,15 +128,15 @@ test("projects and skills an older image kept outside the data folder are copied
     image: "unsloth/unsloth",
     updater: false,
     ephemeralHome: "/opt/unsloth-studio",
-    ephemeralProjects: ["/root/Documents/Unsloth Studio", "/srv/mine"],
+    ephemeralProjects: ["/root/Documents/Unsloth+ Studio", "/srv/mine"],
     ephemeralSkills: "/root/.agents/skills",
   };
   assert.deepEqual(commands({ installSource: "docker", docker }), [
     `docker exec <container> sh -c "supervisorctl stop studio >&2; tar -c -C /opt/unsloth-studio . -C /root/.agents skills" ${intoVolume("unsloth-studio")}`,
-    `docker exec <container> sh -c "supervisorctl stop studio >&2; tar -c -C '/root/Documents/Unsloth Studio' ." ${intoVolume("unsloth-projects")}`,
+    `docker exec <container> sh -c "supervisorctl stop studio >&2; tar -c -C '/root/Documents/Unsloth+ Studio' ." ${intoVolume("unsloth-projects")}`,
     `docker exec <container> sh -c "supervisorctl stop studio >&2; tar -c -C /srv/mine ." ${intoVolume("unsloth-projects-2")}`,
     "docker pull unsloth/unsloth",
-    '-v unsloth-studio:/opt/unsloth-studio -v "unsloth-projects:/root/Documents/Unsloth Studio" -v unsloth-projects-2:/srv/mine',
+    '-v unsloth-studio:/opt/unsloth-studio -v "unsloth-projects:/root/Documents/Unsloth+ Studio" -v unsloth-projects-2:/srv/mine',
   ]);
 });
 

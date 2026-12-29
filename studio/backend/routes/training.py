@@ -1467,7 +1467,7 @@ def _validate_training_platform(request: TrainingStartRequest) -> None:
             status_code = 400,
             detail = (
                 "This install was set up without the training stack (Chat only), so training is "
-                "disabled. Reinstall Unsloth Studio without --no-torch, or use Upgrade to full "
+                "disabled. Reinstall Unsloth+ Studio without --no-torch, or use Upgrade to full "
                 "install in Settings, to enable training."
             ),
         )

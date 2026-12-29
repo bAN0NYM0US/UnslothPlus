@@ -227,7 +227,7 @@ def test_the_original_tokenizer_model_wins_over_a_rebuilt_one(tmp_path):
 
 
 def test_a_temporary_adapter_folder_falls_back_to_the_gguf(tmp_path):
-    # Unsloth Studio loads a moved-GGUF adapter through a temporary folder.
+    # Unsloth+ Studio loads a moved-GGUF adapter through a temporary folder.
     import shutil
 
     from transformers import AutoTokenizer

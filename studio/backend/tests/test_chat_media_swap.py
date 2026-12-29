@@ -965,7 +965,7 @@ def test_tool_description_unchanged_while_swap_is_off(monkeypatch):
     monkeypatch.setattr(swap, "swap_enabled", lambda: False)
     off = tool.generate_image_schema({})["function"]["description"]
     assert off == (
-        "Generate one image with the image model loaded in Unsloth Studio. Write the full prompt "
+        "Generate one image with the image model loaded in Unsloth+ Studio. Write the full prompt "
         "yourself from the user's request: subject, setting, style, lighting and composition. Steps "
         "and guidance follow the loaded model's own defaults; the size defaults to 1024x1024. It "
         "never loads or unloads a model."

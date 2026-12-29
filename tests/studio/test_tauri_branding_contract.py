@@ -74,7 +74,7 @@ def test_desktop_package_transitions_preserve_legacy_installs() -> None:
     assert "depends" not in deb
 
     installer = read(TAURI / "windows/installer.nsi")
-    assert '!define INSTALLIDENTITY "Unsloth Studio (Desktop)"' in installer
+    assert '!define INSTALLIDENTITY "Unsloth+ Studio (Desktop)"' in installer
     assert "Uninstall\\${INSTALLIDENTITY}" in installer
     assert "${MANUKEY}\\${INSTALLIDENTITY}" in installer
     assert "$LOCALAPPDATA\\${INSTALLIDENTITY}" in installer
@@ -209,7 +209,7 @@ def test_desktop_release_asset_names_are_human_readable() -> None:
 
 LOCALES = FRONTEND / "src/i18n/locales"
 
-# Only prose naming the remote server a user points the app at may say "Unsloth Studio".
+# Only prose naming the remote server a user points the app at may say "Unsloth+ Studio".
 LOCALE_REMOTE_SERVER_KEYS = frozenset(
     {
         "settings.agents.remote.title",
@@ -224,7 +224,7 @@ RUST_SOURCES = TAURI / "src"
 # Transcribed AMSI output: rewriting it would stop the fixture reproducing the error.
 RUST_VERBATIM_LINES = frozenset(
     {
-        '"+ # Unsloth Studio Installer for Windows PowerShell",',
+        '"+ # Unsloth+ Studio Installer for Windows PowerShell",',
     }
 )
 
@@ -262,7 +262,7 @@ def rust_branding_offenders() -> list[str]:
         f"{path.relative_to(REPO)}:{number}"
         for path in sorted(RUST_SOURCES.rglob("*.rs"))
         for number, line in enumerate(read(path).splitlines(), start = 1)
-        if "Unsloth Studio" in line and line.strip() not in RUST_VERBATIM_LINES
+        if "Unsloth+ Studio" in line and line.strip() not in RUST_VERBATIM_LINES
     ]
 
 
@@ -281,7 +281,7 @@ def test_desktop_surfaces_do_not_restore_studio_branding() -> None:
         ),
     ]
     offenders = [
-        str(path.relative_to(REPO)) for path in display_sources if "Unsloth Studio" in read(path)
+        str(path.relative_to(REPO)) for path in display_sources if "Unsloth+ Studio" in read(path)
     ]
 
     offenders += rust_branding_offenders()
@@ -290,7 +290,7 @@ def test_desktop_surfaces_do_not_restore_studio_branding() -> None:
         f"{path.relative_to(REPO)}::{key}"
         for path in sorted(LOCALES.rglob("*.ts"))
         for key, value in locale_entries(read(path))
-        if "Unsloth Studio" in value and key not in LOCALE_REMOTE_SERVER_KEYS
+        if "Unsloth+ Studio" in value and key not in LOCALE_REMOTE_SERVER_KEYS
     ]
     assert offenders == []
 
@@ -311,7 +311,7 @@ def test_the_branding_sweep_still_covers_the_crate() -> None:
         line.strip()
         for path in swept
         for line in read(path).splitlines()
-        if "Unsloth Studio" in line
+        if "Unsloth+ Studio" in line
     }
     assert (
         RUST_VERBATIM_LINES <= present
@@ -324,7 +324,7 @@ def test_the_branding_sweep_still_covers_the_crate() -> None:
         line.strip()
         for path in swept
         for line in read(path).splitlines()
-        if "Unsloth Studio" in line
+        if "Unsloth+ Studio" in line
     ]
     exempt = [line for line in raw if line in RUST_VERBATIM_LINES]
     assert len(raw) - len(exempt) == len(rust_branding_offenders())

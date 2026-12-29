@@ -194,7 +194,7 @@ def test_unknown_and_repeated_extra_args_remain_verbatim_and_last(tmp_path):
     ],
 )
 def test_a_denied_flag_never_reaches_the_child(tmp_path, denied):
-    with pytest.raises(ValueError, match = "managed by Unsloth Studio"):
+    with pytest.raises(ValueError, match = "managed by Unsloth+ Studio"):
         from core.inference.llama_server_args import validate_extra_args
         validate_extra_args(denied)
 

@@ -186,7 +186,7 @@ def test_always_refuses_a_managed_account_with_the_plain_copy(env):
     env.policy, env.errors = "always", [_short()]
     message = _refused(BOB)
     assert "GB" not in message
-    assert "the image model org/Img, which Unsloth Studio is set to keep loaded" in message
+    assert "the image model org/Img, which Unsloth+ Studio is set to keep loaded" in message
     assert env.free_calls == []
     _nothing_unloaded(env)
 

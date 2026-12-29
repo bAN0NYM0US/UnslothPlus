@@ -460,7 +460,7 @@ def test_laya_predict_decodes_a_json_text_state(checkpoint, monkeypatch):
     monkeypatch.setattr(common, "build_sequence", spy)
     FastDecisionModel.predict(model, tokenizer, JSON_TEXT, QUESTIONS)
     assert seen == [json.loads(JSON_TEXT)] * len(QUESTIONS)
-    # Every model's report has the count Unsloth Studio reads.
+    # Every model's report has the count Unsloth+ Studio reads.
     row = {**_row(0), "state": JSON_TEXT}
     assert FastDecisionModel.build_dataset([row], tokenizer, model)[1]["json_text_states"] == 0
 

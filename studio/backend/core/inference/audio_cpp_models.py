@@ -747,7 +747,7 @@ _RUNTIME_GATED_FAMILIES = frozenset(
     )
 )
 
-_MULTI_FILE_PACKAGE = "This model ships as a multi-file package Unsloth Studio cannot load yet."
+_MULTI_FILE_PACKAGE = "This model ships as a multi-file package Unsloth+ Studio cannot load yet."
 PACKAGE_INCOMPLETE = "This repository does not publish every file this model package needs."
 LOCAL_PACKAGE_INCOMPLETE = "This model needs the other files of its package in the same folder."
 
@@ -1009,7 +1009,7 @@ _FAMILY_LIST: tuple[AudioCppFamily, ...] = (
     ),
     *(
         AudioCppFamily(
-            name, "", unsupported = f"{what} models are not supported in Unsloth Studio yet."
+            name, "", unsupported = f"{what} models are not supported in Unsloth+ Studio yet."
         )
         for names, what in (
             (("qwen3_forced_aligner", "mms_forced_aligner"), "Forced-alignment"),
@@ -1022,19 +1022,19 @@ _FAMILY_LIST: tuple[AudioCppFamily, ...] = (
     AudioCppFamily(
         "personaplex",
         "",
-        unsupported = "PersonaPlex is a voice conversation model, which Unsloth Studio does not "
+        unsupported = "PersonaPlex is a voice conversation model, which Unsloth+ Studio does not "
         "support yet.",
     ),
     AudioCppFamily(
         "sam_audio",
         "",
-        unsupported = "SAM Audio needs a prompt marking the sound to keep, which Unsloth Studio "
+        unsupported = "SAM Audio needs a prompt marking the sound to keep, which Unsloth+ Studio "
         "cannot give it yet.",
     ),
     AudioCppFamily(
         "samsone",
         "",
-        unsupported = "SAMSONE describes audio rather than transcribing speech, so Unsloth Studio "
+        unsupported = "SAMSONE describes audio rather than transcribing speech, so Unsloth+ Studio "
         "does not offer it for transcription.",
     ),
 )
@@ -1142,16 +1142,16 @@ def _family_from_spec_tasks(
     if tokens:
         what = _TASK_NAMES.get(tokens[0])
         if tokens[0] in ("vc", "svc"):
-            message = "Unsloth Studio doesn't support voice conversion models yet."
+            message = "Unsloth+ Studio doesn't support voice conversion models yet."
         elif what:
-            message = f"{what} models are not supported in Unsloth Studio yet."
+            message = f"{what} models are not supported in Unsloth+ Studio yet."
         else:
-            message = f"Unsloth Studio does not support the '{tokens[0]}' task yet."
+            message = f"Unsloth+ Studio does not support the '{tokens[0]}' task yet."
         return AudioCppFamily(family, "", unsupported = message)
     return AudioCppFamily(
         family,
         "",
-        unsupported = f"Unsloth Studio does not know what the model family '{family}' does.",
+        unsupported = f"Unsloth+ Studio does not know what the model family '{family}' does.",
     )
 
 
@@ -2793,7 +2793,7 @@ def _resolve_uncached(
             (t for t in tags if _TAG_FAMILY_RE.match(t) and t in FAMILIES), None
         ) or family_from_names(names)
     if not family:
-        reason = "Unsloth Studio could not tell which model family this audio GGUF is."
+        reason = "Unsloth+ Studio could not tell which model family this audio GGUF is."
         variant = AudioCppVariant(quant_label(ggufs[0].path), (ggufs[0],), ggufs[0].path)
         return AudioCppModel(
             id = ref.id,

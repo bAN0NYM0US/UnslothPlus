@@ -579,7 +579,7 @@ def refusal(prot: "Protected | None" = None) -> str:
     else:
         how = "find it with `pgrep -af <script name>`, then `kill <pid>`"
     return (
-        f"Blocked: this command would also stop Unsloth Studio itself ({image}, PID {pid}), "
+        f"Blocked: this command would also stop Unsloth+ Studio itself ({image}, PID {pid}), "
         "ending this chat and anything Studio is running. Stop only the process you mean, by its "
         f"PID: {how}. Never target PID {pid}. A script you start can write os.getpid() to a file "
         "so it is easy to stop later."

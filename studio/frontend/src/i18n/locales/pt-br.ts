@@ -1360,7 +1360,7 @@ export const ptBR = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Menu da conta de {name}",
     updateAvailable: "Atualização disponível",
     resize: {
@@ -3912,7 +3912,7 @@ export const ptBR = {
         refreshRate: "Taxa de atualização",
         refreshRateDescription: "Com que frequência o monitor flutuante lê o uso de memória e GPU enquanto está aberto.",
         refreshEvery: "A cada {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Outros apps",
         otherInUse: "Outro uso",
         freeLabel: "Livre",
@@ -5233,7 +5233,7 @@ export const ptBR = {
       reportIssue: "Reportar um problema",
       license: {
         sectionTitle: "Licença",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription:
           "Código aberto sob a licença GNU AGPL v3.0.",
@@ -9326,7 +9326,7 @@ export const ptBR = {
     },
     sections: {
       recommended: "Recomendados",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Outros modelos",
       npu: "NPU",
       exported: "Exportados",

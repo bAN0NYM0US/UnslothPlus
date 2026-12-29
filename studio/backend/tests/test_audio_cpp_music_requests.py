@@ -394,7 +394,7 @@ def test_minimax_gguf_keeps_its_body_through_the_studio():
         "text": "lofi",
         "lyrics": "[verse] hi",
         "duration_seconds": 20.0,
-        # Recommended MiniMax defaults ride along with Unsloth Studio's own lyrics option.
+        # Recommended MiniMax defaults ride along with Unsloth+ Studio's own lyrics option.
         "options": {
             "lyrics": "[verse] hi",
             "num_inference_steps": 30,
@@ -589,7 +589,7 @@ def test_ace_step_repaint_has_no_duration_and_may_pass_the_end(source):
     assert "duration_seconds" not in set(_keys(request))
 
 
-# Recommended defaults Unsloth Studio fills when the user leaves them unset.
+# Recommended defaults Unsloth+ Studio fills when the user leaves them unset.
 STABLE_AUDIO_DEFAULTS = {"num_inference_steps": 8, "guidance_scale": 1.0, "apg_scale": 1.0}
 ACE_BASE_DEFAULTS = {
     "num_inference_steps": 32,

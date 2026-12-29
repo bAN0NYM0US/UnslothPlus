@@ -125,7 +125,7 @@ seed_app_data() {
     : > "$1/Library/HTTPStorages/$BID.binarycookies"
     : > "$1/Library/Cookies/$BID.binarycookies"
     : > "$1/Library/Preferences/$BID.plist"
-    make_app "$1/Applications/Unsloth Studio.app" launch-studio
+    make_app "$1/Applications/Unsloth+ Studio.app" launch-studio
 }
 seed_app_data "$H"
 run_uninstall "$H" Darwin "$OWNED_APPS"
@@ -135,9 +135,9 @@ assert_present "macOS: Application Support/$BID kept when the app owns it" "$H/L
 assert_present "macOS: Saved Application State kept when the app owns it"  "$H/Library/Saved Application State/$BID.savedState"
 assert_present "macOS: Preferences/$BID.plist kept when the app owns it"   "$H/Library/Preferences/$BID.plist"
 assert_present "macOS: Cookies kept when the app owns it"                  "$H/Library/Cookies/$BID.binarycookies"
-assert_gone    "macOS: shell launcher bundle still removed"                "$H/Applications/Unsloth Studio.app"
+assert_gone    "macOS: shell launcher bundle still removed"                "$H/Applications/Unsloth+ Studio.app"
 
-for _case in "Unsloth Studio Beta.app" "AI & ML/Unsloth.app" "Development/AI/Local/Unsloth.app"; do
+for _case in "Unsloth+ Studio Beta.app" "AI & ML/Unsloth.app" "Development/AI/Local/Unsloth.app"; do
     MOVED_APPS="$_TMP_ROOT/Applications-moved"
     rm -rf "$MOVED_APPS"
     make_app "$MOVED_APPS/$_case" unsloth-studio
@@ -150,7 +150,7 @@ done
 
 # Legacy launcher bundles share the bundle id but do not own the data.
 LAUNCHER_APPS="$_TMP_ROOT/Applications-launcher"
-make_app "$LAUNCHER_APPS/Unsloth Studio.app" launch-studio
+make_app "$LAUNCHER_APPS/Unsloth+ Studio.app" launch-studio
 H=$(new_home)
 seed_app_data "$H"
 run_uninstall "$H" Darwin "$LAUNCHER_APPS"

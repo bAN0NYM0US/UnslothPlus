@@ -3784,7 +3784,7 @@ def test_only_the_ui_can_add_or_repoint_the_studio_tools_row(tmp_path, monkeypat
 
     _reset_db(tmp_path, monkeypatch)
     mcp_servers_db.create_server(id = "web", display_name = "Web", url = "https://a/mcp")
-    add = McpServerCreate(display_name = "Unsloth Studio", url = STUDIO_TOOLS_URL)
+    add = McpServerCreate(display_name = "Unsloth+ Studio", url = STUDIO_TOOLS_URL)
     studio = asyncio.run(routes.create_mcp_server(add, current_subject = "u")).id
     key = {"current_subject": "u", credential: True}
     for refused in (

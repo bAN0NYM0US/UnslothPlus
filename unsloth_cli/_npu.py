@@ -13,7 +13,7 @@ from typing import Callable, Optional
 from urllib.parse import quote
 
 NPU_MODEL_PREFIX = "lemonade:"
-# FastFlowLM publishes its NPU builds as FastFlowLM/<name>-NPU2, the name Unsloth Studio shows.
+# FastFlowLM publishes its NPU builds as FastFlowLM/<name>-NPU2, the name Unsloth+ Studio shows.
 _NPU_REPO_OWNER = "fastflowlm/"
 _NPU_NAME_SUFFIX = re.compile(r"-npu\d*$", re.IGNORECASE)
 
@@ -23,7 +23,7 @@ class NpuCliError(RuntimeError):
 
 
 def npu_model_path(model: Optional[str]) -> Optional[str]:
-    """`lemonade:<name>` for an NPU model path, a bare Lemonade id (`-FLM`), the name Unsloth Studio
+    """`lemonade:<name>` for an NPU model path, a bare Lemonade id (`-FLM`), the name Unsloth+ Studio
     shows (`-NPU2`) or its `FastFlowLM/` repo; `prepare_npu_model` resolves the name to an id."""
     if not model:
         return None
@@ -41,7 +41,7 @@ def npu_model_path(model: Optional[str]) -> Optional[str]:
 
 
 def _resolve_npu_model(models: list, name: str) -> dict:
-    """The catalog row whose id, Hugging Face repo or repo name (as Unsloth Studio shows it) is name."""
+    """The catalog row whose id, Hugging Face repo or repo name (as Unsloth+ Studio shows it) is name."""
     rows = [m for m in models if isinstance(m, dict) and m.get("id")]
     wanted = name.lower()
     names: dict[str, str] = {}
@@ -71,9 +71,9 @@ def _resolve_npu_model(models: list, name: str) -> dict:
 def npu_needs_studio_message(npu_path: str, *, no_server: bool) -> str:
     """Why `unsloth chat` / `unsloth inference` cannot run `npu_path` without a running Studio."""
     if no_server:
-        return "NPU models run inside Unsloth Studio; drop --no-server."
+        return "NPU models run inside Unsloth+ Studio; drop --no-server."
     return (
-        f"{npu_path[len(NPU_MODEL_PREFIX) :]} runs on the AMD NPU inside Unsloth Studio. Start it "
+        f"{npu_path[len(NPU_MODEL_PREFIX) :]} runs on the AMD NPU inside Unsloth+ Studio. Start it "
         f"with `unsloth studio` (or `unsloth run --model {npu_path}`) and run this again."
     )
 
@@ -101,7 +101,7 @@ def _unsupported_reason(status: dict) -> Optional[str]:
         return "no AMD Ryzen AI NPU was found on this machine"
     if hardware.get("family") == "XDNA2" and hardware.get("enabled") is False:
         return (
-            "the NPU is turned off in this Unsloth Studio. Restart it with "
+            "the NPU is turned off in this Unsloth+ Studio. Restart it with "
             "UNSLOTH_STUDIO_ENABLE_NPU=1 to use the NPU"
         )
     return f"{hardware.get('name') or 'this NPU'} is not supported (an XDNA2 NPU is needed)"
@@ -118,7 +118,7 @@ def npu_status_problem(status: dict) -> Optional[str]:
         detail = status.get("error") or "it has not passed its NPU check yet"
         return f"The NPU runtime is installed but not enabled: {detail}"
     return (
-        "FastFlowLM isn't installed. Enable the NPU in Unsloth Studio, or run "
+        "FastFlowLM isn't installed. Enable the NPU in Unsloth+ Studio, or run "
         "`unsloth chat <id>-FLM`, which installs it."
     )
 
@@ -148,7 +148,7 @@ def fetch_npu_models(request: Callable[..., object]) -> tuple[dict, list[dict]]:
             raise NpuCliError(problem)
         models = _read_json(_call(request, "GET", "/api/npu/models", 120)).get("models") or []
     except (OSError, http.client.HTTPException) as exc:
-        raise NpuCliError(f"Lost the connection to Unsloth Studio: {exc}") from None
+        raise NpuCliError(f"Lost the connection to Unsloth+ Studio: {exc}") from None
     return status, [m for m in models if isinstance(m, dict)]
 
 
@@ -221,7 +221,7 @@ def prepare_npu_model(
         return _prepare_npu_model(request, model_path, echo)
     except (OSError, http.client.HTTPException) as exc:
         # A refused or dropped connection, or a timeout: Studio stopped or restarted mid-way.
-        raise NpuCliError(f"Lost the connection to Unsloth Studio: {exc}") from None
+        raise NpuCliError(f"Lost the connection to Unsloth+ Studio: {exc}") from None
 
 
 def _prepare_npu_model(

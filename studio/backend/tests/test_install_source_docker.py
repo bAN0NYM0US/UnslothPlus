@@ -221,7 +221,7 @@ def test_projects_and_skills_an_older_image_kept_outside_the_home(
     user = tmp_path / "root"
     monkeypatch.setenv("HOME", str(user))
     monkeypatch.delenv("UNSLOTH_STUDIO_PROJECTS_HOME", raising = False)
-    projects, chosen = user / "Documents/Unsloth Studio", tmp_path / "mine"
+    projects, chosen = user / "Documents/Unsloth+ Studio", tmp_path / "mine"
     skills = user / ".agents/skills"
     monkeypatch.setenv("UNSLOTH_STUDIO_DOCUMENTS_HOME", str(user / "Documents"))
     settings = {"projects_home": str(chosen), "projects_home_history": [str(projects / "old")]}

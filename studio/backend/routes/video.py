@@ -3553,19 +3553,19 @@ def _enqueue_video(entry: _QueuedVideo) -> None:
             if waiting >= VIDEO_QUEUE_MAX_PER_ACCOUNT
             else f"{VIDEO_QUEUE_MAX} videos are already waiting"
         )
-        raise _VideoQueueFull(f"{full} in Unsloth Studio; create this one once some have started.")
+        raise _VideoQueueFull(f"{full} in Unsloth+ Studio; create this one once some have started.")
     held_mine = sum(queued.payload_bytes for queued in mine)
     held_all = sum(queued.payload_bytes for queued in _VIDEO_QUEUE)
     if mine and held_mine + entry.payload_bytes > VIDEO_QUEUE_MAX_BYTES_PER_ACCOUNT:
         raise _VideoQueueFull(
             "This account's waiting videos already hold "
             f"{VIDEO_QUEUE_MAX_BYTES_PER_ACCOUNT // (1024 * 1024)} MB of prompts and reference "
-            "media in Unsloth Studio; create this one once some have started."
+            "media in Unsloth+ Studio; create this one once some have started."
         )
     if _VIDEO_QUEUE and held_all + entry.payload_bytes > VIDEO_QUEUE_MAX_BYTES:
         raise _VideoQueueFull(
             f"The waiting videos already hold {VIDEO_QUEUE_MAX_BYTES // (1024 * 1024)} MB of "
-            "prompts and reference media in Unsloth Studio; create this one once some have started."
+            "prompts and reference media in Unsloth+ Studio; create this one once some have started."
         )
     video_queue.order.joined(account_id, _VIDEO_QUEUE, _entry_account_id)
     later = next(

@@ -1450,7 +1450,7 @@ export const fa = {
     alpha: "آلفا",
     beta: "بتا",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "منوی حساب {name}",
     updateAvailable: "به‌روزرسانی در دسترس است",
     resize: {
@@ -4046,7 +4046,7 @@ export const fa = {
         refreshRate: "نرخ تازه‌سازی",
         refreshRateDescription: "هر چند وقت یک بار مانیتور شناور، مصرف حافظه و GPU را هنگام باز بودن می‌خواند.",
         refreshEvery: "هر {seconds} ثانیه",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "برنامه‌های دیگر",
         otherInUse: "مصرف دیگر",
         freeLabel: "آزاد",
@@ -5493,7 +5493,7 @@ export const fa = {
       reportIssue: "گزارش مشکل",
       license: {
         sectionTitle: "مجوز",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "متن‌باز تحت مجوز GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9651,7 +9651,7 @@ export const fa = {
     },
     sections: {
       recommended: "پیشنهادی",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "مدل‌های دیگر",
       npu: "NPU",
       exported: "خروجی‌گرفته",

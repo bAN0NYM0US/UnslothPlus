@@ -1,6 +1,6 @@
 # Explicit Agent Skill mentions
 
-With an enabled skill in the effective model's Unsloth Studio tool catalog, Unsloth Studio reads
+With an enabled skill in the effective model's Unsloth+ Studio tool catalog, Unsloth+ Studio reads
 the complete `SKILL.md` for an explicit `@skill-name` **before the first
 generation**. With Tools off, the composer offers `read_skill` alone, and only for
 a thread whose user messages mention an enabled skill, so a plain chat stays out

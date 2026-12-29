@@ -1361,7 +1361,7 @@ export const en = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "{name} account menu",
     updateAvailable: "Update available",
     resize: {
@@ -3913,7 +3913,7 @@ export const en = {
         refreshRate: "Refresh rate",
         refreshRateDescription: "How often the floating monitor reads memory and GPU usage while it is open.",
         refreshEvery: "Every {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Other apps",
         otherInUse: "Other in use",
         freeLabel: "Free",
@@ -5232,7 +5232,7 @@ export const en = {
       reportIssue: "Report an issue",
       license: {
         sectionTitle: "License",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Open source under the GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9768,7 +9768,7 @@ export const en = {
     },
     sections: {
       recommended: "Recommended",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Other models",
       npu: "NPU",
       exported: "Exported",

@@ -72,7 +72,7 @@ def _base(caller: Caller) -> str:
 def public_url(caller: Caller, path: str) -> str:
     parts = urlsplit(path)
     if not parts.path.startswith(MEDIA_PREFIXES):
-        raise ToolError("Unsloth Studio returned a media link this tool cannot share")
+        raise ToolError("Unsloth+ Studio returned a media link this tool cannot share")
     query = f"?{parts.query}" if parts.query else ""
     return f"{_base(caller)}{parts.path}{query}"
 

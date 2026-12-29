@@ -1116,7 +1116,7 @@ def main(argv: list[str] | None = None) -> int:
     global _LOG_TO_STDOUT
     _LOG_TO_STDOUT = True
 
-    parser = argparse.ArgumentParser(description = "Install an isolated Node.js for Unsloth Studio")
+    parser = argparse.ArgumentParser(description = "Install an isolated Node.js for Unsloth+ Studio")
     parser.add_argument(
         "--install-dir", required = True, help = "isolated Node directory, e.g. <UNSLOTH_HOME>/node"
     )

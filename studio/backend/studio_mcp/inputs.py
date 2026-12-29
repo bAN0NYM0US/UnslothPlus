@@ -20,8 +20,8 @@ from studio_mcp.forward import forward
 from studio_mcp.media import image_gallery_path, video_frame_path, video_gallery_path
 
 PATH_REMOTE = (
-    "File paths work only when the agent runs on the Unsloth Studio computer. "
-    "Send data_url/data_base64 or an Unsloth Studio id instead."
+    "File paths work only when the agent runs on the Unsloth+ Studio computer. "
+    "Send data_url/data_base64 or an Unsloth+ Studio id instead."
 )
 MAX_IMAGE_BYTES = 32 * 1024 * 1024 * 3 // 4
 IMAGE_MIMES = ("image/png", "image/jpeg", "image/webp")
@@ -30,7 +30,7 @@ _MEDIA_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 
 
 class ImageInput(BaseModel):
-    """Exactly one of ``path`` (a file on the Unsloth Studio computer), ``data_url`` (data:image/png|jpeg|webp;base64,...), ``gallery_id`` (an image in the Unsloth Studio Images gallery) or ``video_id`` (one frame of a clip in the Unsloth Studio Video gallery, picked by ``frame``: "first", "last" or seconds from the start; default "first"). Inline data rides in the MCP request, which is limited to 4 MiB."""
+    """Exactly one of ``path`` (a file on the Unsloth+ Studio computer), ``data_url`` (data:image/png|jpeg|webp;base64,...), ``gallery_id`` (an image in the Unsloth+ Studio Images gallery) or ``video_id`` (one frame of a clip in the Unsloth+ Studio Video gallery, picked by ``frame``: "first", "last" or seconds from the start; default "first"). Inline data rides in the MCP request, which is limited to 4 MiB."""
 
     model_config = ConfigDict(extra = "forbid")
 
@@ -48,9 +48,9 @@ class ImageInput(BaseModel):
         if self.frame is not None and self.video_id is None:
             raise ValueError("frame goes with video_id.")
         if self.gallery_id is not None and not _MEDIA_ID.fullmatch(self.gallery_id):
-            raise ValueError("Unsloth Studio gallery ids are letters, digits, - and _.")
+            raise ValueError("Unsloth+ Studio gallery ids are letters, digits, - and _.")
         if self.video_id is not None and not _MEDIA_ID.fullmatch(self.video_id):
-            raise ValueError("Unsloth Studio video ids are letters, digits, - and _.")
+            raise ValueError("Unsloth+ Studio video ids are letters, digits, - and _.")
         return self
 
 
@@ -149,7 +149,7 @@ _AUDIO_ID = _MEDIA_ID
 
 
 class AudioInput(BaseModel):
-    """Exactly one of ``path`` (a file on the Unsloth Studio computer), ``data_base64`` with a ``filename``, or an Unsloth Studio id: ``input_id`` (an uploaded clip), ``clip_id`` (an Audio history clip), ``voice_id`` (a saved voice) or ``video_id`` (the sound of a clip in the Unsloth Studio Video gallery, optionally trimmed to ``start_s``..``end_s`` seconds). Inline data rides in the MCP request, which is limited to 4 MiB."""
+    """Exactly one of ``path`` (a file on the Unsloth+ Studio computer), ``data_base64`` with a ``filename``, or an Unsloth+ Studio id: ``input_id`` (an uploaded clip), ``clip_id`` (an Audio history clip), ``voice_id`` (a saved voice) or ``video_id`` (the sound of a clip in the Unsloth+ Studio Video gallery, optionally trimmed to ``start_s``..``end_s`` seconds). Inline data rides in the MCP request, which is limited to 4 MiB."""
 
     model_config = ConfigDict(extra = "forbid")
 
@@ -185,7 +185,7 @@ class AudioInput(BaseModel):
             raise ValueError("end_s must be after start_s.")
         for value in (self.input_id, self.clip_id, self.voice_id, self.video_id):
             if value is not None and not _AUDIO_ID.match(value):
-                raise ValueError("Unsloth Studio audio ids are letters, digits, - and _.")
+                raise ValueError("Unsloth+ Studio audio ids are letters, digits, - and _.")
         return self
 
     @property
@@ -208,7 +208,7 @@ async def upload_audio(caller: Caller, data: bytes, name: str) -> str:
     )
     record = raise_for_route(response)
     if not isinstance(record, dict) or not isinstance(record.get("id"), str):
-        raise ToolError("Unsloth Studio did not store the audio")
+        raise ToolError("Unsloth+ Studio did not store the audio")
     return record["id"]
 
 
@@ -226,7 +226,7 @@ async def audio_ref(caller: Caller, audio: AudioInput) -> dict[str, str]:
         )
         record = raise_for_route(response)
         if not isinstance(record, dict) or not isinstance(record.get("id"), str):
-            raise ToolError("Unsloth Studio did not store the video's audio")
+            raise ToolError("Unsloth+ Studio did not store the video's audio")
         return {"input_id": record["id"]}
     for key in ("input_id", "clip_id", "voice_id"):
         value = getattr(audio, key)

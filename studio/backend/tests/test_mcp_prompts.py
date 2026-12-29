@@ -113,7 +113,7 @@ def test_prompts_are_listed_with_titles_and_plain_arguments():
     assert set(listed) == set(ARGUMENTS)
     for name, prompt in listed.items():
         assert prompt.title == TITLES[name]
-        assert "Unsloth Studio" in prompt.description
+        assert "Unsloth+ Studio" in prompt.description
         assert [(a.name, a.required) for a in prompt.arguments] == ARGUMENTS[name]
         for argument in prompt.arguments:
             assert argument.description, (name, argument.name)

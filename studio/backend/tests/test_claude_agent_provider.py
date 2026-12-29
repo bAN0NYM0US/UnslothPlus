@@ -488,7 +488,7 @@ def test_options_isolate_claude_code_and_pass_model_and_effort(monkeypatch, tmp_
     assert options.include_partial_messages is True
     assert options.system_prompt["type"] == "preset"
     assert options.system_prompt["preset"] == "claude_code"
-    assert "Unsloth Studio" in options.system_prompt["append"]
+    assert "Unsloth+ Studio" in options.system_prompt["append"]
     assert options.env["CLAUDE_CODE_DISABLE_CLAUDE_MDS"] == "1"
     assert options.env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] == "1"
     assert "DISABLE_AUTO_COMPACT" not in options.env

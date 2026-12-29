@@ -375,7 +375,7 @@ def test_uninstall_with_user_bus_disables_then_removes(tmp_path):
 def test_installer_asks_no_systemd_question():
     source = INSTALL_SH.read_text(encoding = "utf-8")
     assert not re.search(r"printf[^\n]*systemd[^\n]*\?", source)
-    assert _GATE.search(source).start() < source.index("Start Unsloth Studio now? [Y/n]")
+    assert _GATE.search(source).start() < source.index("Start Unsloth+ Studio now? [Y/n]")
 
 
 def test_uninstall_disables_service_before_kill_sweep():

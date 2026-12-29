@@ -361,7 +361,7 @@ def documents_root() -> Path:
 
 def shared_project_workspaces_root() -> Path:
     override = (os.environ.get("UNSLOTH_STUDIO_PROJECTS_HOME") or "").strip()
-    return Path(override).expanduser() if override else documents_root() / "Unsloth Studio"
+    return Path(override).expanduser() if override else documents_root() / "Unsloth+ Studio"
 
 
 def project_workspaces_root() -> Path:

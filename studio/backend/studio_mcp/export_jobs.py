@@ -35,7 +35,7 @@ def _evict() -> None:
 
 
 def output_name(path: Any) -> Optional[str]:
-    """Relative to Unsloth Studio's exports folder, or just the name."""
+    """Relative to Unsloth+ Studio's exports folder, or just the name."""
     if not isinstance(path, str) or not path:
         return None
     if not (path.startswith(("/", "\\")) or re.match(r"^[A-Za-z]:[\\/]", path)):

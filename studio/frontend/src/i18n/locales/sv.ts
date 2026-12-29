@@ -1410,7 +1410,7 @@ export const sv = {
     alpha: "ALPHA",
     beta: "BETA",
     brand: "unsloth",
-    product: "Unsloth",
+    product: "Unsloth+",
     accountMenu: "Kontomeny för {name}",
     updateAvailable: "Uppdatering tillgänglig",
     resize: {
@@ -4020,7 +4020,7 @@ export const sv = {
         refreshRate: "Uppdateringsfrekvens",
         refreshRateDescription: "Hur ofta den flytande monitorn läser minnes- och GPU-användning medan den är öppen.",
         refreshEvery: "Var {seconds} s",
-        unsloth: "Unsloth",
+        unsloth: "Unsloth+",
         otherApps: "Andra appar",
         otherInUse: "Övrig användning",
         freeLabel: "Ledigt",
@@ -5400,7 +5400,7 @@ export const sv = {
       reportIssue: "Rapportera problem",
       license: {
         sectionTitle: "Licens",
-        studioLabel: "Unsloth",
+        studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Öppen källkod under GNU AGPL v3.0.",
         libraryLabel: "Unsloth Core",
@@ -9529,7 +9529,7 @@ export const sv = {
     },
     sections: {
       recommended: "Rekommenderade",
-      unsloth: "Unsloth",
+      unsloth: "Unsloth+",
       other: "Andra modeller",
       npu: "NPU",
       exported: "Exporterade",

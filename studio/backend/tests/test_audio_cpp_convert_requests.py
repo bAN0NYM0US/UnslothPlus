@@ -165,7 +165,7 @@ def _convert(
     return body["request"]
 
 
-# Recommended RVC defaults Unsloth Studio fills when the user leaves them unset.
+# Recommended RVC defaults Unsloth+ Studio fills when the user leaves them unset.
 _RVC_DEFAULTS = {"retrieval_blend": "0", "rms_mix_rate": "0.25", "unvoiced_protection": "0.33"}
 
 
@@ -214,7 +214,7 @@ def test_a_reference_family_sends_audio_voice_ref_and_seed(family):
     assert request == {"audio": SOURCE, "voice_ref": TARGET, "seed": "7"}
 
 
-# Recommended Seed-VC defaults Unsloth Studio fills when the user leaves them unset.
+# Recommended Seed-VC defaults Unsloth+ Studio fills when the user leaves them unset.
 _SEED_VC_DEFAULTS = {
     "length_adjust": "1",
     "similarity_guidance_scale": "0.7",

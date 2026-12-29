@@ -286,7 +286,7 @@ def test_a_powershell_help_block_is_not_mistaken_for_html():
     """`<#` opens PowerShell comment-based help, not HTML."""
     studio = _studio()
     ps1 = (
-        b"<#\n.SYNOPSIS\nUnsloth Studio installer\n#>\n"
+        b"<#\n.SYNOPSIS\nUnsloth+ Studio installer\n#>\n"
         b"function Install-UnslothStudio { }\n--shortcuts-only\n" + b"# pad\n" * 200
     )
     assert studio._looks_like_installer(ps1, "install.ps1")

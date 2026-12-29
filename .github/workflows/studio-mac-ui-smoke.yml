@@ -1447,8 +1447,8 @@ jobs:
           for p in \
             "$HOME/.unsloth/studio" \
             "$HOME/.local/share/unsloth" \
-            "$HOME/Applications/Unsloth Studio.app" \
-            "$HOME/Desktop/Unsloth Studio.app" \
+            "$HOME/Applications/Unsloth+ Studio.app" \
+            "$HOME/Desktop/Unsloth+ Studio.app" \
             "$HOME/.local/bin/unsloth"; do
             if [ -e "$p" ] || [ -L "$p" ]; then
               echo "::error::leak: $p"

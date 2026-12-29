@@ -30,7 +30,7 @@ pytestmark = pytest.mark.skipif(
 _RENDER_VARS = {
     "_css_sc_target": "wt.exe",
     "_css_sc_args_ps": 'wsl.exe -d "O\'\'Brien 24.04" -- bash -l -c "exec /home/u/launch.sh"',
-    "_css_lnk_name_ps": "Unsloth Studio (WSL - O''Brien 24.04).lnk",
+    "_css_lnk_name_ps": "Unsloth+ Studio (WSL - O''Brien 24.04).lnk",
     "_css_wsl_ico_win_ps": "C:\\Users\\ci\\unsloth.ico",
 }
 
@@ -109,7 +109,7 @@ def _refresh_code(rendered: str) -> str:
 
 
 _LINKS = [
-    "C:\\Users\\O'Brien\\Desktop\\Unsloth Studio (WSL - O'Brien 24.04).lnk",
+    "C:\\Users\\O'Brien\\Desktop\\Unsloth+ Studio (WSL - O'Brien 24.04).lnk",
     "C:\\Users\\O'Brien\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\x.lnk",
 ]
 _EXPECTED_CALLS = [[0x2000, 0x1005, link, None] for link in _LINKS] + [

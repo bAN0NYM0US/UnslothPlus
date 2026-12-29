@@ -47,7 +47,7 @@ case "$STATE" in
         # The CLI writes the file before committing the admin row, so wait for the row.
         while [[ ! -s "$FILE" ]] || ! unsloth-studio-run --initialized; do
             if (( $(date +%s) >= deadline )); then
-                STUDIO_LINE="the first-boot password did not appear in ${WAIT}s; check the Unsloth Studio log above"
+                STUDIO_LINE="the first-boot password did not appear in ${WAIT}s; check the Unsloth+ Studio log above"
                 break
             fi
             sleep 1
@@ -57,12 +57,12 @@ case "$STATE" in
             password="$(tr -d '\r\n' < "$FILE")"
             note=""
             if (( TIMEOUT > 0 )); then
-                note="   (change it on first sign-in: Unsloth Studio stops after $(duration "$TIMEOUT") with the default password; UNSLOTH_STUDIO_BOOTSTRAP_TIMEOUT=0 disables)"
+                note="   (change it on first sign-in: Unsloth+ Studio stops after $(duration "$TIMEOUT") with the default password; UNSLOTH_STUDIO_BOOTSTRAP_TIMEOUT=0 disables)"
             fi
             STUDIO_LINE="username: unsloth   password: ${password}${note}"
         fi ;;
 esac
-echo "Unsloth Studio login -> ${STUDIO_LINE}"
+echo "Unsloth+ Studio login -> ${STUDIO_LINE}"
 
 # curl uses -k below because the cert names the host, not 127.0.0.1.
 STUDIO_SCHEME=http

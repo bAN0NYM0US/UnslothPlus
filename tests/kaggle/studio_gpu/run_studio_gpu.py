@@ -1701,7 +1701,7 @@ class Payload:
                 ]
             else:
                 code, payload = self.chat(
-                    [{"role": "user", "content": "What is the Unsloth Studio Kaggle canary?"}]
+                    [{"role": "user", "content": "What is the Unsloth+ Studio Kaggle canary?"}]
                 )
                 text = ""
                 if code == 200 and isinstance(payload, dict):
@@ -1765,7 +1765,7 @@ class Payload:
     def assert_lora_vs_base(self, gguf: str | None) -> bool:
         failures: list[str] = []
         detail: dict = {"gguf": gguf}
-        prompt = [{"role": "user", "content": "What is the Unsloth Studio Kaggle canary?"}]
+        prompt = [{"role": "user", "content": "What is the Unsloth+ Studio Kaggle canary?"}]
 
         if not gguf:
             failures.append(

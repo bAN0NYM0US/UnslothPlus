@@ -21,7 +21,7 @@ _settings_lock = threading.RLock()
 
 def _default_projects_home() -> Path:
     from utils.paths.storage_roots import documents_root
-    return documents_root() / "Unsloth Studio" / "Projects"
+    return documents_root() / "Unsloth+ Studio" / "Projects"
 
 
 def _stored_settings() -> dict:

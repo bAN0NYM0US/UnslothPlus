@@ -51,7 +51,7 @@ def _refuse_large_audio(caller: Any, audio: AudioInput) -> None:
 
 def job_ref(job: Any) -> VideoJobRef:
     if not isinstance(job, dict) or not opt_text(job.get("id")):
-        raise ToolError("Unsloth Studio returned no video job")
+        raise ToolError("Unsloth+ Studio returned no video job")
     return VideoJobRef.from_route(job, status = opt_text(job.get("status")) or "queued")
 
 
@@ -92,7 +92,7 @@ async def generate_video(
         Field(
             ge = -1,
             le = 2**53 - 1,
-            description = "Reuse a take's seed to repeat it; left out or -1, Unsloth Studio picks one and returns it.",
+            description = "Reuse a take's seed to repeat it; left out or -1, Unsloth+ Studio picks one and returns it.",
         ),
     ] = None,
     steps: Annotated[

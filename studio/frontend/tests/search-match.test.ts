@@ -29,7 +29,7 @@ test("words match in any order, across fields", () => {
   assert.ok(
     matchesSearch(
       searchTerms("unsloth github"),
-      "Unsloth Studio · GitHub",
+      "Unsloth+ Studio · GitHub",
       "https://github.com",
     ),
   );

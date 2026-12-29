@@ -114,7 +114,7 @@ def test_each_isolated_home_still_reaches_the_installed_studio_venv():
     run = str(_indicator_step().get("run", ""))
     assert "unsloth_studio" in run, (
         "the per-engine homes no longer connect to the installed studio venv, so every "
-        "launch will exit with 'Unsloth Studio not set up' before binding its port"
+        "launch will exit with 'Unsloth+ Studio not set up' before binding its port"
     )
     assert re.search(r"ln -sf?n?\s", run), (
         "the venv is no longer symlinked into each per-engine home. Copying it instead "
