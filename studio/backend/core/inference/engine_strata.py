@@ -23,7 +23,7 @@ _DOWNLOADED_GB = re.compile(r"^\s*Downloading\b.*?\b(\d+(?:\.\d+)?) of (\d+(?:\.
 _RELEASES = "https://github.com/Niko1221/Strata/releases/download"
 # Release assets are mutable: pin the installers of `Strata.version`; each checks the rest itself.
 _INSTALLER_SHA256 = {
-    "install.sh": "d67f9fb21904dad2f19909452e67b79ba7f0fc93454b9447c3a02b91fc0002e4",
+    "install.sh": "78dcd25f3263436f9af8b0cd19734859097610f586d0557b7b489f56e74a61dc",
     "install.ps1": "231b6323ecd99b42ac645056a9c5d162b2e1610ad6d4a8956b24de996c86dde9",
 }
 _FETCH = """
@@ -43,20 +43,12 @@ def _homes(env_path: Path) -> dict:
         "XDG_STATE_HOME": str(env_path / "state"),
         "XDG_CACHE_HOME": str(env_path / "cache"),
     }
-    if platform.system() == "Windows":
-        # Windows Strata keeps settings.json and profiles under %APPDATA%, shared with a standalone Strata.
-        homes["APPDATA"] = homes["XDG_CONFIG_HOME"]
     return homes
 
 
 def _cli(env_path: Path) -> list[Path]:
-    if platform.system() != "Windows":
-        return [env_path / "bin" / "strata"]
-    current = env_path / "share/strata/terminal/current"
-    pointer = current / "current.txt"
-    if pointer.is_file():
-        current = Path(pointer.read_text(encoding = "utf-8", errors = "replace").strip())
-    return [current / "python" / "python.exe", current / "strata.py"]
+    # UnslothPlus: Linux/macOS only (the sh launcher; Windows support was removed in the fork).
+    return [env_path / "bin" / "strata"]
 
 
 _QWEN4_BUILDS = ("UD-Q4_K_XL", "UD-IQ4_XS", "UD-IQ3_XXS")
@@ -98,8 +90,8 @@ def _saved_data_dir(env_path: Path) -> Path | None:
     return None
 
 
-def _original_data_dir(env_path: Path, windows: bool) -> Path:
-    return env_path / "models" if windows else env_path / "share" / "strata"
+def _original_data_dir(env_path: Path) -> Path:
+    return env_path / "share" / "strata"
 
 
 def _has_model_data(data: Path) -> bool:
@@ -115,7 +107,7 @@ def _has_model_data(data: Path) -> bool:
 
 def has_install_model_data(env_path: Path) -> bool:
     try:
-        original = _original_data_dir(env_path, platform.system() == "Windows")
+        original = _original_data_dir(env_path)
         # Without --data-dir Strata keeps its library in Strata-data and saves that path.
         dirs = [original, original / "Strata-data"]
         saved = _saved_data_dir(env_path)
@@ -440,8 +432,8 @@ FULL_INSTALL_REQUIRED = (
 class Strata(ServerEngine):
     id = "strata"
     name = "Strata"
-    version = "0.2.28"
-    systems = ("Linux", "Windows")
+    version = "0.2.44"  # UnslothPlus: updated Strata (was 0.2.28)
+    systems = ("Linux", "Darwin")  # UnslothPlus: Linux/macOS only
     formats = ("gguf",)
     gpu_platforms = ("cuda", "rocm")
     exact_token_count = True
@@ -476,9 +468,9 @@ class Strata(ServerEngine):
         return None
 
     def install(self, env_path, run, progress):
+        # UnslothPlus: Linux/macOS only (the sh installer; the PowerShell path was removed in the fork).
         feed = f"{_RELEASES}/v{self.version}"
-        windows = platform.system() == "Windows"
-        installer = env_path / ("install.ps1" if windows else "install.sh")
+        installer = env_path / "install.sh"
         progress("downloading", "Downloading Strata")
         run([sys.executable, "-I", "-c", _FETCH, f"{feed}/{installer.name}", installer])
         digest = hashlib.sha256(installer.read_bytes()).hexdigest()
@@ -488,24 +480,8 @@ class Strata(ServerEngine):
                 f"The Strata {self.version} installer does not match its pinned checksum."
             )
         progress("installing", "Installing Strata")
-        argv = (
-            [
-                "powershell.exe",
-                "-NoProfile",
-                "-NonInteractive",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-            ]
-            if windows
-            else ["sh"]
-        )
         env = {**_homes(env_path), "STRATA_FEED": feed, "STRATA_NO_PATH": "1"}
-        if windows:
-            # The feed check otherwise writes under %LOCALAPPDATA%\Strata.
-            env["STRATA_COMPONENTS_DIR"] = str(env_path / "components")
-            env["STRATA_RUNTIME_DIR"] = str(env_path / "runtime")
-        run([*argv, installer], env = env)
+        run(["sh", installer], env = env)
 
     def check_model(self, model_dir, config) -> None:
         if model_dir is None:
@@ -521,11 +497,6 @@ class Strata(ServerEngine):
             env_path = Path(info["path"])
             selected = Path(getattr(config, "gguf_file", None) or model_dir).expanduser().absolute()
             env = {**install_environment(), **_homes(env_path), "PYTHONIOENCODING": "utf-8"}
-            if platform.system() == "Windows":
-                env.update(
-                    STRATA_COMPONENTS_DIR = str(env_path / "components"),
-                    LOCALAPPDATA = str(env_path / "state"),
-                )
             try:
                 check = subprocess.run(
                     [*_cli(env_path), "models", "import", "--plan", "--", selected],
@@ -545,22 +516,14 @@ class Strata(ServerEngine):
                 raise ValueError(detail or "Strata could not validate the selected model files.")
 
     def command(self, launch: Launch) -> Command:
-        windows = platform.system() == "Windows"
         env = _homes(launch.env_path)
         cli = _cli(launch.env_path)
-        if windows:
-            env["STRATA_COMPONENTS_DIR"] = str(launch.env_path / "components")
-            # Scope launch --stop to this load, including when another terminal is serving.
-            env["LOCALAPPDATA"] = str(launch.workdir)
-            from .strata_native_server import LISTENER_ENV
-
-            env[LISTENER_ENV] = str(launch.workdir / _LISTENER_FILE)
         gguf_file = launch.options.get("gguf_file")
         build = qwen4_catalog_build(launch.served_name, gguf_file)
         saved = _saved_data_dir(launch.env_path)
-        original = _original_data_dir(launch.env_path, windows)
+        original = _original_data_dir(launch.env_path)
         # Older Linux launches passed no --data-dir, so Strata used its saved setting.
-        legacy = original if windows else saved or original
+        legacy = saved or original
         catalog = build and not launch.model_path
         linked = launch.hub_cache / STRATA_CACHE_DIR if catalog and launch.hub_cache else None
         current_roots = (
@@ -576,7 +539,7 @@ class Strata(ServerEngine):
                     or not (prior / INSTALLED_MARKER).is_file()
                 ):
                     continue
-                for d in (_saved_data_dir(prior), _original_data_dir(prior, windows)):
+                for d in (_saved_data_dir(prior), _original_data_dir(prior)):
                     if d:
                         roots.append((d, prior))
         roots = list(dict.fromkeys(roots))
@@ -620,14 +583,11 @@ class Strata(ServerEngine):
             [
                 sys.executable,
                 "-I",
-                Path(__file__).with_name(
-                    "strata_native_server.py" if windows else "strata_server.py"
-                ),
+                Path(__file__).with_name("strata_server.py"),
                 *cli,
-                *(["--"] if windows else []),
-                *(["--data-dir", data] if windows or data != legacy else []),
+                *(["--data-dir", data] if data != legacy else []),
                 "--feed",
-                f"{_RELEASES}/v{self.version}/strata-feed.json",
+                os.environ.get("UNSLOTHPLUS_STRATA_FEED") or f"{_RELEASES}/v{self.version}/strata-feed.json",
                 *model_args,
                 *(["--context", launch.context] if launch.context else []),
                 "--port",
