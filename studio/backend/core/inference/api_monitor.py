@@ -368,10 +368,41 @@ class ApiMonitor:
         self._terminal_callback = terminal_callback
         self._terminal_callback_leases: dict[str, TerminalCallback] = {}
         self._terminal_callbacks_inflight: dict[Optional[str], int] = {}
+        # UnslothPlus: extra listeners notified for EVERY finished request (UI chats included,
+        # not only via_api_key receipts) so usage accounting sees local + remote traffic alike.
+        self._listeners: list[Callable[[dict[str, Any]], None]] = []
 
     @property
     def enabled(self) -> bool:
         return self._enabled
+
+    def add_listener(self, fn: Callable[[dict[str, Any]], None]) -> None:
+        """Register a listener called with a snapshot dict for every finished request (UnslothPlus usage)."""
+        with self._lock:
+            self._listeners.append(fn)
+
+    def _listener_snapshot_locked(self, entry: ApiMonitorEntry) -> dict[str, Any]:
+        return {
+            "id": entry.id,
+            "kind": entry.kind,
+            "model": entry.model,
+            "endpoint": entry.endpoint,
+            "status": entry.status,
+            "prompt_tokens": entry.prompt_tokens or 0,
+            "completion_tokens": entry.completion_tokens or 0,
+            "total_tokens": entry.total_tokens or 0,
+            "finished_at": entry.finished_at,
+            "via_api_key": entry.via_api_key,
+        }
+
+    def _notify_listeners(self, snap: Optional[dict[str, Any]]) -> None:
+        if snap is None:
+            return
+        for fn in list(self._listeners):
+            try:
+                fn(snap)
+            except Exception:  # noqa: BLE001 - a listener must never break inference
+                pass
 
     def acquire_terminal_callback(self, callback: TerminalCallback) -> str:
         """Only the newest live lease is notified, so overlapping lifespans don't write duplicate receipts."""
@@ -913,7 +944,9 @@ class ApiMonitor:
             self._entries.appendleft(entry)
             self._trim_terminal_locked()
             notification = self._terminal_notification_locked(entry)
+            listener_snap = self._listener_snapshot_locked(entry)
         self._notify_terminal(notification)
+        self._notify_listeners(listener_snap)
 
     def fail_open(self, entry_id: Optional[str], error: str) -> None:
         """Unlike fail, never stamps an error onto a finished request."""
@@ -926,7 +959,9 @@ class ApiMonitor:
                 return
             self._fail_locked(entry, error)
             notification = self._terminal_notification_locked(entry)
+            listener_snap = self._listener_snapshot_locked(entry)
         self._notify_terminal(notification)
+        self._notify_listeners(listener_snap)
 
     def fail(self, entry_id: Optional[str], error: str) -> None:
         if not entry_id:
@@ -943,7 +978,9 @@ class ApiMonitor:
                 return
             self._fail_locked(entry, error)
             notification = self._terminal_notification_locked(entry)
+            listener_snap = self._listener_snapshot_locked(entry)
         self._notify_terminal(notification)
+        self._notify_listeners(listener_snap)
 
     def _fail_locked(self, entry: ApiMonitorEntry, error: str) -> None:
         _append_stream_tool_previews(entry, entry.openai_stream_tool_calls)

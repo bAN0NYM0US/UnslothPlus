@@ -610,6 +610,7 @@ from routes.characters import personas_router
 from routes.characters import router as characters_router
 from routes.library import router as library_router
 from routes.profile_stats import router as profile_stats_router
+from routes.usage import router as usage_router  # UnslothPlus: usage savings/spend
 from auth import policy as auth_policy, storage
 from auth.authentication import authenticated_via_api_key, get_current_subject
 from hub.utils.host_paths import redact_inventory_host_paths
@@ -1270,6 +1271,10 @@ async def lifespan(app: FastAPI):
 
     _api_usage_writer_lease = _acquire_api_usage_writer()
     _api_usage_callback_lease = _api_monitor.acquire_terminal_callback(_enqueue_api_usage)
+    # UnslothPlus: record every finished request (local + remote) for usage savings/spend.
+    from core.usage.service import record_entry as _record_usage_entry
+
+    _api_monitor.add_listener(_record_usage_entry)
     from utils.hardware.gpu_dropout import start_watch as _start_gpu_dropout_watch
 
     _gpu_dropout_watch = _start_gpu_dropout_watch()
@@ -2434,6 +2439,7 @@ app.include_router(character_chats_router, prefix = "/api/characters/chats", tag
 app.include_router(characters_router, prefix = "/api/characters", tags = ["characters"])
 app.include_router(library_router, prefix = "/api/library", tags = ["library"])
 app.include_router(profile_stats_router, prefix = "/api/profile", tags = ["profile"])
+app.include_router(usage_router, prefix = "/api/usage", tags = ["usage"])  # UnslothPlus
 app.include_router(datasets_router, prefix = "/api/datasets", tags = ["datasets"])
 app.include_router(data_recipe_router, prefix = "/api/data-recipe", tags = ["data-recipe"])
 app.include_router(llama_router, prefix = "/api/llama", tags = ["llama"])
