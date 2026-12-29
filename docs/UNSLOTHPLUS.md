@@ -18,7 +18,7 @@ upstream so merges stay clean.
   (prepared pack beside the shards, or `UNSLOTHPLUS_GLM_PACK` /
   `UNSLOTHPLUS_MM3_PACK`). Text only: pictures, logprobs, logit_bias (MM3) and
   OpenAI-style penalties are refused with a 400 until translated.
-- **Fork-local IQ1 types (64/65/66)**: the benANONYMOUS IQ1_M pack's experts use
+- **Fork-local IQ1 types (64/65/66)**: the IQ1_M test pack's experts use
   IQ1_XS/IQ1_XXS (and the fork also defines IQ1_XXXS). Support lives in the Strata
   patch `.unslothplus/patches/strata-unslothplus.patch` (quant table, CPU/GPU
   kernels, grids), applied to upstream Strata by the engine monitor workflow —
