@@ -4556,6 +4556,16 @@ def update(
         os.environ["STUDIO_LOCAL_REPO"] = str(repo_root)
     else:
         os.environ["STUDIO_LOCAL_INSTALL"] = "0"
+        if package == "unsloth" and not os.environ.get("UNSLOTHPLUS_ALLOW_PYPI_UPDATE"):
+            # UnslothPlus: updates come from this fork only. The official PyPI package would
+            # overwrite the fork's patches, so refuse it unless explicitly allowed.
+            typer.echo(
+                "Unsloth+ updates come from the UnslothPlus fork, not PyPI: clone the fork and run "
+                "`unsloth studio update --local` (or set STUDIO_LOCAL_REPO to a checkout). "
+                "Set UNSLOTHPLUS_ALLOW_PYPI_UPDATE=1 to allow the official PyPI package anyway.",
+                err = True,
+            )
+            raise typer.Exit(2)
         os.environ.pop("STUDIO_LOCAL_REPO", None)
     # The gate keeps a second Unsloth process off the venv during setup.
     runtime_gate_handoff = _studio_runtime_gate.consume_runtime_gate_handoff()
