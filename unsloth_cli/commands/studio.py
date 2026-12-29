@@ -43,7 +43,7 @@ from studio.backend.utils.pid_records import (
     recorded_start,
 )
 
-studio_app = typer.Typer(help = "Unsloth Studio commands.")
+studio_app = typer.Typer(help = "Unsloth+ Studio commands.")
 
 
 def _enable_verbose_access_logs() -> None:
@@ -1622,7 +1622,7 @@ def _enforce_password_change_before_exposure(
             )
 
         typer.echo(
-            f"Unsloth Studio will be reachable {exposure}, so set a password now. "
+            f"Unsloth+ Studio will be reachable {exposure}, so set a password now. "
             "Ctrl+C to abort.",
             err = True,
         )
@@ -1832,9 +1832,9 @@ def _engine_install_notice(engine: str, row: dict) -> Optional[str]:
     if wsl.get("state") == "restart_required":
         return "Restart Windows to finish turning on WSL2, then run this command again."
     if wsl.get("state") == "ready" and wsl.get("distro"):
-        return f"On Windows, {engine} runs inside Unsloth Studio's private WSL2 environment."
+        return f"On Windows, {engine} runs inside Unsloth+ Studio's private WSL2 environment."
     return (
-        f"On Windows, {engine} runs inside WSL2 (Windows Subsystem for Linux). Unsloth Studio will turn "
+        f"On Windows, {engine} runs inside WSL2 (Windows Subsystem for Linux). Unsloth+ Studio will turn "
         "on WSL2 and set up its own private Ubuntu environment for engines; your existing Linux "
         "distributions are not touched. Windows will show one administrator (UAC) prompt, and "
         "may ask you to restart before the installation can finish. Nothing changes unless you "
@@ -1872,7 +1872,7 @@ def _export_models_dirs(models_dir: Optional[List[Path]]) -> None:
         if os.pathsep in resolved_path:
             typer.echo(
                 f"Error: --models-dir {raw} contains '{os.pathsep}', which cannot be passed "
-                "to Unsloth Studio. Rename the folder or add it from Custom Folders in the model picker.",
+                "to Unsloth+ Studio. Rename the folder or add it from Custom Folders in the model picker.",
                 err = True,
             )
             raise typer.Exit(2)
@@ -1975,12 +1975,12 @@ def studio_default(
     models_dir: Optional[List[Path]] = typer.Option(
         None,
         "--models-dir",
-        help = "Add a folder of local models to Unsloth Studio (repeatable). It is saved as a "
+        help = "Add a folder of local models to Unsloth+ Studio (repeatable). It is saved as a "
         "Custom Folder, so its models show up in the Chat and Train model pickers on this "
         "and later launches; remove it from Custom Folders in the model picker.",
     ),
 ):
-    """Launch the Unsloth Studio server."""
+    """Launch the Unsloth+ Studio server."""
     # --not-secure is a deprecated alias for --no-secure.
     secure = _resolve_secure(secure, not_secure)
     _ensure_studio_env_exported()
@@ -2118,7 +2118,7 @@ def studio_default(
         studio_python = _studio_venv_python()
         run_py = _find_run_py()
         if not (studio_python and run_py):
-            typer.echo("Unsloth Studio not set up. Run install.sh first.")
+            typer.echo("Unsloth+ Studio not set up. Run install.sh first.")
             raise typer.Exit(1)
         resolved_frontend = _require_servable_frontend_or_exit(
             frontend = resolved_frontend,
@@ -2159,7 +2159,7 @@ def studio_default(
     if not in_studio_venv:
         if studio_python and run_py:
             if not silent:
-                typer.echo("Launching Unsloth Studio... Please wait...")
+                typer.echo("Launching Unsloth+ Studio... Please wait...")
             args = [
                 str(studio_python),
                 str(run_py),
@@ -2220,7 +2220,7 @@ def studio_default(
             else:
                 os.execvp(str(studio_python), args)
         else:
-            typer.echo("Unsloth Studio not set up. Run install.sh first.")
+            typer.echo("Unsloth+ Studio not set up. Run install.sh first.")
             raise typer.Exit(1)
 
     with _studio_runtime_launch_guard(
@@ -2234,7 +2234,7 @@ def studio_default(
         if not silent:
             launch_host = _openable_host_for_bind(run_mod, host)
             scheme = "https" if ssl_certfile is not None else "http"
-            typer.echo(f"Starting Unsloth Studio on {scheme}://{_url_host(launch_host)}:{port}")
+            typer.echo(f"Starting Unsloth+ Studio on {scheme}://{_url_host(launch_host)}:{port}")
 
         run_kwargs = dict(
             host = host,
@@ -2615,7 +2615,7 @@ def run(
         rich_help_panel = _RUN_PANEL_MODEL,
         help = (
             "Serve a safetensors model with vLLM or SGLang (Linux NVIDIA, or Windows through "
-            "WSL2), or a GGUF quant with Strata, instead of Unsloth Studio's default backend. "
+            "WSL2), or a GGUF quant with Strata, instead of Unsloth+ Studio's default backend. "
             "Installed on first use after a confirmation (--yes skips it)."
         ),
     ),
@@ -2656,7 +2656,7 @@ def run(
         rich_help_panel = _RUN_PANEL_MODEL,
         help = (
             "Comma-separated GPU indices to load the model on, for example 0,1 (the "
-            "Unsloth Studio GPU picker). Default: automatic selection."
+            "Unsloth+ Studio GPU picker). Default: automatic selection."
         ),
     ),
 ):
@@ -2855,7 +2855,7 @@ def run(
         typer.echo(
             f"Error: re-launched through {studio_venv_dir} but still running from "
             f"{sys.prefix}, so not re-launching again. Check that UNSLOTH_STUDIO_HOME "
-            "points at the Unsloth Studio install, or re-run: unsloth studio setup",
+            "points at the Unsloth+ Studio install, or re-run: unsloth studio setup",
             err = True,
         )
         raise typer.Exit(1)
@@ -2864,7 +2864,7 @@ def run(
     if not in_studio_venv:
         studio_python = _studio_venv_python()
         if not studio_python:
-            typer.echo("Unsloth Studio not set up. Run install.sh first.")
+            typer.echo("Unsloth+ Studio not set up. Run install.sh first.")
             raise typer.Exit(1)
         # Windows quarantine can delete the stub from a working venv, so the package check also counts.
         studio_bin = studio_python.parent / (
@@ -3036,7 +3036,7 @@ def run(
             typer.echo("Error: server did not expose its bound address.", err = True)
             raise typer.Exit(1)
         if not silent:
-            typer.echo("Starting Unsloth Studio...")
+            typer.echo("Starting Unsloth+ Studio...")
         if not _wait_for_server(actual_port, request_host = request_host):
             typer.echo("Error: server did not become healthy within 30 seconds.", err = True)
             raise typer.Exit(1)
@@ -3147,10 +3147,10 @@ def run(
         typer.echo("")
         typer.echo("=" * 56)
         if secure and _cf_url:
-            typer.echo(f"  Unsloth Studio running (secure) at {_cf_url}")
+            typer.echo(f"  Unsloth+ Studio running (secure) at {_cf_url}")
             typer.echo(f"  On this machine only: {base_url}")
         else:
-            typer.echo(f"  Unsloth Studio running at {base_url}")
+            typer.echo(f"  Unsloth+ Studio running at {base_url}")
             _emit_run_cloudflare_notice(run_mod, host, display_host, actual_port, secure)
         typer.echo(f"  Model loaded: {loaded_model}{display_variant}")
         if context_length_line:
@@ -3367,7 +3367,7 @@ def _signal_stop(pid: int) -> "str | None":
 
 @studio_app.command()
 def stop():
-    """Stop every running Unsloth Studio server for this STUDIO_HOME.
+    """Stop every running Unsloth+ Studio server for this STUDIO_HOME.
 
     The port fallback can leave more than one running, so stop them all.
     """
@@ -4469,7 +4469,7 @@ def _update_docker_image_install() -> None:
         raise typer.Exit(code = 1)
     if os.geteuid() != 0:
         typer.echo(
-            "Updating Unsloth Studio in this container needs root. On the host, run:", err = True
+            "Updating Unsloth+ Studio in this container needs root. On the host, run:", err = True
         )
         typer.echo("  docker exec -u root <container> unsloth-studio-update", err = True)
         raise typer.Exit(code = 1)
@@ -4482,7 +4482,7 @@ def _update_docker_image_install() -> None:
 
 @studio_app.command()
 def update(
-    local: bool = typer.Option(False, "--local", help = "Install from local repo instead of PyPI"),
+    local: bool | None = typer.Option(None, "--local", help = "Install from local repo instead of PyPI (default: from a source checkout when this CLI runs from one)"),
     package: str = typer.Option(
         "unsloth", "--package", help = "Package name to install/update (for testing)"
     ),
@@ -4504,9 +4504,14 @@ def update(
         help = "Accepted for 805-807 desktop shells, which get a refusal. Background staging is gone.",
     ),
 ):
-    """Update Unsloth Studio dependencies and rebuild."""
+    """Update Unsloth+ Studio dependencies and rebuild."""
     # The refresh subprocess must resolve the same install root.
     _ensure_studio_env_exported()
+    # UnslothPlus: updates come from this fork, not PyPI. When the CLI runs from a source checkout
+    # (this repo), update installs from the checkout; --local/--no-local still force the choice.
+    # (Local/VCS installs also skip the PyPI version check in utils/update_status.py.)
+    if local is None:
+        local = (Path(__file__).resolve().parents[2] / "pyproject.toml").is_file()
     # `is True`, not truthiness: an in-process caller that omits it gets a truthy OptionInfo sentinel.
     if stage is True:
         _refuse_staged_update()
@@ -4696,7 +4701,7 @@ class _WindowsLauncherUpdateTransaction:
         except OSError:
             lock_file.close()
             typer.echo(
-                "Error: another Unsloth Studio update is already running for this environment.",
+                "Error: another Unsloth+ Studio update is already running for this environment.",
                 err = True,
             )
             raise typer.Exit(1)
@@ -4962,7 +4967,7 @@ class _WindowsLauncherUpdateTransaction:
                 # Absence names no cause (#9804); any other error is the published launcher's own and must win.
                 cause = reason if error is self._LAUNCHER_ABSENT else None
                 typer.echo(
-                    f"Error: Unsloth Studio update failed because {cause or error}.",
+                    f"Error: Unsloth+ Studio update failed because {cause or error}.",
                     err = True,
                 )
                 if restored:
@@ -5157,7 +5162,7 @@ def verify_install(
         help = "Emit machine-readable JSON.",
     ),
 ):
-    """Check that the Unsloth Studio dependency install completed.
+    """Check that the Unsloth+ Studio dependency install completed.
 
     Exits 0 when complete, 1 otherwise. setup.sh / setup.ps1 use the exit code
     to decide whether the "already up to date" fast path may be taken.
@@ -5172,10 +5177,10 @@ def verify_install(
         raise typer.Exit(0 if state["ok"] else 1)
 
     if state["ok"]:
-        typer.echo("Unsloth Studio install is complete.")
+        typer.echo("Unsloth+ Studio install is complete.")
         raise typer.Exit(0)
 
-    typer.echo(f"Unsloth Studio install is incomplete ({state['reason']}).")
+    typer.echo(f"Unsloth+ Studio install is incomplete ({state['reason']}).")
     if state["missing"]:
         typer.echo(f"  missing packages: {', '.join(state['missing'])}")
     typer.echo("  repair with: unsloth studio update")
