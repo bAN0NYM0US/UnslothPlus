@@ -1,6 +1,6 @@
 # UnslothPlus fork — scope and sync
 
-This fork (`bAN0NYM0US/unsloth`, branch `unslothplus`) is the Unsloth+ test-build
+This fork (branch `unslothplus`) is the Unsloth+ test-build
 tree: Unsloth Studio updated to the latest Strata engine, with Project Maya model
 support dispatched through Strata shape engines. It tracks `unslothai/unsloth`
 `main` via the sync workflow; the `main` branch of this fork is kept identical to

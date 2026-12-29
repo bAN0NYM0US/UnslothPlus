@@ -155,8 +155,8 @@ jobs:
           sed -i "s/^STRATA_SHA=.*/STRATA_SHA=$STRATA_SHA/" fork/.unslothplus/upstream-pins.txt
           sed -i "s/^MAYA_SHA=.*/MAYA_SHA=$MAYA_SHA/" fork/.unslothplus/upstream-pins.txt
           cd fork
-          git config user.name "unslothplus-monitor"
-          git config user.email "monitor@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .unslothplus/patches/strata-unslothplus.patch .unslothplus/upstream-pins.txt
           git commit -m "Monitor: refresh Strata patch + pins for upstream $STRATA_SHA / $MAYA_SHA" || true
           git push origin unslothplus
