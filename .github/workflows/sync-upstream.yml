@@ -31,8 +31,8 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Merge upstream/main
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "bAN0NYM0US"
+          git config user.email "64196916+bAN0NYM0US@users.noreply.github.com"
           git remote add upstream https://github.com/unslothai/unsloth.git 2>/dev/null || git remote set-url upstream https://github.com/unslothai/unsloth.git
           git fetch upstream main
           git merge upstream/main --no-edit
