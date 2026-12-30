@@ -162,9 +162,6 @@ environment.yaml
 
 # mkdocs documentation
 /site
-# UnslothPlus: /site is our GitHub Pages hub in this fork — do not ignore it.
-!/site/
-!/site/**
 
 # mypy
 .mypy_cache/
