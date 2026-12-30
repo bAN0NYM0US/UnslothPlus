@@ -1984,10 +1984,12 @@ def build_sd_cpp_server_command(
     managed = with_module_flash_attn([*offload, *speed], binary)
     # UnslothPlus: RDNA2/Vulkan corrupts H3 flash-attention (and video VAE decode);
     # the auto-probe only measures speed, so strip FA here for H3 on RDNA2/Vulkan.
+    # The accelerator param is often "auto"/None at spawn, so also treat a Vulkan
+    # binary path as Vulkan.
     if (
         is_minimax_h3_model(files.diffusion_model)
-        and accelerator == "vulkan"
         and is_rdna2_arch()
+        and (accelerator == "vulkan" or "vulkan" in (binary or "").lower())
     ):
         managed = h3_rdna2_vulkan_safety(managed, is_video=files.audio_vae is not None)
     cmd += managed

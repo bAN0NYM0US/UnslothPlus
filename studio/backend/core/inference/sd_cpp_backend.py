@@ -2579,6 +2579,17 @@ def mirror_vulkan_preferred(
     system = _sd_cpp_host_system()
     if system not in systems or _accelerator_class_of(accelerator) != "rocm":
         return False
+    # UnslothPlus: an explicit ROCm sd-cli (SD_CLI_PATH) wins over the Vulkan
+    # mirror — current upstream ROCm builds carry the H3 fixes and are the
+    # proven-coherent path on RDNA2, unlike the mirror's Vulkan build.
+    _explicit = os.environ.get("SD_CLI_PATH") or os.environ.get("SD_SERVER_PATH")
+    if _explicit:
+        try:
+            _probe = _sd_cpp_probe_output(_explicit, "--list-devices") or ""
+            if "rocm" in _probe.lower() or "hip" in _probe.lower():
+                return False
+        except Exception:  # noqa: BLE001 -- advisory only
+            pass
     if not sd_cpp_vulkan_fallback_enabled() or not h3_mirror_vulkan_enabled():
         return False
     if system == "Windows" and windows_rocm_build_mode() == "force":
