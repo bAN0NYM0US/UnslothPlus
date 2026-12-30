@@ -1,6 +1,8 @@
 # Upstream engine pins for the hybrid build (see .github/workflows/monitor-engines.yml).
-# The monitor compares these against Niko1221/Strata and mw00/project-maya HEADs;
-# when either moves, it rebuilds the hybrid engines and updates this file + the patch.
+# The monitor compares these against Niko1221/Strata, mw00/project-maya and
+# freriadoc/Avalon HEADs; when any moves, it rebuilds the engines and updates
+# this file (+ the Strata patch) and bumps the Y component in version.txt.
 STRATA_SHA=464a7bde8c67caf98a65a971fa8bc9856720941c
 STRATA_RELEASE=v0.2.44
 MAYA_SHA=db0d0a23bd89298e04249e95fef00c9a44aa09bc
+AVALON_SHA=1f5093d9fc726aa5005a9d45aceed878fd835552

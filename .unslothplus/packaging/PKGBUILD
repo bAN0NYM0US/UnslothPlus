@@ -1,0 +1,26 @@
+# Maintainer: bAN0NYM0US <64196916+bAN0NYM0US@users.noreply.github.com>
+# Arch Linux package for UnslothPlus: installs the release AppImage to
+# /usr/lib/unslothplus with a /usr/bin/unslothplus launcher.
+# Build on Arch:  makepkg -s  (place UnslothPlus-x86_64.AppImage next to this file)
+# Keep pkgver in step with .unslothplus/version.txt.
+pkgname=unslothplus-bin
+pkgver=1.3.1
+pkgrel=1
+pkgdesc="Unsloth Studio with Avalon-enhanced default engine and Strata/Maya hybrid engine (AppImage)"
+arch=('x86_64')
+url="https://github.com/bAN0NYM0US/unsloth"
+license=('AGPL-3.0-only')
+depends=('fuse2')
+provides=('unslothplus')
+conflicts=('unslothplus')
+source=("UnslothPlus-x86_64.AppImage")
+sha256sums=('SKIP')
+
+package() {
+  install -Dm755 "${srcdir}/UnslothPlus-x86_64.AppImage" \
+    "${pkgdir}/usr/lib/unslothplus/UnslothPlus.AppImage"
+  install -dm755 "${pkgdir}/usr/bin"
+  printf '#!/bin/sh\nexec /usr/lib/unslothplus/UnslothPlus.AppImage "$@"\n' \
+    > "${pkgdir}/usr/bin/unslothplus"
+  chmod 755 "${pkgdir}/usr/bin/unslothplus"
+}

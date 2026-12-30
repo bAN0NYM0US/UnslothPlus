@@ -68,14 +68,32 @@ merge re-applies the purge to newly added Windows files.
 GitHub disables scheduled workflows in forks by default — enable Actions in the
 fork once. If upstream changes the patched engine files semantically and the
 
-## Engine monitor (Strata/Maya upstream)
+## Versioning (X.Y.Z)
 
-`.github/workflows/monitor-engines.yml` watches `Niko1221/Strata` and
-`mw00/project-maya` against `.unslothplus/upstream-pins.txt` (every 6 hours).
-When either moves it rebuilds the hybrid engines from upstream + the patch
-(ROCm dev container, rx6000 archs), packages the `strata-q4-lite` component and
-Maya binaries as a workflow artifact, refreshes the patch and pins, and pushes
-that commit here. A patch that no longer applies fails the workflow loudly —
+`.unslothplus/version.txt` holds the UnslothPlus version; the three components
+are independent counters (no resets), bumped by
+`.unslothplus/bump_version.py <x|y|z>`:
+
+- **X** — Unsloth (`unslothai/unsloth`) upstream updates; bumped automatically
+  by `sync-upstream.yml` whenever a merge actually brings new upstream commits.
+- **Y** — Avalon / Strata / Maya upstream updates; bumped automatically by
+  `monitor-engines.yml` whenever a rebuild happens.
+- **Z** — UnslothPlus fixes/features; bump manually before committing:
+  `python3 .unslothplus/bump_version.py z` and include `version.txt`.
+
+Launch build v1.3.1: v1.0.0 latest Unsloth, v1.1.0 Strata update, v1.2.0 Maya
+hybrid, v1.2.1 Usage tracker, v1.3.1 Avalon engine.
+
+## Engine monitor (Strata/Maya/Avalon upstream)
+
+`.github/workflows/monitor-engines.yml` watches `Niko1221/Strata`,
+`mw00/project-maya` and `freriadoc/Avalon` against
+`.unslothplus/upstream-pins.txt` (every 6 hours). When any moves it rebuilds
+the engines from upstream + the patch (ROCm dev container, rx6000/RDNA archs),
+packages the `strata-q4-lite` component, Maya binaries and Avalon's
+`llama-server` as a workflow artifact and release bundle, refreshes the patch
+and pins, bumps Y, and pushes that commit here. A patch that no longer applies
+fails the workflow loudly —
 refresh `.unslothplus/patches/strata-unslothplus.patch` by hand (apply upstream
 changes to a Strata checkout, `git diff > patch`) and push. If upstream changes the patched engine files semantically and the
 merge conflicts, the workflow fails; resolve locally:

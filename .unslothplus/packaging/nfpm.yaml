@@ -1,0 +1,28 @@
+# nfpm config: builds .deb (Debian/Ubuntu) and .rpm (Fedora/RHEL) packages that
+# install the UnslothPlus AppImage to /opt with a /usr/bin/unslothplus launcher.
+# Build (from UnslothPlus/ where the AppImage sits):
+#   APPIMAGE=$PWD/UnslothPlus-x86_64.AppImage nfpm package -f .unslothplus/packaging/nfpm.yaml -p deb -t .
+#   APPIMAGE=$PWD/UnslothPlus-x86_64.AppImage nfpm package -f .unslothplus/packaging/nfpm.yaml -p rpm -t .
+# Keep `version` in step with .unslothplus/version.txt.
+name: unslothplus
+arch: amd64
+platform: linux
+version: "1.3.1"
+section: devel
+priority: optional
+maintainer: bAN0NYM0US <64196916+bAN0NYM0US@users.noreply.github.com>
+description: |
+  Unsloth Studio with Avalon-enhanced default (llama.cpp) engine and the
+  Strata/Maya hybrid engine, plus local usage savings/spend tracking.
+  Ships as a self-contained AppImage installed to /opt/unslothplus.
+homepage: "https://github.com/bAN0NYM0US/unsloth"
+license: AGPL-3.0-only
+contents:
+  - src: ${APPIMAGE}
+    dst: /opt/unslothplus/UnslothPlus.AppImage
+    file_info:
+      mode: 0755
+  - src: ${LAUNCHER:-.unslothplus/packaging/unslothplus-launcher.sh}
+    dst: /usr/bin/unslothplus
+    file_info:
+      mode: 0755

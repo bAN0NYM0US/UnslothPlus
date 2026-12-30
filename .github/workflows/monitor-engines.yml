@@ -1,9 +1,11 @@
 name: Monitor upstream engines + rebuild hybrid (UnslothPlus)
 
-# Watches Niko1221/Strata and mw00/project-maya. When either moves, rebuilds the
-# hybrid engines (upstream + .unslothplus/patches/strata-unslothplus.patch) in the
-# ROCm dev container, packages the q4_lite shape component + Maya binaries as a
-# workflow artifact, refreshes the patch + pins, and pushes that to unslothplus.
+# Watches Niko1221/Strata, mw00/project-maya and freriadoc/Avalon. When any
+# moves, rebuilds the engines (upstream + .unslothplus/patches/strata-unslothplus.patch
+# for Strata) in the ROCm dev container, packages the q4_lite shape component,
+# Maya binaries and Avalon's llama-server as a workflow artifact + release
+# bundle, refreshes the patch + pins, bumps the Y component of
+# .unslothplus/version.txt, and pushes that to unslothplus.
 # Forks: enable Actions in this fork for the schedule to run.
 
 on:
@@ -30,6 +32,7 @@ jobs:
       changed: ${{ steps.check.outputs.changed }}
       strata_sha: ${{ steps.check.outputs.strata_sha }}
       maya_sha: ${{ steps.check.outputs.maya_sha }}
+      avalon_sha: ${{ steps.check.outputs.avalon_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,11 +44,14 @@ jobs:
           source .unslothplus/upstream-pins.txt
           NEW_STRATA=$(gh api repos/Niko1221/Strata/commits/main --jq .sha)
           NEW_MAYA=$(gh api repos/mw00/project-maya/commits/main --jq .sha)
+          NEW_AVALON=$(gh api repos/freriadoc/Avalon/commits/main --jq .sha)
           echo "strata pin=$STRATA_SHA upstream=$NEW_STRATA"
           echo "maya pin=$MAYA_SHA upstream=$NEW_MAYA"
+          echo "avalon pin=$AVALON_SHA upstream=$NEW_AVALON"
           echo "strata_sha=$NEW_STRATA" >> "$GITHUB_OUTPUT"
           echo "maya_sha=$NEW_MAYA" >> "$GITHUB_OUTPUT"
-          if [ "$NEW_STRATA" = "$STRATA_SHA" ] && [ "$NEW_MAYA" = "$MAYA_SHA" ] && [ "${{ inputs.force }}" != "true" ]; then
+          echo "avalon_sha=$NEW_AVALON" >> "$GITHUB_OUTPUT"
+          if [ "$NEW_STRATA" = "$STRATA_SHA" ] && [ "$NEW_MAYA" = "$MAYA_SHA" ] && [ "$NEW_AVALON" = "$AVALON_SHA" ] && [ "${{ inputs.force }}" != "true" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -60,6 +66,7 @@ jobs:
     env:
       STRATA_SHA: ${{ needs.check.outputs.strata_sha }}
       MAYA_SHA: ${{ needs.check.outputs.maya_sha }}
+      AVALON_SHA: ${{ needs.check.outputs.avalon_sha }}
     steps:
       - name: Tools
         run: |
@@ -86,6 +93,13 @@ jobs:
           repository: mw00/project-maya
           ref: ${{ env.MAYA_SHA }}
           path: maya
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: freriadoc/Avalon
+          ref: ${{ env.AVALON_SHA }}
+          path: avalon
           fetch-depth: 1
           persist-credentials: false
       - name: Apply UnslothPlus Strata patch
@@ -144,10 +158,30 @@ jobs:
           cp build-hip/maya build-hip/maya-* ../out/maya-bin/
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build Avalon engine (HIP, RDNA2/3/4)
+        run: |
+          set -e
+          cmake -S avalon -B avalon/build -G Ninja -DGGML_HIP=ON \
+            -DAMDGPU_TARGETS="gfx1030;gfx1100;gfx1101;gfx1102;gfx1200;gfx1201" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm \
+            -DCMAKE_C_COMPILER=/opt/rocm/bin/amdclang \
+            -DCMAKE_CXX_COMPILER=/opt/rocm/bin/amdclang++ \
+            -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
+            -DCMAKE_HIP_FLAGS="-isystem /opt/rocm/include"
+          cmake --build avalon/build -j "$(nproc)" --target llama-server llama-bench
+          test -x avalon/build/bin/llama-server
+          mkdir -p out/avalon/build
+          cp -a avalon/build/bin out/avalon/build/bin
+          {
+            echo "Avalon (freriadoc/llama.cpp fork) built by monitor-engines"
+            echo "source commit: $AVALON_SHA"
+            echo "strata: $STRATA_SHA maya: $MAYA_SHA"
+            echo "targets: gfx1030;gfx1100;gfx1101;gfx1102;gfx1200;gfx1201"
+          } > out/avalon/PACKAGE.txt
       - name: Upload hybrid engine artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: hybrid-engines-${{ env.STRATA_SHA }}-${{ env.MAYA_SHA }}
+          name: hybrid-engines-${{ env.STRATA_SHA }}-${{ env.MAYA_SHA }}-${{ env.AVALON_SHA }}
           path: out/
           retention-days: 30
       - name: Publish hybrid engine release (for AppImage rebuilds)
@@ -155,15 +189,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          SHORT_S=$(echo "$STRATA_SHA" | cut -c1-7); SHORT_M=$(echo "$MAYA_SHA" | cut -c1-7)
-          TAG="hybrid-engines-$SHORT_S-$SHORT_M"
-          tar -cf - -C out . | zstd -T0 -3 -q -f -o "hybrid-engines-$SHORT_S-$SHORT_M.tar.zst"
+          SHORT_S=$(echo "$STRATA_SHA" | cut -c1-7); SHORT_M=$(echo "$MAYA_SHA" | cut -c1-7); SHORT_A=$(echo "$AVALON_SHA" | cut -c1-7)
+          TAG="hybrid-engines-$SHORT_S-$SHORT_M-$SHORT_A"
+          tar -cf - -C out . | zstd -T0 -3 -q -f -o "hybrid-engines-$SHORT_S-$SHORT_M-$SHORT_A.tar.zst"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "hybrid-engines-$SHORT_S-$SHORT_M.tar.zst" --clobber
+            gh release upload "$TAG" "hybrid-engines-$SHORT_S-$SHORT_M-$SHORT_A.tar.zst" --clobber
           else
-            gh release create "$TAG" "hybrid-engines-$SHORT_S-$SHORT_M.tar.zst" \
-              --title "Hybrid engines (Strata $SHORT_S + Maya $SHORT_M)" \
-              --notes "Built by monitor-engines from upstream Strata/Maya + .unslothplus/patches/strata-unslothplus.patch. Contains the q4_lite shape component and Maya binaries; build_appimage.sh applies this bundle via HYBRID_ENGINES_TAR."
+            gh release create "$TAG" "hybrid-engines-$SHORT_S-$SHORT_M-$SHORT_A.tar.zst" \
+              --title "Hybrid engines (Strata $SHORT_S + Maya $SHORT_M + Avalon $SHORT_A)" \
+              --notes "Built by monitor-engines from upstream Strata/Maya/Avalon + .unslothplus/patches/strata-unslothplus.patch. Contains the q4_lite shape component, Maya binaries and Avalon llama-server (engines/avalon); build_appimage.sh applies this bundle via HYBRID_ENGINES_TAR."
           fi
       - name: Refresh patch + pins, push to unslothplus
         run: |
@@ -172,9 +206,11 @@ jobs:
           cd ..
           sed -i "s/^STRATA_SHA=.*/STRATA_SHA=$STRATA_SHA/" fork/.unslothplus/upstream-pins.txt
           sed -i "s/^MAYA_SHA=.*/MAYA_SHA=$MAYA_SHA/" fork/.unslothplus/upstream-pins.txt
+          sed -i "s/^AVALON_SHA=.*/AVALON_SHA=$AVALON_SHA/" fork/.unslothplus/upstream-pins.txt
+          NEW_VERSION=$(python3 fork/.unslothplus/bump_version.py y)
           cd fork
           git config user.name "bAN0NYM0US"
           git config user.email "64196916+bAN0NYM0US@users.noreply.github.com"
-          git add .unslothplus/patches/strata-unslothplus.patch .unslothplus/upstream-pins.txt
-          git commit -m "Monitor: refresh Strata patch + pins for upstream $STRATA_SHA / $MAYA_SHA" || true
+          git add .unslothplus/patches/strata-unslothplus.patch .unslothplus/upstream-pins.txt .unslothplus/version.txt
+          git commit -m "Monitor: refresh engine patch + pins (Avalon $AVALON_SHA, Strata $STRATA_SHA, Maya $MAYA_SHA); UnslothPlus v$NEW_VERSION" || true
           git push origin unslothplus
