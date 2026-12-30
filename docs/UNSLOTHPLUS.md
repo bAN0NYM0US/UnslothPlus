@@ -40,10 +40,14 @@ upstream so merges stay clean.
 - **Pack-beside intake/launch** (terminal side, same patch): a prepared pack next
   to a qwen4exp trunk GGUF, and complete single-file qwen4exp GGUFs (pack prepared
   on the fly), launch as custom Qwen4 builds.
-- **Updates come from this fork**: `unsloth studio update` defaults to installing
+- **Updates come from this repo**: `unsloth studio update` defaults to installing
   from the local checkout when run from one (VCS/local installs also skip the
-  PyPI version check in `utils/update_status.py`). The desktop updater
-  workflows already publish to `github.repository` — i.e. this fork.
+  PyPI version check in `utils/update_status.py`). UnslothPlus-source trees skip
+  the PyPI check entirely (`unslothplus_source`), the AppImage refuses PyPI
+  self-update in its CLI guard, and the desktop updater endpoint in
+  `tauri.conf.json` points at `bAN0NYM0US/UnslothPlus` releases (signing key is
+  still upstream's, so desktop auto-apply stays inert until we mint our own).
+  The desktop updater workflows publish to `github.repository` — i.e. here.
 
 ## Branding
 

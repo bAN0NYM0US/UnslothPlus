@@ -269,6 +269,7 @@ def get_studio_update_status(current_version: str) -> dict[str, Any]:
             reason = "local_source",
         )
 
+
     if install_source != "pypi":
         return _status_response(
             current_version = current_version,
@@ -285,6 +286,16 @@ def get_studio_update_status(current_version: str) -> dict[str, Any]:
             install_source = install_source,
             reason = "invalid_current_version" if current_version != "dev" else "dev_build",
         )
+
+    # UnslothPlus: never offer the upstream PyPI build over a UnslothPlus tree.
+    if _is_unslothplus_source():
+        return _status_response(
+            current_version = current_version,
+            latest_version = None,
+            install_source = install_source,
+            reason = "unslothplus_source",
+        )
+
     latest_result = get_latest_pypi_version()
     if latest_result.latest_version is None:
         return _status_response(
@@ -485,6 +496,16 @@ def _repo_root_from_this_file() -> Path:
         return Path(__file__).resolve().parents[3]
     except IndexError:
         return Path(__file__).resolve().parent
+
+
+def _is_unslothplus_source() -> bool:
+    # UnslothPlus: this tree is the bAN0NYM0US/UnslothPlus repo; its updates come
+    # from there (git sync / desktop updater endpoint), never from upstream PyPI,
+    # which would overwrite the fork's patches. The marker file only exists here.
+    try:
+        return (_repo_root_from_this_file() / ".unslothplus" / "version.txt").is_file()
+    except OSError:
+        return False
 
 
 def _parse_current_version(current_version: str) -> Version | None:
