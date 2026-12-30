@@ -1,6 +1,8 @@
 # UnslothPlus fork — scope and sync
 
-This fork (branch `unslothplus`) is the Unsloth+ test-build
+This repo (`bAN0NYM0US/UnslothPlus`, branch `unslothplus`) is the Unsloth+ home —
+an independent (non-fork) repository migrated from the former
+`bAN0NYM0US/unsloth` fork (pending deletion by the owner). It is the Unsloth+ test-build
 tree: Unsloth Studio updated to the latest Strata engine, with Project Maya model
 support dispatched through Strata shape engines, and the default llama.cpp engine
 enhanced with Avalon (a llama.cpp fork with GPU/RAM expert caching for MoE models).
