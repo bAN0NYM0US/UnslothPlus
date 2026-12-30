@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsloth+ — Unsloth with Avalon + Strata + Maya engines</title>
+<meta name="description" content="Unsloth+ is Unsloth Studio with an Avalon-enhanced default engine, the Strata/Maya hybrid engine, and a local usage savings/spend tracker. One hub for the original projects behind it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317b88b'/%3E%3Cpath d='M32 16v32M16 32h32' stroke='white' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply the saved (or system) theme before first paint.
+  try {
+    var saved = localStorage.getItem("unslothplus-theme");
+    var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+  } catch (e) { /* fall back to light */ }
+</script>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="nav glass">
+  <a class="brand" href="#top" aria-label="Unsloth+ home">
+    <span class="brand-mark" aria-hidden="true">U</span>
+    <span>Unsloth<span class="logo-plus" aria-hidden="true">+</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#engines">Engines</a>
+    <a href="#origins">Origins</a>
+    <a href="#tracker">Usage tracker</a>
+    <a href="#versions">Versions</a>
+    <a href="#get">Get</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="theme-toggle" class="icon-btn glass" type="button" aria-label="Toggle light/dark mode" title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn btn-primary" href="https://github.com/bAN0NYM0US/unsloth" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow glass">Unsloth Studio · two enhanced engines · one tracker</p>
+    <h1>Meet Unsloth<span class="logo-plus hero-plus" aria-hidden="true">+</span></h1>
+    <p class="lede">
+      The Unsloth Studio you know — with its default engine enhanced by
+      <strong>Avalon</strong>, the <strong>Strata + Maya</strong> hybrid running as the
+      Strata engine, and a built-in <strong>usage tracker</strong> that shows what local
+      inference saves you versus cloud spend. Forked, auto-updated, and always
+      credited back to the projects it is built on.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary btn-lg" href="#get">Get Unsloth+</a>
+      <a class="btn btn-glass glass btn-lg" href="#origins">Meet the original projects</a>
+    </div>
+    <div class="hero-chips" aria-label="Highlights">
+      <span class="chip glass"><i class="dot dot-bright"></i>Avalon default engine</span>
+      <span class="chip glass"><i class="dot dot-mid"></i>Strata + Maya hybrid</span>
+      <span class="chip glass"><i class="dot dot-bright"></i>Local savings tracker</span>
+      <span class="chip glass">Auto-updated from all upstreams</span>
+    </div>
+  </section>
+
+  <section id="engines" class="section">
+    <p class="section-label">01 · Engines</p>
+    <h2>Two engines, one studio</h2>
+    <p class="section-sub">Pick by model and hardware — Unsloth+ keeps both enhanced engines side by side, and keeps them current automatically.</p>
+    <div class="grid grid-2">
+      <article class="card glass">
+        <div class="card-head">
+          <h3>Avalon <span class="tag">Default engine</span></h3>
+          <span class="card-kind">llama.cpp · enhanced</span>
+        </div>
+        <p>
+          A llama.cpp fork built for MoE models on a single consumer GPU: experts live
+          in system RAM, the hottest experts are cached on the GPU with whatever VRAM is
+          free, and CPU + GPU compute in overlap while experts prefetch over PCIe.
+          MTP + n-gram speculation on top.
+        </p>
+        <ul class="ticks">
+          <li>GPU expert cache grown from unused VRAM</li>
+          <li>Hosted MoE: cached experts on GPU, missing ones on CPU — simultaneously</li>
+          <li>RAM expert tier with O_DIRECT reads (no page-cache luck)</li>
+          <li>Tuned for Qwen3.8-Flash-Next and Qwen4-35B-A3B — ~98 t/s on an RX 7900 XT</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/freriadoc/Avalon" target="_blank" rel="noopener">Avalon on GitHub ↗</a>
+          <span class="pin">Pinned here: 1f5093d</span>
+        </div>
+      </article>
+      <article class="card glass">
+        <div class="card-head">
+          <h3>Strata + Maya <span class="tag tag-dark">Strata engine</span></h3>
+          <span class="card-kind">Strata · hybrid</span>
+        </div>
+        <p>
+          Strata shares big models across GPU, RAM and SSD so a 125B model runs on a
+          gaming PC. Project Maya adds one engine per giant MoE model — GLM-5.3-Flash,
+          DeepSeek-V4.1-Flash, MiniMax-M3.1 and more — dispatched through Strata as
+          shape components in one merged hybrid engine.
+        </p>
+        <ul class="ticks">
+          <li>Strata updated to the latest release (v0.2.44 pinned in this build)</li>
+          <li>Maya shape engines for GLM, MiniMax-M3, DeepSeek, Hy4, Ling, Inkling…</li>
+          <li>Fork-local IQ1_XS/XXS/XXXS kernels for IQ1_M-class packs</li>
+          <li>Conversation cache that reuses context across turns</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Strata on GitHub ↗</a>
+          <a href="https://www.stratat.com" target="_blank" rel="noopener">stratat.com ↗</a>
+          <a href="https://github.com/mw00/project-maya" target="_blank" rel="noopener">Maya on GitHub ↗</a>
+          <a href="https://mayaengine.dev" target="_blank" rel="noopener">mayaengine.dev ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="origins" class="section">
+    <p class="section-label">02 · Origins</p>
+    <h2>Built on four open projects</h2>
+    <p class="section-sub">Unsloth+ exists because these projects do. Every source below is the original — go star them, read them, upstream there.</p>
+    <div class="grid grid-4">
+      <article class="card glass origin">
+        <h3>Unsloth</h3>
+        <p class="origin-role">The studio</p>
+        <p>Run and train LLMs and diffusion models locally. Unsloth+ is a fork kept in daily sync with upstream, rebranded only where users see it.</p>
+        <div class="card-links">
+          <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://unsloth.ai" target="_blank" rel="noopener">unsloth.ai ↗</a>
+          <a href="https://unsloth.ai/docs" target="_blank" rel="noopener">Docs ↗</a>
+        </div>
+      </article>
+      <article class="card glass origin">
+        <h3>Avalon</h3>
+        <p class="origin-role">Default engine</p>
+        <p>A fast llama.cpp fork for MoE on one consumer GPU, experts in RAM — initially for Qwen3.8-Flash-Next, now also Qwen4-35B-A3B. GitHub-first project; no standalone site.</p>
+        <div class="card-links">
+          <a href="https://github.com/freriadoc/Avalon" target="_blank" rel="noopener">GitHub ↗</a>
+          <span class="pin">Pinned: 1f5093d</span>
+        </div>
+      </article>
+      <article class="card glass origin">
+        <h3>Strata</h3>
+        <p class="origin-role">Strata engine</p>
+        <p>Run a state-of-the-art model on your own gaming PC — Strata splits the work across GPU, RAM and SSD, with OpenAI/Anthropic-compatible APIs.</p>
+        <div class="card-links">
+          <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.stratat.com" target="_blank" rel="noopener">stratat.com ↗</a>
+          <span class="pin">Pinned: v0.2.44 · 464a7bd</span>
+        </div>
+      </article>
+      <article class="card glass origin">
+        <h3>Project Maya</h3>
+        <p class="origin-role">Hybrid shape engines</p>
+        <p>One engine per giant MoE model — GLM-5.3-Flash (321B), DeepSeek-V4.1-Flash (748B), MiniMax-M3.1-Flash and more — across VRAM, RAM and NVMe.</p>
+        <div class="card-links">
+          <a href="https://github.com/mw00/project-maya" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://mayaengine.dev" target="_blank" rel="noopener">mayaengine.dev ↗</a>
+          <span class="pin">Pinned: db0d0a2</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tracker" class="section">
+    <p class="section-label">03 · Usage tracker</p>
+    <h2>Know what local saves you</h2>
+    <div class="grid grid-2">
+      <div class="card glass">
+        <p class="mini-label">Usage · last 30 days</p>
+        <p class="mini-values">
+          <span class="saved">Saved $0.1514</span> · <span class="spent">Spent $0.1050</span>
+        </p>
+        <p class="mini-sub">1.44× offset · net $0.0464</p>
+        <p style="margin-top:1rem">
+          A compact indicator above your profile in the sidebar. Local-only shows
+          savings, cloud-only shows spend, both together show the offset ratio.
+          Click through for the full breakdown.
+        </p>
+      </div>
+      <div class="card glass">
+        <ul class="ticks">
+          <li>Every finished request recorded — local and cloud, UI and API</li>
+          <li>Priced from the live OpenRouter catalogue, cached locally</li>
+          <li>1 / 7 / 30-day breakdowns, daily chart, most-used &amp; most-tokens models</li>
+          <li>Unmatched models get a manual matching panel — local or connected cloud</li>
+          <li>Matching a model reprices its history retroactively</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="versions" class="section">
+    <p class="section-label">04 · Versions &amp; auto-updates</p>
+    <h2>X.Y.Z — who changed what</h2>
+    <div class="grid grid-3">
+      <div class="card glass version-x">
+        <h3>X · Unsloth</h3>
+        <p>Upstream Unsloth updates. Synced daily, rebranded and smoke-checked automatically.</p>
+      </div>
+      <div class="card glass version-y">
+        <h3>Y · Engines</h3>
+        <p>Avalon, Strata or Maya moved. Checked every 6 hours — rebuilt, re-pinned, pushed.</p>
+      </div>
+      <div class="card glass version-z">
+        <h3>Z · Unsloth+</h3>
+        <p>Our fixes and features — hybrid dispatch, the usage tracker, Liquid Glass polish.</p>
+      </div>
+    </div>
+    <div class="card glass timeline" aria-label="Release history">
+      <ol>
+        <li><strong>v1.0.0</strong> — synced to latest Unsloth</li>
+        <li><strong>v1.1.0</strong> — Strata engine updated</li>
+        <li><strong>v1.2.0</strong> — Maya joins the Strata hybrid engine</li>
+        <li><strong>v1.2.1</strong> — usage savings/spend tracker</li>
+        <li><strong>v1.3.1</strong> — Avalon becomes the enhanced default engine · <em>launch build</em></li>
+        <li><strong>v1.3.2</strong> — auto-update monitors for all upstreams + packaging scaffold</li>
+        <li><strong>v1.3.3</strong> — this hub site, Liquid Glass and all</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="get" class="section">
+    <p class="section-label">05 · Get Unsloth+</p>
+    <h2>Downloads &amp; packages</h2>
+    <div class="grid grid-2">
+      <div class="card glass">
+        <h3>AppImage — Linux x86_64</h3>
+        <p>The full test build: Avalon + Strata/Maya engines and the tracker in one self-contained file that runs beside your installed Unsloth without touching it.</p>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://github.com/bAN0NYM0US/unsloth/releases" target="_blank" rel="noopener">Fork releases ↗</a>
+          <a class="btn btn-glass glass" href="https://github.com/bAN0NYM0US/unsloth" target="_blank" rel="noopener">Fork source ↗</a>
+        </div>
+      </div>
+      <div class="card glass">
+        <h3>Distro packages</h3>
+        <ul class="ticks">
+          <li><strong>.deb</strong> (Debian/Ubuntu) &amp; <strong>.rpm</strong> (Fedora/RHEL) — nfpm-built, in progress</li>
+          <li><strong>Arch</strong> — PKGBUILD included, built with makepkg on Arch</li>
+          <li><strong>macOS</strong> — built on macOS (Metal engines included); signed builds need an Apple certificate</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bAN0NYM0US/unsloth/blob/unslothplus/.unslothplus/packaging/README.md" target="_blank" rel="noopener">Packaging notes ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer glass">
+  <div class="footer-brand">Unsloth<span class="logo-plus" aria-hidden="true">+</span></div>
+  <p>
+    Based on <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">Unsloth</a> ·
+    Engines by <a href="https://github.com/freriadoc/Avalon" target="_blank" rel="noopener">Avalon</a>,
+    <a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Strata</a> and
+    <a href="https://github.com/mw00/project-maya" target="_blank" rel="noopener">Project Maya</a> ·
+    Prices powered by <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>
+  </p>
+  <p class="footer-note">The original projects remain theirs — this hub exists so you can find every source this build is made from.</p>
+  <p class="footer-note">© <span id="year">2026</span> Unsloth+ contributors · AGPL-3.0</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
