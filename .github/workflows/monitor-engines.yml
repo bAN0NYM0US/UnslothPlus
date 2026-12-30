@@ -127,12 +127,14 @@ jobs:
       - name: Package q4_lite shape component
         run: |
           set -e
-          REL=$(gh api repos/Niko1221/Strata/releases/tags/v0.2.44 --jq '.assets[] | select(.name | test("strata-q4-lite-.*-hip-rx6000")) | .browser_download_url' | head -1)
+          . fork/.unslothplus/upstream-pins.txt
+          REL=$(gh api repos/Niko1221/Strata/releases/tags/${STRATA_RELEASE:-v0.2.44} --jq '.assets[] | select(.name | test("strata-q4-lite-.*-hip-rx6000")) | .browser_download_url' | head -1)
           # Pin the release matching the patch base; falls back to the component libs already in the tree.
           mkdir -p rel && curl -sL -o rel/q4lite.tar.gz "$REL" && tar -xzf rel/q4lite.tar.gz -C rel
           RELDIR=$(find rel -name engine-component.json -printf '%h\n' | head -1)
+          COMP_VER=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['version'])" "$RELDIR/engine-component.json" 2>/dev/null || echo 0.1.97)
           BUILT_BINARY="$PWD/strata/build-q4lite/strata" RELEASE_DIR="$RELDIR" \
-          DEST_DIR="$PWD/out/q4_lite/0.1.97-linux-x86_64-hip-rx6000" VERSION=0.1.97 \
+          DEST_DIR="$PWD/out/q4_lite/${COMP_VER}-linux-x86_64-hip-rx6000" VERSION="$COMP_VER" \
           python3 fork/.unslothplus/package_component.py
           mkdir -p out/bin
           cp strata/build/strata out/bin/strata-main

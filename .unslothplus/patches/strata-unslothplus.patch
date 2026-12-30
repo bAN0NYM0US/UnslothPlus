@@ -1,5 +1,5 @@
 diff --git a/engine/include/strata/artifact/gguf_reader.hpp b/engine/include/strata/artifact/gguf_reader.hpp
-index 2a094ce..74eca83 100644
+index 8e752ba8f..1fd27f870 100644
 --- a/engine/include/strata/artifact/gguf_reader.hpp
 +++ b/engine/include/strata/artifact/gguf_reader.hpp
 @@ -232,6 +232,18 @@ inline bool block_geometry(uint32_t t, int& elems, int& bytes) {
@@ -21,7 +21,7 @@ index 2a094ce..74eca83 100644
      case 43:   // F8_E4M3: one OCP FP8 value per byte (hy4-flash Engram table)
      case 24:   // I8: raw bytes (the FP8 PLE table of tools/ple_fp8_pack.py)
          elems = 1;
-@@ -553,6 +565,8 @@ private:
+@@ -557,6 +569,8 @@ private:
              if (nd == 0 || nd > 4) throw std::runtime_error("GGUF: bad n_dims for " + t.name);
              t.shape.resize(nd);
              for (uint32_t d = 0; d < nd; ++d) t.shape[d] = c.read<uint64_t>();
@@ -31,7 +31,7 @@ index 2a094ce..74eca83 100644
              t.offset = c.read<uint64_t>();
              tensors_.push_back(std::move(t));
 diff --git a/engine/include/strata/kernels/cpu/pool_quant.hpp b/engine/include/strata/kernels/cpu/pool_quant.hpp
-index 8e3c92b..0340558 100644
+index 8e3c92b1d..034055829 100644
 --- a/engine/include/strata/kernels/cpu/pool_quant.hpp
 +++ b/engine/include/strata/kernels/cpu/pool_quant.hpp
 @@ -43,7 +43,8 @@ struct Tr {
@@ -45,7 +45,7 @@ index 8e3c92b..0340558 100644
      static std::once_flag once[kN];
      if (type < 0 || type >= kN) return Tr{};
 diff --git a/engine/include/strata/quant/strata-quant-common.h b/engine/include/strata/quant/strata-quant-common.h
-index a81c652..a50c30a 100644
+index a81c652f9..a50c30a44 100644
 --- a/engine/include/strata/quant/strata-quant-common.h
 +++ b/engine/include/strata/quant/strata-quant-common.h
 @@ -425,6 +425,31 @@ typedef struct {
@@ -1020,7 +1020,7 @@ index a81c652..a50c30a 100644
  
  #endif // GGML_COMMON_IMPL
 diff --git a/engine/include/strata/quant/types.hpp b/engine/include/strata/quant/types.hpp
-index dc69dc4..dbb9d4d 100644
+index dc69dc497..dbb9d4df1 100644
 --- a/engine/include/strata/quant/types.hpp
 +++ b/engine/include/strata/quant/types.hpp
 @@ -14,6 +14,8 @@ enum class Type : int32_t {
@@ -1033,10 +1033,10 @@ index dc69dc4..dbb9d4d 100644
      TQ2_T = 144, TQK6 = 145, TQK7 = 146, TQP5 = 147, TQP6 = 148, TQP7 = 149,
  };
 diff --git a/engine/src/core/native_head.cpp b/engine/src/core/native_head.cpp
-index 98fe4a8..dac5205 100644
+index a59144a54..54b6a2463 100644
 --- a/engine/src/core/native_head.cpp
 +++ b/engine/src/core/native_head.cpp
-@@ -125,6 +125,16 @@ void NativeHead::unload() {
+@@ -178,6 +178,16 @@ void NativeHead::unload() {
      device_ = -1;
  }
  
@@ -1051,21 +1051,22 @@ index 98fe4a8..dac5205 100644
 +}  // namespace
 +
  bool NativeHead::load(const std::vector<std::string>& shards, int64_t n_in, int64_t n_out, std::string& err,
-                       int peer_device) {
+                       int peer_device, bool defer_packed) {
      if (loaded()) { err = "native head is already loaded"; return false; }
-@@ -141,8 +151,9 @@ bool NativeHead::load(const std::vector<std::string>& shards, int64_t n_in, int6
-         size_t at = 0;
+@@ -195,9 +205,10 @@ bool NativeHead::load(const std::vector<std::string>& shards, int64_t n_in, int6
          const strata::TensorInfo* tensor = model.find("output.weight", &at);
          const strata::GgufFile& gguf = model.shard(at);
--        if (!tensor || !strata::kernels::native_mmvq_supported((int) tensor->type) || tensor->shape.size() != 2 ||
--            tensor->shape[0] != (uint64_t) n_in || tensor->shape[1] != (uint64_t) n_out) {
+         const bool bf16_to_q8 = tensor != nullptr && tensor->type == 30;
 +        const std::vector<uint64_t> tshape = eff_shape(tensor);
-+        if (!tensor || !strata::kernels::native_mmvq_supported((int) tensor->type) || tshape.size() != 2 ||
+         if (!tensor || (!strata::kernels::native_mmvq_supported((int) tensor->type) && !bf16_to_q8) ||
+-            tensor->shape.size() != 2 ||
+-            tensor->shape[0] != (uint64_t) n_in || tensor->shape[1] != (uint64_t) n_out) {
++            tshape.size() != 2 ||
 +            tshape[0] != (uint64_t) n_in || tshape[1] != (uint64_t) n_out) {
              err = "native head: expected a natively supported output.weight with the canonical head dimensions";
              return false;
          }
-@@ -559,7 +570,8 @@ bool NativeEmbed::load(const std::vector<std::string>& shards, int64_t n_embd, i
+@@ -658,7 +669,8 @@ bool NativeEmbed::load(const std::vector<std::string>& shards, int64_t n_embd, i
          size_t at = 0;
          const strata::TensorInfo* t = model.find("token_embd.weight", &at);
          const strata::GgufFile& gguf = model.shard(at);
@@ -1076,10 +1077,10 @@ index 98fe4a8..dac5205 100644
              err = "native embedding: token_embd.weight is absent, of another shape, or of a type without a GPU "
                    "dequantizer";
 diff --git a/engine/src/kernels/cuda/iq_kernels.cu b/engine/src/kernels/cuda/iq_kernels.cu
-index 1062370..488541c 100644
+index 4d71d5568..ccdce01bb 100644
 --- a/engine/src/kernels/cuda/iq_kernels.cu
 +++ b/engine/src/kernels/cuda/iq_kernels.cu
-@@ -377,6 +377,88 @@ __device__ __forceinline__ float vec_dot_iq1_s_q8_1(const void* __restrict__ vbq
+@@ -426,6 +426,88 @@ __device__ __forceinline__ float vec_dot_iq1_s_q8_1(const void* __restrict__ vbq
      return d * sc * (sumi + delta * sumy);
  }
  
@@ -1168,7 +1169,7 @@ index 1062370..488541c 100644
  __device__ __forceinline__ float vec_dot_iq1_m_q8_1(const void* __restrict__ vbq, const block_q8_1* __restrict__ bq8_1,
                                                      const int& kbx, const int& iqs) {
      const block_iq1_m* bq1 = (const block_iq1_m*) vbq + kbx;
-@@ -1000,6 +1082,12 @@ template<> struct Fmt<19> { static constexpr int qk = 256, ipb = 8, step = 1;
+@@ -1049,6 +1131,12 @@ template<> struct Fmt<19> { static constexpr int qk = 256, ipb = 8, step = 1;
      __device__ static float dot(const void* v, const block_q8_1* y, int kbx, int iqs) { return vec_dot_iq1_s_q8_1(v, y, kbx, iqs); } };
  template<> struct Fmt<29> { static constexpr int qk = 256, ipb = 8, step = 1;
      __device__ static float dot(const void* v, const block_q8_1* y, int kbx, int iqs) { return vec_dot_iq1_m_q8_1(v, y, kbx, iqs); } };
@@ -1181,7 +1182,7 @@ index 1062370..488541c 100644
  template<> struct Fmt<42> { static constexpr int qk = 64, ipb = 2, step = 1;
      __device__ static float dot(const void* v, const block_q8_1* y, int kbx, int iqs) { return vec_dot_q2_0_q8_1(v, y, kbx, iqs); } };
  template<> struct Fmt<10> { static constexpr int qk = 256, ipb = 8, step = 1;
-@@ -1040,16 +1128,16 @@ STRATA_TQP_FMT(149)
+@@ -1089,16 +1177,16 @@ STRATA_TQP_FMT(149)
  // The formats of each role, one list each so a type cannot be in one switch and missing from another.  Every
  // entry is a kernel template for each CUDA architecture of the build, hence two lists rather than one.
  #ifdef STRATA_Q6K_EXPERTS   // opt-in build (-DSTRATA_Q6K_EXPERTS=ON): one more instance per kernel, loaded at start
@@ -1202,7 +1203,7 @@ index 1062370..488541c 100644
  #endif
  #define STRATA_MMVQ_FMTS(X) X(16) X(17) X(18) X(19) X(20) X(21) X(22) X(23) X(29) X(42) X(10) X(11) X(12) X(13) X(7) X(6) X(2) X(3) X(8) X(40) X(144) X(145) X(146) X(147) X(148) X(149)
  template<> struct Fmt<40> { static constexpr int qk = 64, ipb = 2, step = 4;     // NVFP4: 2 calls of 32 values
-@@ -3913,6 +4001,51 @@ __device__ void dq_iq1_s(const void* vx, int64_t ibs, dst_t* yy, int tid) {
+@@ -4166,6 +4254,51 @@ __device__ void dq_iq1_s(const void* vx, int64_t ibs, dst_t* yy, int tid) {
      for (int j = 0; j < 8; ++j) y[j] = cvt<dst_t>(d * (q[j] + delta));
  }
  template<typename dst_t>
@@ -1254,7 +1255,7 @@ index 1062370..488541c 100644
  __device__ void dq_iq1_m(const void* vx, int64_t ibs, dst_t* yy, int tid) {
      const block_iq1_m* x = (const block_iq1_m*) vx;
      const int64_t il = tid / 8, ib = tid % 8;
-@@ -4235,6 +4368,9 @@ __device__ __forceinline__ void dq_dispatch(int ty, const void* vx, int64_t ibs,
+@@ -4488,6 +4621,9 @@ __device__ __forceinline__ void dq_dispatch(int ty, const void* vx, int64_t ibs,
          case 22: dq_iq2_s(vx, ibs, y, tid); break;
          case 19: dq_iq1_s(vx, ibs, y, tid); break;
          case 29: dq_iq1_m(vx, ibs, y, tid); break;
@@ -1264,7 +1265,7 @@ index 1062370..488541c 100644
          case 23: dq_iq4_xs(vx, ibs, y, tid); break;
          case 10: dq_q2_k(vx, ibs, y, tid); break;
          case 11: dq_q3_k(vx, ibs, y, tid); break;
-@@ -4294,7 +4430,7 @@ __global__ void dequant_gu_kernel(int ty, const void* __restrict__ gate, const v
+@@ -4547,7 +4683,7 @@ __global__ void dequant_gu_kernel(int ty, const void* __restrict__ gate, const v
  
  // the types dq_dispatch dequantizes
  bool is_iq(int t) {
@@ -1273,7 +1274,7 @@ index 1062370..488541c 100644
  #ifdef STRATA_Q6K_EXPERTS
             t == 12 || t == 13 || t == 14 || t == 7 || t == 6 || t == 2 || t == 3 || t == 8 || t == 40 || t == 144 || t == 145 || t == 146 || t == 147 || t == 148 || t == 149;
  #else
-@@ -6400,6 +6536,9 @@ size_t iq_row_bytes(int t, int64_t n) noexcept {
+@@ -6727,6 +6863,9 @@ size_t iq_row_bytes(int t, int64_t n) noexcept {
          case 22: return (size_t) (n / 256) * sizeof(block_iq2_s);
          case 19: return (size_t) (n / 256) * sizeof(block_iq1_s);
          case 29: return (size_t) (n / 256) * sizeof(block_iq1_m);
@@ -1284,10 +1285,10 @@ index 1062370..488541c 100644
          case 10: return (size_t) (n / 256) * sizeof(block_q2_K);
          case 11: return (size_t) (n / 256) * sizeof(block_q3_K);
 diff --git a/engine/src/kernels/cuda/native_mmvq.cu b/engine/src/kernels/cuda/native_mmvq.cu
-index a03b78f..25e886f 100644
+index bd3f3ebc2..f14f36e0e 100644
 --- a/engine/src/kernels/cuda/native_mmvq.cu
 +++ b/engine/src/kernels/cuda/native_mmvq.cu
-@@ -6156,7 +6156,8 @@ bool native_mmvq_supported(int ggml_type) noexcept {
+@@ -6400,7 +6400,8 @@ bool native_mmvq_supported(int ggml_type) noexcept {
      return ggml_type == 2 || ggml_type == 6 || ggml_type == 7 || ggml_type == 8 || ggml_type == 11 ||
             ggml_type == 12 || ggml_type == 13 || ggml_type == 14 || ggml_type == 20 ||
             ggml_type == 23 || ggml_type == 42 || ggml_type == 16 || ggml_type == 17 || ggml_type == 18 ||
@@ -1297,7 +1298,7 @@ index a03b78f..25e886f 100644
  }
  
  std::size_t native_mmvq_weight_bytes(int ggml_type, int n_in, int n_out) {
-@@ -6173,7 +6174,7 @@ std::size_t native_mmvq_weight_bytes(int ggml_type, int n_in, int n_out) {
+@@ -6417,7 +6418,7 @@ std::size_t native_mmvq_weight_bytes(int ggml_type, int n_in, int n_out) {
      case 14: block_elems = 256; block_bytes = 210; break;
      case 23: block_elems = 256; block_bytes = 136; break;
      case 42: block_elems = 64; block_bytes = 18; break;
@@ -1307,7 +1308,7 @@ index a03b78f..25e886f 100644
      default: throw std::invalid_argument("unsupported native MMVQ GGML type");
      }
 diff --git a/engine/src/quant/dequant.cpp b/engine/src/quant/dequant.cpp
-index c153a4c..fe5b2b4 100644
+index c153a4c2f..fe5b2b416 100644
 --- a/engine/src/quant/dequant.cpp
 +++ b/engine/src/quant/dequant.cpp
 @@ -538,6 +538,78 @@ void dequant_iq1_s(const block_iq1_s* STRATA_RESTRICT x, float* STRATA_RESTRICT
@@ -1410,7 +1411,7 @@ index c153a4c..fe5b2b4 100644
      case Type::IQ4_XS: dequant_iq4_xs((const block_iq4_xs*) src, dst, n); return true;
          default: return false;
 diff --git a/engine/src/quant/dot_generic.cpp b/engine/src/quant/dot_generic.cpp
-index 6015ee0..a524e33 100644
+index 6015ee0fa..a524e3381 100644
 --- a/engine/src/quant/dot_generic.cpp
 +++ b/engine/src/quant/dot_generic.cpp
 @@ -659,6 +659,104 @@ void dot_iq1_s_q8_K_generic(int n, float* STRATA_RESTRICT s, const void* STRATA_
@@ -1527,7 +1528,7 @@ index 6015ee0..a524e33 100644
      ENTRY(IQ3_S, Q8_K, iq3_s_q8_K), ENTRY(IQ4_XS, Q8_K, iq4_xs_q8_K),
  };
 diff --git a/engine/src/quant/generic.hpp b/engine/src/quant/generic.hpp
-index 20f0f5a..86dc2af 100644
+index 20f0f5a68..86dc2af98 100644
 --- a/engine/src/quant/generic.hpp
 +++ b/engine/src/quant/generic.hpp
 @@ -23,6 +23,9 @@ STRATA_GENERIC_DOT(q5_K_q8_K);
@@ -1541,7 +1542,7 @@ index 20f0f5a..86dc2af 100644
  STRATA_GENERIC_DOT(iq2_xs_q8_K);
  STRATA_GENERIC_DOT(iq2_s_q8_K);
 diff --git a/engine/src/quant/types.cpp b/engine/src/quant/types.cpp
-index 954b9fb..025d5f1 100644
+index 954b9fb4e..025d5f1c8 100644
 --- a/engine/src/quant/types.cpp
 +++ b/engine/src/quant/types.cpp
 @@ -33,6 +33,9 @@ const TypeInfo kTable[] = {
@@ -1555,7 +1556,7 @@ index 954b9fb..025d5f1 100644
      {Type::MXFP4,   "mxfp4",   QK_MXFP4, sizeof(block_mxfp4),  kQ80,          true,  false},
      {Type::NVFP4,   "nvfp4",   QK_NVFP4, sizeof(block_nvfp4),  kQ80,          true,  false},
 diff --git a/engine/src/quant/x86/dot_avx2.cpp b/engine/src/quant/x86/dot_avx2.cpp
-index ae32b27..1ca8ce8 100644
+index ae32b2772..1ca8ce875 100644
 --- a/engine/src/quant/x86/dot_avx2.cpp
 +++ b/engine/src/quant/x86/dot_avx2.cpp
 @@ -968,6 +968,18 @@ void dot_iq3_s_q8_K_mt_avx2(int n, const void* w_base, size_t row_bytes, const v
@@ -1589,7 +1590,7 @@ index ae32b27..1ca8ce8 100644
      ENTRY(IQ2_S, Q8_K, iq2_s_q8_K),
 diff --git a/terminal/serve/glm_kind.py b/terminal/serve/glm_kind.py
 new file mode 100644
-index 0000000..d499557
+index 000000000..d4995578f
 --- /dev/null
 +++ b/terminal/serve/glm_kind.py
 @@ -0,0 +1,137 @@
@@ -1732,7 +1733,7 @@ index 0000000..d499557
 +    }
 diff --git a/terminal/serve/mm3_kind.py b/terminal/serve/mm3_kind.py
 new file mode 100644
-index 0000000..b847d22
+index 000000000..b847d22d6
 --- /dev/null
 +++ b/terminal/serve/mm3_kind.py
 @@ -0,0 +1,138 @@
@@ -1875,10 +1876,10 @@ index 0000000..b847d22
 +        },
 +    }
 diff --git a/terminal/serve/server.py b/terminal/serve/server.py
-index 4275f6c..d48aa8c 100644
+index d4abd1bb7..1f3b5298c 100644
 --- a/terminal/serve/server.py
 +++ b/terminal/serve/server.py
-@@ -390,6 +390,8 @@ from serve import nemochonk_images  # noqa: E402
+@@ -394,6 +394,8 @@ from serve import nemochonk_images  # noqa: E402
  from serve import muse_kind  # noqa: E402
  from serve import muse_dialect  # noqa: E402
  from serve import dsv41_kind  # noqa: E402
@@ -1887,7 +1888,7 @@ index 4275f6c..d48aa8c 100644
  from serve import dsml  # noqa: E402
  from serve import ds_pictures  # noqa: E402
  from serve import qwen4_kind  # noqa: E402
-@@ -1043,11 +1045,13 @@ class StrataEngine:
+@@ -1295,11 +1297,13 @@ class StrataEngine:
          self.nemochonk_engine = nemochonk_kind.is_nemochonk_exe(exe)   # NemoChonk-Nano-95B-A7B (serve/nemochonk_kind.py): one request at a time, a memory tier, no logprobs, no logit bias, no penalties; min_p is taken
          self.muse_engine = muse or muse_kind.is_muse_exe(exe)   # Muse Glimmer 30B (serve/muse_kind.py): the arch or program name says it
          self.dsv41_engine = dsv41_kind.is_dsv41_exe(exe)        # DeepSeek-V4.1-Flash-1214 (serve/dsv41_kind.py): direct GGUF + Engram + DSpark-3 + Vision
@@ -1902,7 +1903,7 @@ index 4275f6c..d48aa8c 100644
          self.model_path = paths.get("--native") or paths.get("--model") or paths.get("--pack", "pack/full")
          self.log_path = log
          self.proc, self.pump, self.log = None, None, None
-@@ -3632,7 +3636,10 @@ class StrataEngine:
+@@ -4024,7 +4028,10 @@ class StrataEngine:
                      except (IndexError, ValueError):
                          pass
                  elif line.startswith("STAT "):             # Ling-3.2-Air: the lookahead hit rate, bytes per token, tok/s of the request (ling32_kind.parse_stat)
@@ -1914,7 +1915,7 @@ index 4275f6c..d48aa8c 100644
                  elif line.startswith("DONE"):
                      self._parse_done(line)
                      done = True
-@@ -4654,6 +4661,10 @@ def apply_ready_timeout(cfg: dict) -> None:
+@@ -5172,6 +5179,10 @@ def apply_ready_timeout(cfg: dict) -> None:
              ENGINE_READY_S = max(ENGINE_READY_S, ling32_kind.READY_WINDOW_S)     # a tiered Ling start fills its expert store before READY (1-2 minutes in Mode A, longer in B and C)
          if dsv41_kind.is_dsv41(cfg) and ENGINE_READY_S is not None and "STRATA_ENGINE_READY_S" not in os.environ:
              ENGINE_READY_S = max(ENGINE_READY_S, dsv41_kind.READY_WINDOW_S)
@@ -1925,7 +1926,7 @@ index 4275f6c..d48aa8c 100644
          return
      if isinstance(v, bool) or not isinstance(v, (int, float)) or not v > 0:
          raise ValueError(f'"engine_ready_s" must be a number of seconds above 0, not {v!r}')
-@@ -4699,7 +4710,7 @@ def mtp_retry_args(cfg: dict, exe: str | None, extra: list[str] | None = None) -
+@@ -5217,7 +5228,7 @@ def mtp_retry_args(cfg: dict, exe: str | None, extra: list[str] | None = None) -
      """The arguments to start again with when an Auto start that picked DFlash2 ends before the engine is ready: the same start with the MTP (or no drafter, when
      the MTP layer is not on this computer). None when there is nothing to retry: the person named DFlash2 themselves (that start fails with its reason, as it
      should), the choice was not DFlash2, or the MTP arguments are the same. Builds the arguments without any line or note (engine_args announce=False)."""
@@ -1934,7 +1935,7 @@ index 4275f6c..d48aa8c 100644
          return None
      if drafting.normalize(cfg.get("drafting")) != "auto" or "args" not in cfg or drafting.q4_lite_draft_mode(cfg) == "dflash2":
          return None
-@@ -4717,7 +4728,7 @@ def nodraft_retry_args(cfg: dict, exe: str | None, extra: list[str] | None = Non
+@@ -5235,7 +5246,7 @@ def nodraft_retry_args(cfg: dict, exe: str | None, extra: list[str] | None = Non
      """The arguments to start again with when an Auto start ends before the engine is ready because a card ran out of memory: the same start with no drafter
      (the draft layer and DFlash2's buffers are the biggest optional part on a card that is short), never the MTP in place of DFlash2.  None when the drafting
      was not Auto (the person named a drafter: that start fails with the engine's reason), when the first start has no drafter anyway, or when nothing differs."""
@@ -1943,7 +1944,7 @@ index 4275f6c..d48aa8c 100644
          return None
      if drafting.normalize(cfg.get("drafting")) != "auto" or "args" not in cfg or drafting.q4_lite_draft_mode(cfg) == "dflash2":
          return None
-@@ -4763,6 +4774,10 @@ def engine_args(cfg: dict, exe: str | None = None, *, announce: bool = True) ->
+@@ -5286,6 +5297,10 @@ def engine_args(cfg: dict, exe: str | None = None, *, announce: bool = True) ->
          return inkling_kind.engine_args(cfg, exe, announce=announce)
      if ling32_kind.is_ling32(cfg):               # the Ling-3.2-Air engine takes its own flags (serve/ling32_kind.py)
          return ling32_kind.engine_args(cfg, exe, announce=announce)
@@ -1954,7 +1955,7 @@ index 4275f6c..d48aa8c 100644
      if nemochonk_kind.is_nemochonk(cfg):         # the NemoChonk-Nano-95B-A7B engine takes its own flags (serve/nemochonk_kind.py)
          return nemochonk_kind.engine_args(cfg, exe, announce=announce)
      if muse_kind.is_muse(cfg):                   # the Muse Glimmer engine takes its own flags (serve/muse_kind.py)
-@@ -5163,7 +5178,7 @@ def pre26_metal_defaults(env: dict, cfg: dict, *, platform_name: str | None = No
+@@ -5745,7 +5760,7 @@ def pre26_metal_defaults(env: dict, cfg: dict, *, platform_name: str | None = No
      supports_metal4(), Hy4 compiles with a fallback) and are left alone.  Says why, once per process and macOS version.  Returns the names added."""
      if (platform_name or sys.platform) != "darwin" or cfg.get("backend") != "metal":
          return []
@@ -1963,7 +1964,7 @@ index 4275f6c..d48aa8c 100644
          return []
      from strata_control import mac_fit
      ver = mac_fit.macos_version() if version is None else version
-@@ -5498,6 +5513,8 @@ def refuse_for_split(engine, req: dict) -> None:
+@@ -6108,6 +6123,8 @@ def refuse_for_split(engine, req: dict) -> None:
      nemochonk_kind.refuse(engine, req)
      muse_kind.refuse(engine, req)
      dsv41_kind.refuse(engine, req)
@@ -1972,7 +1973,7 @@ index 4275f6c..d48aa8c 100644
      if not getattr(engine, "split_engine", False):
          return
      if top_logprobs(req) is not None:
-@@ -6910,6 +6927,10 @@ class Service:
+@@ -7905,6 +7922,10 @@ class Service:
                    **dict(getattr(self.engine, "info", {}) or {})}
          if getattr(self.engine, "ling32_engine", False) is True:     # Ling-3.2-Air: the memory tier, experts per tier, the lookahead hit rate, tok/s (serve/ling32_kind.py)
              engine["ling32"] = ling32_kind.stats_view(getattr(self.engine, "info", None), getattr(self.engine, "last", None), getattr(self.engine, "stat", None), self.totals, args=(getattr(self.engine, "spawn", None) or (None, []))[1])
@@ -1983,7 +1984,7 @@ index 4275f6c..d48aa8c 100644
          if getattr(self.engine, "nemochonk_engine", False) is True:   # NemoChonk-Nano-95B-A7B: the memory tier, experts per tier, tok/s (serve/nemochonk_kind.py)
              engine["nemochonk"] = nemochonk_kind.stats_view(getattr(self.engine, "info", None), getattr(self.engine, "last", None), getattr(self.engine, "stat", None), self.totals)
          if getattr(self.vision, "cpu_note", None):         # the card had no room for the picture reader: the Terminal says so in its summary
-@@ -7011,6 +7032,10 @@ class Service:
+@@ -8010,6 +8031,10 @@ class Service:
              "last_timings": last_t,
              **({"ling32": ling32_kind.stats_view(getattr(self.engine, "info", None), getattr(self.engine, "last", None), getattr(self.engine, "stat", None), self.totals, args=(getattr(self.engine, "spawn", None) or (None, []))[1])}
                 if getattr(self.engine, "ling32_engine", False) is True else {}),
@@ -1994,7 +1995,7 @@ index 4275f6c..d48aa8c 100644
              **({"nemochonk": nemochonk_kind.stats_view(getattr(self.engine, "info", None), getattr(self.engine, "last", None), getattr(self.engine, "stat", None), self.totals)}
                 if getattr(self.engine, "nemochonk_engine", False) is True else {}),
              "vram": dict((getattr(self.engine, "info", {}) or {}).get("vram") or {},
-@@ -8620,6 +8645,10 @@ class Service:
+@@ -9788,6 +9813,10 @@ class Service:
                                  **({"replica": st["replica"]} if "replica" in st else {})})
                              if getattr(self.engine, "ling32_engine", False) is True:       # Ling-3.2-Air: the memory tier's numbers of this request (serve/ling32_kind.py stats_view)
                                  record["ling32"] = ling32_kind.stats_view(getattr(self.engine, "info", None), last, getattr(self.engine, "stat", None))["last_request"]
@@ -2005,7 +2006,7 @@ index 4275f6c..d48aa8c 100644
                              if getattr(self.engine, "nemochonk_engine", False) is True:     # NemoChonk-Nano-95B-A7B: the same, serve/nemochonk_kind.py stats_view
                                  record["nemochonk"] = nemochonk_kind.stats_view(getattr(self.engine, "info", None), last, getattr(self.engine, "stat", None))["last_request"]
                              self.history.append(record)
-@@ -11639,6 +11668,10 @@ def _autocorrect_shape_config(cfg: dict) -> None:
+@@ -13046,6 +13075,10 @@ def _autocorrect_shape_config(cfg: dict) -> None:
          cfg["arch"] = muse_kind.ARCH
      if not cfg.get("arch") and dsv41_kind.is_dsv41(cfg):
          cfg["arch"] = dsv41_kind.ARCH
@@ -2016,7 +2017,7 @@ index 4275f6c..d48aa8c 100644
      args = cfg.get("args")
      if not isinstance(args, list):
          return
-@@ -11700,7 +11733,11 @@ def _ensure_shape_tokenizer(cfg: dict, tpath: Path) -> bool:
+@@ -13107,7 +13140,11 @@ def _ensure_shape_tokenizer(cfg: dict, tpath: Path) -> bool:
      is_nemo = nemochonk_kind.is_nemochonk(cfg)           # NemoChonk-Nano-95B-A7B (tools/nemochonk_tokenizer.py): the pack's tokenizer/ folder next to the model
      is_muse = muse_kind.is_muse(cfg)                     # Muse Glimmer 30B: the GGUF's own metadata, written by `strata-muse --export-tokenizer`
      is_dsv41 = dsv41_kind.is_dsv41(cfg)                  # DeepSeek-V4.1-Flash-1214: GGUF metadata (strata_tokenizer.extract_dir) or sibling HF tokenizer.json
@@ -2029,7 +2030,7 @@ index 4275f6c..d48aa8c 100644
          if model_raw and hy4_kind.is_hy4_model_path(model_raw):
              is_hy4 = True
          elif model_raw and ling32_kind.is_ling32_model_path(model_raw):
-@@ -11751,6 +11788,23 @@ def _ensure_shape_tokenizer(cfg: dict, tpath: Path) -> bool:
+@@ -13158,6 +13195,23 @@ def _ensure_shape_tokenizer(cfg: dict, tpath: Path) -> bool:
          except Exception:                               # noqa: BLE001
              pass
          return False
@@ -2053,7 +2054,7 @@ index 4275f6c..d48aa8c 100644
      # 0. Muse Glimmer: the GGUF carries the whole tokenizer; the engine writes the serve directory itself (ship/serve format)
      if is_muse and model_path is not None and model_path.is_file():
          try:
-@@ -12022,7 +12076,7 @@ def _main(argv=None, *, lifecycle_event=None, interrupt_exit_code: int = 0) -> i
+@@ -13429,7 +13483,7 @@ def _main(argv=None, *, lifecycle_event=None, interrupt_exit_code: int = 0) -> i
              config_bytes = Path(a.config).read_bytes()
              cfg = parse_config_text(config_bytes.decode("utf-8-sig"), a.config)
      split_joined_args(cfg)
@@ -2063,10 +2064,10 @@ index 4275f6c..d48aa8c 100644
      attestation_key = os.environ.pop("STRATA_OWNER_ATTEST_KEY", None)
      launch_attestation = None
 diff --git a/terminal/strata_cli/launch/cmd.py b/terminal/strata_cli/launch/cmd.py
-index 7f03c10..9fe150e 100644
+index c8447dde4..ea6ce270f 100644
 --- a/terminal/strata_cli/launch/cmd.py
 +++ b/terminal/strata_cli/launch/cmd.py
-@@ -1065,6 +1065,155 @@ def setup_config_keys(wanted: str | None = None) -> list[tuple[str, Path, str]]:
+@@ -1137,6 +1137,155 @@ def setup_config_keys(wanted: str | None = None) -> list[tuple[str, Path, str]]:
      return found
  
  
@@ -2222,7 +2223,7 @@ index 7f03c10..9fe150e 100644
  def run_launch(a: argparse.Namespace) -> int:
      from strata_cli.launch import store
      from strata_cli.launch.catalog import Catalog, CatalogUnavailable
-@@ -1206,6 +1355,9 @@ def run_launch(a: argparse.Namespace) -> int:
+@@ -1279,6 +1428,9 @@ def run_launch(a: argparse.Namespace) -> int:
              runner.check_own_files()                         # the person's own files: a wrong path is said now, and the files name the model
          except LaunchError as e:
              return fail(f"{e.text}" + (f" {e.next}" if e.next else ""), e.code)
@@ -2230,10 +2231,10 @@ index 7f03c10..9fe150e 100644
 +        if _beside is not None:
 +            return _beside
          s, notes = apply_defaults(s, catalog)
-         notes = [*notices, *notes]                           # what the flags themselves said (a --pool-cores list that could not be read, a key beside --no-api-key)
-         held = [n for n in notes if n.after_write]           # "A new API key was made": said when the run config holding it has been written, never in the plan or before a refusal
+         # #11387: also refuse --effort medium when default_settings resolved the family to Qwen4.
+         if getattr(s, "effort", None) == "medium" and str(s.family or "").lower() in ("qwen4-35b-a3b", "qwen4"):
 diff --git a/terminal/strata_control/custom_models.py b/terminal/strata_control/custom_models.py
-index ece45e3..31154ed 100644
+index ece45e3f4..31154eddf 100644
 --- a/terminal/strata_control/custom_models.py
 +++ b/terminal/strata_control/custom_models.py
 @@ -21,11 +21,13 @@ MAX_SLUG = 40
@@ -2253,13 +2254,13 @@ index ece45e3..31154ed 100644
  SUPPORTED_FAMILIES = frozenset(FAMILY_TAGS)
  _CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f  ‪-‮⁦-⁩]")
 diff --git a/terminal/strata_control/models.py b/terminal/strata_control/models.py
-index 86afd79..4e11eec 100644
+index 22cc5e13f..1f887d335 100644
 --- a/terminal/strata_control/models.py
 +++ b/terminal/strata_control/models.py
-@@ -1347,6 +1347,37 @@ def plan_import(raw_path: str) -> dict:
-         elif candidate is not None:
+@@ -1504,6 +1504,37 @@ def plan_import(raw_path: str) -> dict:
              candidate["launch_only"] = True
-             messages.append(f'Hy4.1-Flash GGUF ({candidate["model"]}) ready: strata launch --family hy4-flash --model-path "{shards[0]}"')
+             engram_flag = f' --engram "{candidate["engram_path"]}"' if candidate.get("engram_path") else ""
+             messages.append(f'Hy4.1-Flash GGUF ({candidate["model"]}) ready: strata launch --family hy4-flash --model-path "{shards[0]}"{engram_flag}')
 +    if candidate is None and metadata is not None and metadata["architecture"] in ("glm5-next", "minimax-m3"):
 +        # UnslothPlus hybrid: Project Maya families, served by the Maya shape engines (serve/glm_kind.py,
 +        # serve/mm3_kind.py). The architecture is the qualification; the expert types are whatever the
@@ -2295,7 +2296,7 @@ index 86afd79..4e11eec 100644
          candidate = _qwen4_published_gguf(shards, observed_tensor_count, observed_payload, observed_experts)
          if candidate is None:
 diff --git a/terminal/strata_control/shape_engine.py b/terminal/strata_control/shape_engine.py
-index 9bc020d..a459a68 100644
+index e2f3de8f0..7f1d702a3 100644
 --- a/terminal/strata_control/shape_engine.py
 +++ b/terminal/strata_control/shape_engine.py
 @@ -157,7 +157,18 @@ NEMOCHONK_SHAPE = "nemochonk"
@@ -2352,7 +2353,7 @@ index 9bc020d..a459a68 100644
  NEEDS_NEWER = ("{model} needs a newer engine than the one installed. Run `strata update` (or Download / repair in the app) to fetch the engine for it; "
                 "the Strata engine and your other models are not changed.")
  
-@@ -301,6 +330,15 @@ def _test_start(exe: Path, timeout: float = 120.0, shape: str | None = None) ->
+@@ -314,6 +343,15 @@ def _test_start(exe: Path, timeout: float = 120.0, shape: str | None = None) ->
      except (OSError, subprocess.SubprocessError) as exc:
          return False, f"it could not be started ({exc})"
      first = ((done.stdout or "").strip().splitlines() or [""])[0]
@@ -2366,16 +2367,16 @@ index 9bc020d..a459a68 100644
 +            return True, (lines[0] or want)[:160]
 +        return False, NO_SHAPE_ANSWER
      if done.returncode != 0 or not first.startswith("strata"):
-         tail = ((done.stderr or "").strip().splitlines() or [first or f"exit {done.returncode}"])[-1]
-         return False, tail[:160]
+         sig = updater.crash_signal_words(done.returncode)
+         if sig:
 diff --git a/terminal/tools/gguf_reader.py b/terminal/tools/gguf_reader.py
-index 106bf44..f167b5d 100644
+index f9d9d5804..aa7f61407 100644
 --- a/terminal/tools/gguf_reader.py
 +++ b/terminal/tools/gguf_reader.py
 @@ -31,6 +31,8 @@ GGML_TYPES: dict[int, str] = {
      28: "F64", 29: "IQ1_M", 30: "BF16", 31: "Q4_0_4_4", 32: "Q4_0_4_8", 33: "Q4_0_8_8",
      34: "TQ1_0", 35: "TQ2_0", 36: "IQ4_NL_4_4", 37: "IQ4_NL_4_8", 38: "IQ4_NL_8_8",
-     39: "MXFP4", 40: "NVFP4", 41: "Q4_0_8_8", 42: "Q2_0", 43: "F8_E4M3",
+     39: "MXFP4", 40: "NVFP4", 41: "Q1_0", 42: "Q2_0", 43: "F8_E4M3",
 +    # Fork-local IQ1_S variants with narrower grids (UnslothPlus hybrid; ids as in the fork that wrote them)
 +    64: "IQ1_XS", 65: "IQ1_XXS", 66: "IQ1_XXXS",
      # Agention's llama.cpp fork (agentionai/llama.cpp): the APR trellis expert types (128-value blocks)
@@ -2385,13 +2386,13 @@ index 106bf44..f167b5d 100644
      "Q6_K": (256, 210), "Q8_K": (256, 292),
      "IQ2_XXS": (256, 66), "IQ2_XS": (256, 74), "IQ3_XXS": (256, 98), "IQ1_S": (256, 50),
      "IQ4_NL": (32, 18), "IQ3_S": (256, 110), "IQ2_S": (256, 82), "IQ4_XS": (256, 136),
--    "IQ1_M": (256, 56), "Q2_0": (64, 18), "MXFP4": (32, 17), "NVFP4": (64, 36),
-+    "IQ1_M": (256, 56), "IQ1_XS": (256, 46), "IQ1_XXS": (256, 42), "IQ1_XXXS": (256, 38), "Q2_0": (64, 18), "MXFP4": (32, 17), "NVFP4": (64, 36),
+-    "IQ1_M": (256, 56), "Q1_0": (128, 18), "Q2_0": (64, 18), "MXFP4": (32, 17), "NVFP4": (64, 36),
++    "IQ1_M": (256, 56), "IQ1_XS": (256, 46), "IQ1_XXS": (256, 42), "IQ1_XXXS": (256, 38), "Q1_0": (128, 18), "Q2_0": (64, 18), "MXFP4": (32, 17), "NVFP4": (64, 36),
      # fp16 scale + trellis stream (32 steps x 8 / 6 / 7 bits); PTQ1_0: 26 B of trits + fp16 scale
      "TQ2_T": (128, 34), "TQK6": (128, 26), "TQK7": (128, 30), "PTQ1_0": (128, 28),
      # TQP5/6/7: fp16 scale + 8*K bytes of a 64-step x K-bit circular stream (K = 5/6/7)
 diff --git a/terminal/tools/strata_gguf_core.py b/terminal/tools/strata_gguf_core.py
-index d79c2a3..5f98e2a 100644
+index d79c2a304..5f98e2a60 100644
 --- a/terminal/tools/strata_gguf_core.py
 +++ b/terminal/tools/strata_gguf_core.py
 @@ -54,6 +54,10 @@ class GGMLQuantizationType(IntEnum):

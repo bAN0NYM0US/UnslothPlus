@@ -10,7 +10,7 @@ upstream so merges stay clean.
 
 ## What differs from upstream
 
-- **Strata engine updated**: `Strata.version` 0.2.28 → 0.2.44 in
+- **Strata engine updated**: `Strata.version` 0.2.28 → 0.2.46 in
   `studio/backend/core/inference/engine_strata.py` (installer hash re-pinned;
   `UNSLOTHPLUS_STRATA_FEED` env override for a local feed file).
 - **Managed Maya engine**: `engine_maya.py` rewritten — Maya is no longer

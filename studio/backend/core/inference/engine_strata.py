@@ -432,7 +432,7 @@ FULL_INSTALL_REQUIRED = (
 class Strata(ServerEngine):
     id = "strata"
     name = "Strata"
-    version = "0.2.44"  # UnslothPlus: updated Strata (was 0.2.28)
+    version = "0.2.46"  # UnslothPlus: updated Strata (was 0.2.28)
     systems = ("Linux", "Darwin")  # UnslothPlus: Linux/macOS only
     formats = ("gguf",)
     gpu_platforms = ("cuda", "rocm")

@@ -2,7 +2,7 @@
 # The monitor compares these against Niko1221/Strata, mw00/project-maya and
 # freriadoc/Avalon HEADs; when any moves, it rebuilds the engines and updates
 # this file (+ the Strata patch) and bumps the Y component in version.txt.
-STRATA_SHA=464a7bde8c67caf98a65a971fa8bc9856720941c
-STRATA_RELEASE=v0.2.44
-MAYA_SHA=db0d0a23bd89298e04249e95fef00c9a44aa09bc
+STRATA_SHA=60ae5d102c20aa51bde0eeb77ab4cb21d935973b
+STRATA_RELEASE=v0.2.46
+MAYA_SHA=580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8
 AVALON_SHA=1f5093d9fc726aa5005a9d45aceed878fd835552
