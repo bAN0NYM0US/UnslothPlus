@@ -66,41 +66,25 @@ a { color: var(--teal-dark); }
     var(--glass-shadow);
 }
 
-/* The Liquid Glass "+" */
+/* The "+" is part of the word Unsloth — a plain glyph, no badge/surround.
+   Liquid Glass is suggested with a clipped teal gradient, a moving sheen
+   band in the gradient itself, and a soft teal glow (drop-shadow). */
 .logo-plus {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 0.08em;
-  padding: 0 0.16em;
-  border-radius: 0.34em;
-  color: #fff;
   font-weight: 800;
-  overflow: hidden;
-  background: linear-gradient(135deg, rgb(87 217 180 / 0.92), rgb(23 184 139 / 0.88) 45%, rgb(14 107 82 / 0.92));
-  -webkit-backdrop-filter: blur(6px) saturate(1.8);
-  backdrop-filter: blur(6px) saturate(1.8);
-  border: 1px solid rgb(255 255 255 / 0.55);
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.75),
-    inset 0 -2px 4px rgb(6 60 42 / 0.35),
-    0 4px 16px rgb(23 184 139 / 0.45);
-  text-shadow: 0 1px 2px rgb(6 60 42 / 0.45);
+  background: linear-gradient(115deg, #5ee3bb 0%, #17b88b 38%, #eafff8 50%, #17b88b 62%, #0e6b52 100%);
+  background-size: 220% 100%;
+  background-position: 110% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgb(23 184 139 / 0.45));
+  animation: plus-sheen 3.8s ease-in-out infinite;
 }
-.logo-plus::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.65) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: sheen 3.6s ease-in-out infinite;
+@keyframes plus-sheen {
+  0%, 55% { background-position: 110% 0; }
+  85%, 100% { background-position: -20% 0; }
 }
-@keyframes sheen {
-  0%, 55% { transform: translateX(-120%); }
-  85%, 100% { transform: translateX(120%); }
-}
-.hero-plus { font-size: 0.72em; vertical-align: baseline; }
+.hero-plus { font-size: 1em; }
 
 /* ---- nav ---- */
 .nav {
