@@ -6,6 +6,8 @@ from __future__ import annotations
 import functools
 import os
 import re
+import shutil
+import subprocess
 import sys
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -1414,6 +1416,74 @@ def offload_flags(
 H3_VAE_TILE_OVERLAP = "0.25"
 
 
+_GFX_ARCH_CACHE: Optional[str] = None
+_GFX_ARCH_RE = re.compile(r"\bgfx[0-9a-f]+\b")
+
+
+def gfx_arch() -> Optional[str]:
+    """Best-effort AMD GCN/RDNA arch string (e.g. ``gfx1030``), cached.
+
+    Env override ``UNSLOTH_GFX_ARCH`` wins (tests/CI); otherwise rocminfo.
+    """
+    global _GFX_ARCH_CACHE
+    if _GFX_ARCH_CACHE is not None:
+        return _GFX_ARCH_CACHE or None
+    override = (os.environ.get("UNSLOTH_GFX_ARCH") or "").strip().lower()
+    if override:
+        _GFX_ARCH_CACHE = override
+        return override
+    found: Optional[str] = None
+    rocminfo = shutil.which("rocminfo") or "/opt/rocm/bin/rocminfo"
+    try:
+        proc = subprocess.run(
+            [rocminfo], capture_output=True, text=True, timeout=10, check=False,
+        )
+        match = _GFX_ARCH_RE.search(proc.stdout or "")
+        if match:
+            found = match.group(0)
+    except Exception:  # noqa: BLE001 -- arch is advisory only
+        found = None
+    _GFX_ARCH_CACHE = found or ""
+    return found
+
+
+def is_rdna2_arch(arch: Optional[str] = None) -> bool:
+    arch = (arch if arch is not None else gfx_arch()) or ""
+    return arch.startswith("gfx103")
+
+
+def is_minimax_h3_model(path: Optional[str]) -> bool:
+    name = (path or "").lower()
+    return "minimax_h3" in name or "minimax-h3" in name
+
+
+def h3_rdna2_vulkan_safety(flags: Sequence[str], *, is_video: bool) -> list[str]:
+    """UnslothPlus: RDNA2/Vulkan corrupts H3 flash-attention (and video VAE decode).
+
+    Strip flash-attention requests (upstream auto-probe picks the corrupt generic
+    kernel on RDNA2 — it measures speed only) and, for video, keep the VAE on CPU.
+    Pure function over the flag list so managed and user flags are both covered.
+    """
+    out: list[str] = []
+    items = list(flags)
+    i = 0
+    while i < len(items):
+        tok = items[i]
+        if tok == "--diffusion-fa":
+            i += 1
+            continue
+        if tok == "--attn-type" and i + 1 < len(items):
+            value = items[i + 1]
+            out += [tok, value.replace("flash", "off") if "flash" in value else value]
+            i += 2
+            continue
+        out.append(tok)
+        i += 1
+    if is_video and "--vae-on-cpu" not in out and not any("vae=cpu" in f for f in out):
+        out.append("--vae-on-cpu")
+    return out
+
+
 def with_h3_vae_tile_overlap(flags: "tuple[str, ...] | list[str]") -> tuple[str, ...]:
     flags = tuple(flags)
     if "--vae-tiling" not in flags or "--vae-tile-overlap" in flags:
@@ -1911,7 +1981,16 @@ def build_sd_cpp_server_command(
         native_speed_flags(native_speed, backend_args, accelerator, binary, metal_vae_conv_direct),
         offload,
     )
-    cmd += with_module_flash_attn([*offload, *speed], binary)
+    managed = with_module_flash_attn([*offload, *speed], binary)
+    # UnslothPlus: RDNA2/Vulkan corrupts H3 flash-attention (and video VAE decode);
+    # the auto-probe only measures speed, so strip FA here for H3 on RDNA2/Vulkan.
+    if (
+        is_minimax_h3_model(files.diffusion_model)
+        and accelerator == "vulkan"
+        and is_rdna2_arch()
+    ):
+        managed = h3_rdna2_vulkan_safety(managed, is_video=files.audio_vae is not None)
+    cmd += managed
     cmd += placement
     cmd += mmap_flags(binary, extra_args, offload)
     if verbose:

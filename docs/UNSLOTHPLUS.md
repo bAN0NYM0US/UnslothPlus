@@ -31,6 +31,16 @@ upstream so merges stay clean.
   experts in a GPU cache grown from free VRAM plus a RAM tier, with hosted-MoE
   CPU/GPU overlap and MTP speculation; it is built per-backend (ROCm/HIP here,
   Metal on macOS later). This repo only routes to it.
+- **Creation engine (image/video) RDNA2 hardening**: MiniMax-H3 on RDNA2/Vulkan
+  corrupts via ggml flash-attention (auto-probe is speed-only) and video VAE decode.
+  For H3 models on Vulkan+RDNA2 (gfx103x) the backend now strips flash-attention
+  requests and keeps the video VAE on CPU (`h3_rdna2_vulkan_safety`), in both the
+  sd-cli and sd-server command builders; a post-generation mean/std black-frame
+  check (`frame_health.py`) retries once with the same seed and safer flags when an
+  output comes out black (also catches rare HIP blacks). sd.cpp pin refreshed to
+  `master-982-0518b34-ufd67052`. Benchmarks: `benchmarks/minimax-h3-results.md`
+  in the project tree (image: encoder-on-CPU + offload fastest; video: ship
+  Q4_K_M protected quant on HIP — Q5_K_M corrupts stochastically on RDNA2).
 - **Fork-local IQ1 types (64/65/66)**: the IQ1_M test pack's experts use
   IQ1_XS/IQ1_XXS (and the fork also defines IQ1_XXXS). Support lives in the Strata
   patch `.unslothplus/patches/strata-unslothplus.patch` (quant table, CPU/GPU

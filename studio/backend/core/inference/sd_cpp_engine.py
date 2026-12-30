@@ -45,7 +45,13 @@ from core.inference.sd_cpp_args import (
     speed_flags_without,
     with_module_flash_attn,
     sd_cli_output_paths,
+    # UnslothPlus: RDNA2/Vulkan H3 safety + black-frame retry helpers.
+    h3_rdna2_vulkan_safety,
+    is_minimax_h3_model,
+    is_rdna2_arch,
+    sd_cpp_supports_flag,
 )
+from core.inference.frame_health import output_is_blank
 from core.inference.sd_cpp_log import EngineLog
 from loggers import get_logger
 
@@ -688,6 +694,12 @@ class SdCppEngine:
         )
         # Module-form --diffusion-fa applies to managed flags only; a user's own extra args pass through as given.
         merged_extra = with_module_flash_attn(speed, binary) + list(extra_args or [])
+        # UnslothPlus: on RDNA2/Vulkan, H3 flash-attention corrupts the latent
+        # (upstream auto-probe is speed-only). Strip FA requests for H3 there.
+        _is_h3 = is_minimax_h3_model(files.diffusion_model)
+        if _is_h3 and binary_accelerator(binary) == "vulkan" and is_rdna2_arch():
+            offload = h3_rdna2_vulkan_safety(offload, is_video=False)
+            merged_extra = h3_rdna2_vulkan_safety(merged_extra, is_video=False)
         cmd = build_sd_cpp_command(
             binary,
             files,
@@ -702,7 +714,7 @@ class SdCppEngine:
         expected = output_path
         if params.qwen_image_layers is not None:
             expected = sd_cli_output_paths(str(output_path), int(params.qwen_image_layers) + 1)[0]
-        return self._run(
+        result = self._run(
             cmd,
             expected,
             timeout = timeout,
@@ -710,6 +722,28 @@ class SdCppEngine:
             on_log = on_log,
             cancel_event = cancel_event,
         )
+        # UnslothPlus: H3 intermittently renders pure black on RDNA2 (also rarely
+        # on HIP) while exiting 0. Detect and retry once, same seed, FA off.
+        if _is_h3 and os.environ.get("UNSLOTH_SD_CPP_DISABLE_BLACK_RETRY") != "1":
+            try:
+                blank = output_is_blank(result, video=False)
+            except Exception:  # noqa: BLE001 -- health check must never fail a good run
+                blank = None
+            if blank:
+                logger.warning("sd_cpp: H3 image output is blank; retrying once with diffusion attention off")
+                Path(expected).unlink(missing_ok=True)
+                retry_cmd = list(cmd)
+                if sd_cpp_supports_flag(binary, "--attn-type"):
+                    retry_cmd += ["--attn-type", "diffusion=off"]
+                result = self._run(
+                    retry_cmd,
+                    expected,
+                    timeout = timeout,
+                    env = env,
+                    on_log = on_log,
+                    cancel_event = cancel_event,
+                )
+        return result
 
     def upscale(
         self,
@@ -755,8 +789,16 @@ class SdCppEngine:
         cancel_event: Optional[threading.Event] = None,
         build_command: Optional[Callable[..., list[str]]] = None,
     ) -> Path:
+        binary = self._require_binary()
+        # UnslothPlus: RDNA2/Vulkan corrupts H3 flash-attention AND video VAE
+        # decode; strip FA requests and keep the VAE on CPU for H3 video there.
+        _is_h3 = is_minimax_h3_model(files.diffusion_model)
+        if _is_h3 and binary_accelerator(binary) == "vulkan" and is_rdna2_arch():
+            offload = h3_rdna2_vulkan_safety(list(offload or []), is_video=True)
+            if extra_args:
+                extra_args = h3_rdna2_vulkan_safety(list(extra_args), is_video=True)
         cmd = (build_command or build_sd_cpp_video_command)(
-            self._require_binary(),
+            binary,
             files,
             params,
             output_path = str(self._prepare_out(output_path)),
@@ -765,7 +807,7 @@ class SdCppEngine:
             verbose = verbose,
             extra_args = extra_args,
         )
-        return self._run(
+        result = self._run(
             cmd,
             output_path,
             timeout = timeout,
@@ -773,6 +815,27 @@ class SdCppEngine:
             on_log = on_log,
             cancel_event = cancel_event,
         )
+        # UnslothPlus: one same-seed retry when the H3 video comes out black.
+        if _is_h3 and os.environ.get("UNSLOTH_SD_CPP_DISABLE_BLACK_RETRY") != "1":
+            try:
+                blank = output_is_blank(result, video=True)
+            except Exception:  # noqa: BLE001 -- health check must never fail a good run
+                blank = None
+            if blank:
+                logger.warning("sd_cpp: H3 video output is blank; retrying once with VAE on CPU, diffusion attention off")
+                Path(output_path).unlink(missing_ok=True)
+                retry_cmd = list(cmd) + ["--backend", "vae=cpu"]
+                if sd_cpp_supports_flag(binary, "--attn-type"):
+                    retry_cmd += ["--attn-type", "diffusion=off"]
+                result = self._run(
+                    retry_cmd,
+                    output_path,
+                    timeout = timeout,
+                    env = env,
+                    on_log = on_log,
+                    cancel_event = cancel_event,
+                )
+        return result
 
     def _require_binary(self) -> str:
         if not self.is_available():
