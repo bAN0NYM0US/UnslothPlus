@@ -34,7 +34,7 @@ jobs:
       maya_sha: ${{ steps.check.outputs.maya_sha }}
       avalon_sha: ${{ steps.check.outputs.avalon_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: unslothplus
       - id: check
@@ -76,26 +76,26 @@ jobs:
           GHVER=$(curl -s https://api.github.com/repos/cli/cli/releases/latest | jq -r .tag_name | tr -d v)
           curl -sL -o /tmp/gh.tar.gz "https://github.com/cli/cli/releases/download/v${GHVER}/gh_${GHVER}_linux_amd64.tar.gz"
           tar -xzf /tmp/gh.tar.gz -C /tmp && install -m755 "/tmp/gh_${GHVER}_linux_amd64/bin/gh" /usr/local/bin/gh
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: unslothplus
           path: fork
           fetch-depth: 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Niko1221/Strata
           ref: ${{ env.STRATA_SHA }}
           path: strata
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: mw00/project-maya
           ref: ${{ env.MAYA_SHA }}
           path: maya
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: freriadoc/Avalon
           ref: ${{ env.AVALON_SHA }}
