@@ -2259,7 +2259,7 @@ function VideoGenerator({
         const { settings } = await readVideoSettings(file);
         if (!settings) {
           toast.error("No settings found in this video", {
-            description: "Clips made in Unsloth or ComfyUI keep theirs, unless another app has saved them again.",
+            description: "Clips made in Unsloth+ or ComfyUI keep theirs, unless another app has saved them again.",
           });
           return;
         }

@@ -73,17 +73,17 @@ function openArtifactInBrowser(artifact: ChatArtifact, view: FileViewMode): void
   });
 }
 
-/** The compiled page for a React component; the same page the Unsloth Browser runs. */
+/** The compiled page for a React component; the same page the Unsloth+ Browser runs. */
 function reactPage(code: string, lang: ReactFenceLang, title: string): () => Promise<string> {
   return async () => {
     const prepared = await prepareReactPreview({ source: code, lang, title });
     noteNodeAvailability(prepared);
     if (prepared.status === "ready") return prepared.html;
     if (prepared.status === "compile-error") {
-      throw new PageOpenError("This component didn't compile. Open it in the Unsloth Browser to see why.");
+      throw new PageOpenError("This component didn't compile. Open it in the Unsloth+ Browser to see why.");
     }
     if (needsNode(prepared.reason)) {
-      throw new PageOpenError("React previews need Node.js. Install it, then re-run Unsloth setup.");
+      throw new PageOpenError("React previews need Node.js. Install it, then re-run Unsloth+ setup.");
     }
     throw new PageOpenError("Couldn't prepare this preview.");
   };
@@ -305,7 +305,7 @@ export function ArtifactCard({
             >
               <DropdownMenuItem onSelect={() => open("preview")}>
                 <MenuGlyph icon={InternetIcon} />
-                Unsloth Browser
+                Unsloth+ Browser
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={openDefault}>
                 <MenuGlyph icon={LinkSquare02Icon} />

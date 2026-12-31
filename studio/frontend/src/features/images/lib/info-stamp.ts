@@ -11,7 +11,7 @@ export interface StampSource extends ConnectionRun {
   created_at: number;
 }
 
-const BRAND = "Unsloth";
+const BRAND = "Unsloth+";
 const PATH_SEP = /[\\/]/;
 const GGUF_SUFFIX = /(\.gguf|-gguf)$/i;
 const FONT_FAMILY =

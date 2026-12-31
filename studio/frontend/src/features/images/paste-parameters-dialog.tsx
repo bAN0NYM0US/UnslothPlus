@@ -16,7 +16,7 @@ import { isModEnter } from "@/features/settings/lib/keyboard-shortcuts";
 const EXAMPLE =
   "a sloth hiking, <lora:sloth-style:0.8>\nNegative prompt: blurry\nSteps: 28, Sampler: DPM++ 2M, Schedule type: Karras, CFG scale: 6, Seed: 12345, Size: 832x1216";
 
-/** Paste generation parameters: AUTOMATIC1111 / Forge / Civitai text (or an Unsloth recipe). */
+/** Paste generation parameters: AUTOMATIC1111 / Forge / Civitai text (or an Unsloth+ recipe). */
 export function PasteParametersDialog({
   open,
   onOpenChange,

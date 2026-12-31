@@ -150,7 +150,7 @@ export interface MemorySegment {
 export function memorySegments(
   share: MemoryShare,
   breakdown: ModelBreakdown | null,
-  /** False on VRAM: the rest may be Unsloth's KV cache or training. */
+  /** False on VRAM: the rest may be Unsloth+'s KV cache or training. */
   restIsOtherApps = true,
 ): MemorySegment[] {
   const parts = breakdown && breakdown.models.length > 0
@@ -225,7 +225,7 @@ export function poolSplit(input: PoolSplitInput): PoolSplit {
     showShare || ramBreakdown
       ? memoryShare(input.ramUsedGb, input.ramTotalGb, unslothRamGb)
       : null;
-  // Unsized or unknown-pool models would read as 0 GiB of Unsloth VRAM.
+  // Unsized or unknown-pool models would read as 0 GiB of Unsloth+ VRAM.
   const cards = input.inferenceCards;
   const unsized = input.entries.some(
     (entry) =>

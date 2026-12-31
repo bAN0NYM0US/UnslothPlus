@@ -73,7 +73,7 @@ export const nl = {
     materialLiquid3d: "Liquid Glass 3D",
     materialMacos: "macOS-systeemglas",
     materialMacosNote: "Gebruikt het doorschijnende venstermateriaal van macOS, zodat je bureaublad doorschijnt.",
-    materialNativeFailed: "Deze versie van Unsloth Desktop kan het macOS-materiaal niet gebruiken. Werk de app bij om het in te schakelen.",
+    materialNativeFailed: "Deze versie van Unsloth+ Desktop kan het macOS-materiaal niet gebruiken. Werk de app bij om het in te schakelen.",
     glassTheme: "Glasthema",
     materialStyle: "Stijl",
     materialMenus: "Glazen menu's",
@@ -86,18 +86,18 @@ export const nl = {
     lensShrink: "Verkleinen",
   },
   linkMenu: {
-    openInBrowser: "Openen in Unsloth-browser",
+    openInBrowser: "Openen in Unsloth+-browser",
     openExternal: "Openen in externe browser",
     copyLink: "Link kopiëren",
     saveLinkAs: "Link opslaan als…",
-    alwaysInBrowser: "Links altijd openen in Unsloth-browser",
+    alwaysInBrowser: "Links altijd openen in Unsloth+-browser",
     linkCopied: "Link gekopieerd",
     copyFailed: "Kopiëren mislukt.",
     saveFailed: "Kan het bestand niet opslaan.",
     openFile: "Bestand openen",
     openDefaultApp: "Openen in standaardapp",
     openWith: "Openen met",
-    unslothBrowser: "Unsloth-browser",
+    unslothBrowser: "Unsloth+-browser",
     newChat: "Nieuwe chat",
     browserTab: "Nieuw browsertabblad",
     saveAs: "Opslaan als…",
@@ -290,22 +290,22 @@ export const nl = {
       siteInvalid: "Voer een site in zoals example.com of *.example.com.",
     },
     agent: {
-      working: "Unsloth browst in dit tabblad",
-      waiting: "Unsloth heeft je antwoord nodig in de browser voor {chat}",
+      working: "Unsloth+ browst in dit tabblad",
+      waiting: "Unsloth+ heeft je antwoord nodig in de browser voor {chat}",
       otherChat: "een andere chat",
       show: "Weergeven",
       stop: "Stoppen",
       allow: "Toestaan",
       deny: "Weigeren",
       ask: {
-        open: "Unsloth {host} laten openen?",
-        signIn: "Unsloth laten inloggen op {host}?",
-        submit: "Unsloth dit formulier laten verzenden op {host}?",
-        click: "Unsloth op “{name}” laten klikken op {host}?",
-        history: "Unsloth je browsegeschiedenis laten lezen?",
-        script: "Unsloth dit script laten uitvoeren op {host}?",
+        open: "Unsloth+ {host} laten openen?",
+        signIn: "Unsloth+ laten inloggen op {host}?",
+        submit: "Unsloth+ dit formulier laten verzenden op {host}?",
+        click: "Unsloth+ op “{name}” laten klikken op {host}?",
+        history: "Unsloth+ je browsegeschiedenis laten lezen?",
+        script: "Unsloth+ dit script laten uitvoeren op {host}?",
         pointer:
-          "Unsloth laten klikken op onderdelen zonder label van {host}, zoals een canvas?",
+          "Unsloth+ laten klikken op onderdelen zonder label van {host}, zoals een canvas?",
       },
       step: {
         open: "{detail} openen",
@@ -468,7 +468,7 @@ export const nl = {
     openLinksSettingDescription:
       "Waar links in de chat worden geopend: je standaardbrowser of een tabblad in de browser naast het gesprek. Links naar lokale adressen openen altijd in je standaardbrowser.",
     linkDestinationDefault: "Standaardbrowser",
-    linkDestinationPanel: "Unsloth-browser",
+    linkDestinationPanel: "Unsloth+-browser",
     openFilesSetting: "Bestanden openen in de browser",
     openFilesSettingDescription:
       "Documenten die je bijvoegt, zoals pdf's, Office-bestanden, HTML en tekst, worden geopend in een browsertabblad naast het gesprek in plaats van in een voorbeeldvenster.",
@@ -528,7 +528,7 @@ export const nl = {
     importBookmarksDoneMany: "{count} bladwijzers geïmporteerd.",
     importBookmarksNone: "Geen nieuwe bladwijzers in dat bestand.",
     importBookmarksPartial:
-      "{count} geïmporteerd, maar {leftOut} pasten er niet meer bij: Unsloth bewaart maximaal {max} bladwijzers.",
+      "{count} geïmporteerd, maar {leftOut} pasten er niet meer bij: Unsloth+ bewaart maximaal {max} bladwijzers.",
     importBookmarksFailed:
       "Kan dat bestand niet lezen. Kies een HTML-bestand met bladwijzers dat uit een browser is geëxporteerd.",
     downloadsTitle: "Downloads",
@@ -577,7 +577,7 @@ export const nl = {
     importHistoryDoneOne: "{count} bezoek geïmporteerd.",
     importHistoryDoneMany: "{count} bezoeken geïmporteerd.",
     importHistoryNone: "Geen nieuwe bezoeken in dat bestand.",
-    importHistoryPartial: "{count} geïmporteerd, maar {leftOut} oudere bezoeken zijn weggelaten: ze vallen buiten de periode of het aantal bezoeken dat Unsloth bewaart.",
+    importHistoryPartial: "{count} geïmporteerd, maar {leftOut} oudere bezoeken zijn weggelaten: ze vallen buiten de periode of het aantal bezoeken dat Unsloth+ bewaart.",
     importHistoryFailed: "Dat bestand kon niet worden gelezen. Kies een History.json-bestand dat is geëxporteerd uit Safari of Google Takeout.",
     downloadSiteAllow: "Altijd toestaan",
     downloadSiteAllowAll: "Ook programma's toestaan",
@@ -625,7 +625,7 @@ export const nl = {
     annotationScreenshotsNever: "Nooit toevoegen",
     clearDataSetting: "Browsegegevens wissen",
     clearDataSettingDescription:
-      "Wis browsegeschiedenis, downloadgeschiedenis en pagina's in de cache. Pagina's bewaren cookies en sitegegevens alleen totdat Unsloth opnieuw wordt geladen.",
+      "Wis browsegeschiedenis, downloadgeschiedenis en pagina's in de cache. Pagina's bewaren cookies en sitegegevens alleen totdat Unsloth+ opnieuw wordt geladen.",
     manage: "Beheren",
     fullView: {
       enter: "Volledige weergave openen",
@@ -730,7 +730,7 @@ export const nl = {
       openFailed: "Kan {name} niet openen.",
       wrap: "Regels laten teruglopen",
       reactNeedsNode:
-        "Voor React-voorbeelden is Node.js 20.19 of nieuwer nodig. Installeer het als het ontbreekt en voer daarna de Unsloth-installatie opnieuw uit.",
+        "Voor React-voorbeelden is Node.js 20.19 of nieuwer nodig. Installeer het als het ontbreekt en voer daarna de Unsloth+-installatie opnieuw uit.",
       reactFailed:
         "Kan dit voorbeeld niet voorbereiden. Voer het opnieuw uit om het nog eens te proberen.",
     },
@@ -843,7 +843,7 @@ export const nl = {
         "{host} vraagt bezoekers te bewijzen dat ze een mens zijn, wat de weergave in de app hier niet kan. Open de site in je browser of in {app}, dat de site wel kan openen.",
       tooLargeTitle: "Te groot om hier te openen",
       tooLargeDescription: "{host} stuurde meer dan {limit}, het maximum dat deze weergave kan openen. Open het in je browser.",
-      desktopApp: "Unsloth Desktop",
+      desktopApp: "Unsloth+ Desktop",
       resubmit:
         "Deze pagina is het resultaat van een formulier. Als je de pagina opnieuw laadt, wordt het formulier opnieuw verzonden, waardoor de actie mogelijk wordt herhaald.",
       upload:
@@ -866,7 +866,7 @@ export const nl = {
       blockedLocal:
         "Dit lokale adres kan hier niet worden geopend. Typ het in de adresbalk om het te openen.",
       studioAddress:
-        "Dit is het eigen adres van Unsloth, dus het kan niet worden geopend in het browserpaneel.",
+        "Dit is het eigen adres van Unsloth+, dus het kan niet worden geopend in het browserpaneel.",
       clearDataSettingDescription:
         "Wis browsegeschiedenis, downloadgeschiedenis, pagina's in de cache en de cookies en sitegegevens die pagina's bewaren, waardoor je wordt uitgelogd bij sites.",
       clearDataDescription:
@@ -917,15 +917,15 @@ export const nl = {
       anyApp: "Computergebruik",
       anyAppDescription: "Laat modellen het scherm zien en de <b>muis en het toetsenbord</b> bedienen. Chats vragen toestemming voordat ze beginnen, vóór het gebruiken van een nieuwe app en voordat er iets riskants gebeurt. Schermafbeeldingen gaan naar het model waarmee je chat.",
       browser: "Browser",
-      desktopOnlyDescription: "Computergebruik werkt in de Unsloth-desktopapp. Open deze instellingen daar om het aan te zetten.",
-      browserDescription: "Laat modellen pagina's openen in het browserpaneel van Unsloth, ze lezen en voor je klikken en typen.",
+      desktopOnlyDescription: "Computergebruik werkt in de Unsloth+-desktopapp. Open deze instellingen daar om het aan te zetten.",
+      browserDescription: "Laat modellen pagina's openen in het browserpaneel van Unsloth+, ze lezen en voor je klikken en typen.",
       screen: "Het scherm zien",
       screenDescription: "macOS vraagt hierom onder 'Scherm- en systeemaudio-opname'.",
       input: "De muis en het toetsenbord gebruiken",
       inputDescription: "macOS vraagt hierom onder 'Toegankelijkheid'.",
       allowed: "Toegestaan",
       allow: "Toestaan",
-      restartNote: "Herstart Unsloth nadat je beide hebt toegestaan in Systeeminstellingen.",
+      restartNote: "Herstart Unsloth+ nadat je beide hebt toegestaan in Systeeminstellingen.",
       coordinates: "Hoe het model aanwijst",
       coordinatesDescription: "Automatisch kiest op basis van de modelfamilie. Wijzig dit als klikken op de verkeerde plek terechtkomen.",
       coordinatesAuto: "Automatisch",
@@ -954,8 +954,8 @@ export const nl = {
     },
   },
   managedEngines: {
-    strataFullInstall: "Strata vereist een volledige installatie van Unsloth.",
-    useLlamaCpp: "Unsloth optimized llama.cpp gebruiken",
+    strataFullInstall: "Strata vereist een volledige installatie van Unsloth+.",
+    useLlamaCpp: "Unsloth+ optimized llama.cpp gebruiken",
     gpu: "GPU's",
     gpuHelp: "Kies welke GPU's je wilt gebruiken.",
     parallelism: "Multi-GPU-modus",
@@ -999,7 +999,7 @@ export const nl = {
     default: "Standaard",
     installRequired: "installatie vereist",
     ownerRequired:
-      "Vraag de eigenaar van Unsloth om deze engine te installeren.",
+      "Vraag de eigenaar van Unsloth+ om deze engine te installeren.",
     cancelInstall: "Installatie annuleren",
     installed: "{version} geïnstalleerd",
     repair: "Herstellen",
@@ -1014,9 +1014,9 @@ export const nl = {
     confirmSized:
       "{engine} {version} installeren? Ongeveer {size} om te downloaden.",
     wslSetup:
-      "Op Windows draait {engine} in een privé-WSL2-omgeving die Unsloth instelt. Je krijgt één verzoek om beheerdersrechten en mogelijk moet je opnieuw opstarten.",
+      "Op Windows draait {engine} in een privé-WSL2-omgeving die Unsloth+ instelt. Je krijgt één verzoek om beheerdersrechten en mogelijk moet je opnieuw opstarten.",
     wslReady:
-      "Op Windows draait {engine} in de privé-WSL2-omgeving van Unsloth.",
+      "Op Windows draait {engine} in de privé-WSL2-omgeving van Unsloth+.",
     wslRestart:
       "Start Windows opnieuw op om het inschakelen van WSL2 te voltooien en klik daarna nogmaals op Installeren.",
     background: "Wordt op de achtergrond geïnstalleerd.",
@@ -1040,11 +1040,11 @@ export const nl = {
     copied: "Opdracht gekopieerd",
     copyFailed: "Kan de opdracht niet kopiëren",
     copiedRunIt:
-      "Opdracht gekopieerd. Voer deze uit in een terminal op de computer waarop Unsloth draait en schakel daarna over naar Hoog.",
+      "Opdracht gekopieerd. Voer deze uit in een terminal op de computer waarop Unsloth+ draait en schakel daarna over naar Hoog.",
     ownerOnly:
-      "Alleen de eigenaar kan deze installeren, vanaf de computer waarop Unsloth draait.",
+      "Alleen de eigenaar kan deze installeren, vanaf de computer waarop Unsloth+ draait.",
     running:
-      "Bezig met instellen. Sta het verzoek om je wachtwoord of beheerdersrechten toe op de computer waarop Unsloth draait…",
+      "Bezig met instellen. Sta het verzoek om je wachtwoord of beheerdersrechten toe op de computer waarop Unsloth+ draait…",
     succeeded: "De OS-sandbox is klaar. Sandbox Hoog is ingeschakeld.",
     stillUnavailable:
       "Instellen is voltooid, maar de OS-sandbox doorstaat de controle nog steeds niet.",
@@ -1300,7 +1300,7 @@ export const nl = {
     hideFromSidebar: "Verbergen in zijbalk",
     christmasTitle: "Fijne feestdagen",
     winterTitle: "Laat het sneeuwen",
-    christmasDescription: "Unsloth is feestelijk versierd.",
+    christmasDescription: "Unsloth+ is feestelijk versierd.",
     winterDescription: "Een rustige winterlook voor de koude maanden.",
     globeHint: "Klik op de sneeuwbol om hem te schudden",
     chooseTheme: "Kies een feestthema",
@@ -1448,7 +1448,7 @@ export const nl = {
       troubleshooting: "Probleemoplossing",
       systemStatus: "Systeemstatus",
       sendFeedback: "Feedback versturen",
-      about: "Over Unsloth",
+      about: "Over Unsloth+",
     },
     find: {
       label: "Zoeken op pagina",
@@ -1478,7 +1478,7 @@ export const nl = {
       drag: "Sleep om formaat te wijzigen",
     },
     aria: {
-      home: "Unsloth-startpagina",
+      home: "Unsloth+-startpagina",
       closeSidebar: "Zijbalk sluiten",
       openSidebar: "Zijbalk openen",
       resizeSidebar: "Formaat van zijbalk wijzigen of zijbalk samenvouwen",
@@ -1772,7 +1772,7 @@ export const nl = {
   settings: {
     connectors: {
       trustProject: "Ik vertrouw {project}",
-      guideHint: "Unsloth heeft dit niet gecontroleerd. Verbind alleen als je dit project vertrouwt.",
+      guideHint: "Unsloth+ heeft dit niet gecontroleerd. Verbind alleen als je dit project vertrouwt.",
       reviewServer: "Server bekijken",
       reviewHint: "Laat zien wat deze server uitvoert of waarmee hij verbindt. Er start niets tot je op {connect} drukt.",
       skillMenuHint: "Leer het model hoe jij dingen graag doet",
@@ -1812,7 +1812,7 @@ export const nl = {
       aboutSkills: "Skills zijn instructies die je model volgt als een taak erbij past.",
       developers: "Voor ontwikkelaars",
       design: "Design, 3D en games",
-      runsLocalHint: "Unsloth start hem als een chat hem nodig heeft.",
+      runsLocalHint: "Unsloth+ start hem als een chat hem nodig heeft.",
       connectsToHint: "Hij krijgt alleen wat je model hem stuurt.",
       asks: "Vraagt het voordat hij iets wijzigt",
       asksHint: "Tenzij een chat op “{mode}” staat.",
@@ -1829,10 +1829,10 @@ export const nl = {
       runsLocal: "Voert een programma uit op deze computer",
       downloads: "Downloadt van {registry}",
       connectsTo: "Maakt verbinding met {host}",
-      inApps: "{name} zit in Unsloth. Daar instellen is eenvoudiger en veiliger.",
+      inApps: "{name} zit in Unsloth+. Daar instellen is eenvoudiger en veiliger.",
       stepStart: "{name} starten",
       stepReach: "Contact maken met {name}",
-      stepAdd: "Toevoegen aan Unsloth",
+      stepAdd: "Toevoegen aan Unsloth+",
       stepTools: "Mogelijkheden lezen",
       firstTime: "De eerste keer wordt het pakket gedownload. Dat kan een minuut duren.",
       nothingAdded: "Er is niets toegevoegd.",
@@ -1976,7 +1976,7 @@ export const nl = {
       signInNameSave: "Naam opslaan",
       title: "Accounts",
       description:
-        "Maak privé-Unsloth-accounts aan. Nieuwe gebruikers loggen in met een eenmalige installatiecode en kiezen een wachtwoord.",
+        "Maak privé-Unsloth+-accounts aan. Nieuwe gebruikers loggen in met een eenmalige installatiecode en kiezen een wachtwoord.",
       username: "Gebruikersnaam",
       create: "Account aanmaken",
       createDescription:
@@ -2047,7 +2047,7 @@ export const nl = {
     title: "Instellingen",
     dialog: {
       title: "Instellingen",
-      description: "Beheer je voorkeuren voor Unsloth.",
+      description: "Beheer je voorkeuren voor Unsloth+.",
       closeAriaLabel: "Instellingen sluiten",
       searchPlaceholder: "Instellingen zoeken…",
       searchNoResults: "Geen instellingen gevonden.",
@@ -2170,7 +2170,7 @@ export const nl = {
       showGeneratedMediaDescription:
         "Afbeeldingen, video's en audio van de pagina's Afbeeldingen, Video en Audio.",
       showFineTunesDescription:
-        "Modellen die je in Unsloth hebt getraind of geëxporteerd.",
+        "Modellen die je in Unsloth+ hebt getraind of geëxporteerd.",
       deletingSection: "Verwijderen",
       confirmDelete: "Bevestigen vóór verwijderen",
       confirmDeleteDescription:
@@ -2197,14 +2197,14 @@ export const nl = {
       storageError: "Kan de opslag van de bibliotheek niet lezen.",
       locationsSection: "Bestanden op schijf",
       locationsDescription:
-        "Waar Unsloth elk soort bestand bewaart. Bibliotheekmappen zijn labels binnen Unsloth, geen mappen op schijf. Finetunes en exports blijven waar ze zijn, omdat training en chats via hun pad naar ze verwijzen.",
+        "Waar Unsloth+ elk soort bestand bewaart. Bibliotheekmappen zijn labels binnen Unsloth+, geen mappen op schijf. Finetunes en exports blijven waar ze zijn, omdat training en chats via hun pad naar ze verwijzen.",
       locationUploads: "Bibliotheekuploads",
       locationExports: "Exports",
       revealFailed: "Kan bestandsbeheer niet openen",
       locationReset: "Opnieuw instellen",
       locationMoveTitle: "{name} naar een nieuwe map verplaatsen",
       locationMoveDescription:
-        "Kies een willekeurige map. Als deze al bestanden bevat, maakt Unsloth er een eigen map in. Alles wat hier al staat, wordt ook verplaatst.",
+        "Kies een willekeurige map. Als deze al bestanden bevat, maakt Unsloth+ er een eigen map in. Alles wat hier al staat, wordt ook verplaatst.",
       locationMoveAction: "Hierheen verplaatsen",
       locationMoving: "{name} verplaatsen…",
       locationMoved: "{name} verplaatst",
@@ -2237,10 +2237,10 @@ export const nl = {
     importExport: {
       title: "Importeren en exporteren",
       description:
-        "Importeer chats en projecten uit andere apps in Unsloth en exporteer je eigen chats en projecten om ze overal te gebruiken.",
+        "Importeer chats en projecten uit andere apps in Unsloth+ en exporteer je eigen chats en projecten om ze overal te gebruiken.",
       syncSection: "Automatische synchronisatie",
       keepInSync: "Geïmporteerde inhoud synchroniseren",
-      syncOn: "Controleert de bronapps elke {minutes} min en wanneer Unsloth start.",
+      syncOn: "Controleert de bronapps elke {minutes} min en wanneer Unsloth+ start.",
       syncPaused: "Synchronisatie gepauzeerd. Je selectie is opgeslagen.",
       syncSaveFailed: "De automatische synchronisatie kon niet worden gewijzigd.",
       contentToSync: "Te synchroniseren inhoud",
@@ -2259,7 +2259,7 @@ export const nl = {
       chatCountOne: "1 chat",
       nothingFound: "Geen gesprekken van {source} gevonden.",
       saveSelection: "Opslaan",
-      unslothRow: "Een andere installatie van Unsloth",
+      unslothRow: "Een andere installatie van Unsloth+",
       otherApps: "Andere apps",
       selectTitle: "Selecteer items om te importeren",
       selectDescription:
@@ -2267,24 +2267,24 @@ export const nl = {
       toolsSetup: "Tools en configuratie",
       mcpServersShort: "MCP-servers",
       instructions: "Instructies",
-      instructionsDetail: "{path} aan het geheugen van Unsloth toevoegen",
-      instructionsAlready: "Staat al in het geheugen van Unsloth",
+      instructionsDetail: "{path} aan het geheugen van Unsloth+ toevoegen",
+      instructionsAlready: "Staat al in het geheugen van Unsloth+",
       instructionsInfo:
-        "De instructies worden toegevoegd aan je geheugen onder Instellingen > Personalisatie. Unsloth leest ze in elke chat. Je kunt ze daar bewerken of verwijderen.",
+        "De instructies worden toegevoegd aan je geheugen onder Instellingen > Personalisatie. Unsloth+ leest ze in elke chat. Je kunt ze daar bewerken of verwijderen.",
       mcpServers: "MCP-servers ({count})",
       mcpServersInfo:
-        "De servers worden uitgeschakeld toegevoegd aan de lijst met MCP-servers in Unsloth. Elke server werkt pas wanneer je deze inschakelt.",
+        "De servers worden uitgeschakeld toegevoegd aan de lijst met MCP-servers in Unsloth+. Elke server werkt pas wanneer je deze inschakelt.",
       mcpAlready: "Al toegevoegd",
       projects: "Projecten ({count})",
       projectsDetail: "Je bestaande projectmappen gebruiken",
       projectsInfo:
-        "Elke map die je voor chats gebruikte, wordt een Unsloth-project. Projecten die je niet aanvinkt, worden ook niet automatisch gesynchroniseerd.",
+        "Elke map die je voor chats gebruikte, wordt een Unsloth+-project. Projecten die je niet aanvinkt, worden ook niet automatisch gesynchroniseerd.",
       chatSessions: "Chatsessies ({count})",
       chatSessionsDetail: "Gesprekken in de geselecteerde projecten",
       chatSessionsRecents: "Recente chats worden toegevoegd aan ‘Recent’",
       chatSessionsInfo:
         "Inclusief berichten, toolaanroepen met hun resultaten en geplakte afbeeldingen. Bij opnieuw importeren wordt alleen nieuwe inhoud toegevoegd.",
-      importToUnsloth: "Importeren in Unsloth",
+      importToUnsloth: "Importeren in Unsloth+",
       setupImported: "Configuratie geïmporteerd uit {source}.",
       addedInstructions: "Instructies toegevoegd aan het geheugen.",
       addedMcpServer: "1 MCP-server toegevoegd en uitgeschakeld gelaten.",
@@ -2304,11 +2304,11 @@ export const nl = {
       llamaCppChoose:
         "Kies hier het gedownloade bestand. Als je dit later opnieuw doet, komt alleen het nieuwe erbij.",
       chooseFile: "Bestand kiezen…",
-      importAlreadyHere: "Al in Unsloth, niets nieuws: {count}.",
+      importAlreadyHere: "Al in Unsloth+, niets nieuws: {count}.",
       importKnown:
-        "Al in Unsloth: {updated} met nieuwe berichten, {unchanged} zonder wijzigingen.",
+        "Al in Unsloth+: {updated} met nieuwe berichten, {unchanged} zonder wijzigingen.",
       skippedChats:
-        "Overgeslagen: {count} zonder berichten of eerder uit Unsloth verwijderd.",
+        "Overgeslagen: {count} zonder berichten of eerder uit Unsloth+ verwijderd.",
       fromFileSection: "Importeren uit bestanden",
       importFiles: "Bestanden…",
       importFolder: "Map…",
@@ -2331,7 +2331,7 @@ export const nl = {
       exportChooseDescription:
         "Selecteer projecten, gearchiveerde chats, een periode en een indeling.",
       exportTitle: "Selecteer items om te exporteren",
-      exportDescription: "Kies wat er in de download komt. Er verandert niets in Unsloth.",
+      exportDescription: "Kies wat er in de download komt. Er verandert niets in Unsloth+.",
       exportProjectsDetail: "Projecten en chats buiten projecten",
       exportArchived: "Gearchiveerde chats ({count})",
       exportArchivedDetail: "Chats opnemen die je hebt gearchiveerd",
@@ -2476,7 +2476,7 @@ export const nl = {
         },
         logOut: {
           label: "Uitloggen",
-          description: "Uitloggen bij Unsloth",
+          description: "Uitloggen bij Unsloth+",
         },
         approveToolRequest: {
           label: "Verzoek goedkeuren",
@@ -2708,14 +2708,14 @@ export const nl = {
       osIsolation: "OS-sandbox ({backend})",
       softwareSafeguards: "Softwarematige beveiliging",
       noReason:
-        "Hier werkt nog geen OS-sandbox, dus Unsloth controleert in plaats daarvan elke aanroep.",
+        "Hier werkt nog geen OS-sandbox, dus Unsloth+ controleert in plaats daarvan elke aanroep.",
       runsInCmd:
         "Wordt uitgevoerd in cmd.exe, omdat Git Bash niet kan starten in de Windows-sandbox.",
       loadError: "Kan de sandboxstatus niet laden",
       saveError: "Kan de sandboxinstelling niet opslaan",
       prepareError: "Kan deze pc niet voorbereiden",
       unsupported:
-        "Deze Unsloth-server rapporteert nog geen sandboxstatus. Werk Unsloth bij om deze hier te beheren.",
+        "Deze Unsloth+-server rapporteert nog geen sandboxstatus. Werk Unsloth+ bij om deze hier te beheren.",
       windowsSection: "Windows-sandbox (preview)",
       windowsDescription:
         "De MXC-sandbox van Microsoft. Deze gebruikt de container die in Windows is ingebouwd, of een alternatief op Windows-versies zonder die container.",
@@ -2729,11 +2729,11 @@ export const nl = {
       optInNotNeeded:
         "Niet nodig op deze pc, omdat de ingebouwde container werkt.",
       disclosure:
-        "Het alternatief vereist een eenmalige stap als beheerder, Deze pc voorbereiden, die na elke herstart moet worden herhaald. Terwijl een tool draait, geeft Unsloth deze tijdelijk toegang tot de mappen die nodig zijn. MXC is nog een preview, geen beveiligingsgrens.",
+        "Het alternatief vereist een eenmalige stap als beheerder, Deze pc voorbereiden, die na elke herstart moet worden herhaald. Terwijl een tool draait, geeft Unsloth+ deze tijdelijk toegang tot de mappen die nodig zijn. MXC is nog een preview, geen beveiligingsgrens.",
       lockedDacl: "Ingesteld door UNSLOTH_MXC_ALLOW_DACL_FALLBACK",
       grantsLabel: "Snellere start van tools",
       grantsDescription:
-        "Behoudt tussen aanroepen alleen-lezentoegang tot de eigen runtimemappen van Unsloth. Als dit uit staat, start elke aanroep een paar seconden langzamer.",
+        "Behoudt tussen aanroepen alleen-lezentoegang tot de eigen runtimemappen van Unsloth+. Als dit uit staat, start elke aanroep een paar seconden langzamer.",
       lockedGrants: "Ingesteld door UNSLOTH_MXC_PERSISTENT_READ_GRANTS",
       memoryLabel: "Geheugenlimiet",
       memoryDescription:
@@ -2756,7 +2756,7 @@ export const nl = {
       prepDeclined: "Het verzoek om beheerdersrechten is geweigerd.",
       prepFailed: "Voorbereiden mislukt.",
       setupLabel: "OS-sandbox",
-      setupCommandHint: "Voer dit uit op de computer waarop Unsloth draait:",
+      setupCommandHint: "Voer dit uit op de computer waarop Unsloth+ draait:",
       macosBuiltIn:
         "macOS heeft een ingebouwde sandbox, dus er hoeft niets te worden geïnstalleerd.",
       setupKeywords:
@@ -2789,13 +2789,13 @@ export const nl = {
       levelLow: "Laag",
       levelHighShort: "Voegt OS-isolatie toe aan Python en Terminal",
       levelHighFolderShort: "Uit in de map van dit project. Zet het aan in de projectinstellingen",
-      editorMcpWarning: "{name} MCP voert code uit met de rechten van de app, buiten de sandbox van Unsloth, ook als het sandboxniveau Hoog is. De code kan bestanden buiten je project openen.",
+      editorMcpWarning: "{name} MCP voert code uit met de rechten van de app, buiten de sandbox van Unsloth+, ook als het sandboxniveau Hoog is. De code kan bestanden buiten je project openen.",
       levelLowShort: "Alleen software. Riskante code vraagt eerst",
       levelFullAccessNote:
         "Volledige toegang schakelt de sandbox uit. Deze instelling geldt weer zodra je een ander niveau kiest.",
       learnMore: "Meer informatie",
       managedNote:
-        "De eigenaar van deze Unsloth-server stelt de OS-sandbox in.",
+        "De eigenaar van deze Unsloth+-server stelt de OS-sandbox in.",
       trustedFoldersTitle: "Vertrouwde mappen",
       trustedFoldersLabel: "Uitvoeren zonder te vragen",
       trustedFoldersDescription: "Python en Terminal mogen bestanden in deze mappen lezen en uitvoeren zonder om goedkeuring te vragen, alleen in je eigen chats. Schrijven naar deze mappen vraagt nog steeds om goedkeuring. Eén map per regel.",
@@ -2827,7 +2827,7 @@ export const nl = {
         loadError: "De netwerkinstellingen konden niet worden geladen.",
         saveError: "De netwerkinstellingen konden niet worden opgeslagen.",
         recentLabel: "Recente verbindingen",
-        recentDescription: "Websites die Python en Terminal probeerden te bereiken sinds Unsloth is gestart, in Vragen en Alleen toegestaan.",
+        recentDescription: "Websites die Python en Terminal probeerden te bereiken sinds Unsloth+ is gestart, in Vragen en Alleen toegestaan.",
         recentRefused: "Geweigerd",
         recentSent: "{size} verzonden",
         recentAllow: "Toestaan",
@@ -2836,7 +2836,7 @@ export const nl = {
       },
     },
     debugging: {
-      description: "Lees de Unsloth-logboeken zonder de app te verlaten.",
+      description: "Lees de Unsloth+-logboeken zonder de app te verlaten.",
       logSection: "Logbestand",
       source: "Logbestand",
       sourceHint:
@@ -2887,9 +2887,9 @@ export const nl = {
       openLogsFolderFailed: "Kan de logboekmap niet openen.",
       exportFailed: "Kan de logboeken niet downloaden.",
       exportTooOld:
-        "De actieve Unsloth-backend is te oud om logboeken te exporteren. Werk die backend bij en start opnieuw.",
+        "De actieve Unsloth+-backend is te oud om logboeken te exporteren. Werk die backend bij en start opnieuw.",
       exportForbidden:
-        "Voor het downloaden van alle logboeken is een ingelogde Unsloth-sessie nodig. Een API-sleutel is niet voldoende.",
+        "Voor het downloaden van alle logboeken is een ingelogde Unsloth+-sessie nodig. Een API-sleutel is niet voldoende.",
       keywords:
         "debug debuggen foutopsporing log logboek logboeken fout fouten crash vastlopen traceback stacktrace probleemoplossing diagnose mislukt",
     },
@@ -2899,15 +2899,15 @@ export const nl = {
       dictation: {
         audioUploadTitle: "Dicteren met een opname",
         audioUploadDescription:
-          "Je browser vereist een beveiligde verbinding (HTTPS) om direct in Unsloth op te nemen. Gebruik op deze HTTP-verbinding de recorder van je telefoon of kies in plaats daarvan een opgeslagen opname. Je Unsloth-server zet de audio om in tekst en voegt die toe aan je bericht.",
+          "Je browser vereist een beveiligde verbinding (HTTPS) om direct in Unsloth+ op te nemen. Gebruik op deze HTTP-verbinding de recorder van je telefoon of kies in plaats daarvan een opgeslagen opname. Je Unsloth+-server zet de audio om in tekst en voegt die toe aan je bericht.",
         audioUploadChooseFile: "Opname kiezen",
         audioUploadRecord: "Audio opnemen",
         audioUploadIphoneHint:
           "Sla op de iPhone een opname op vanuit Dictafoon of een andere recorder-app en kies die hier.",
         audioUploadServerModelNote:
-          "Deze opname gebruikt het lokale model dat hierboven op de Unsloth-server wordt weergegeven, ook als normaal dicteren een andere engine gebruikt.",
+          "Deze opname gebruikt het lokale model dat hierboven op de Unsloth+-server wordt weergegeven, ook als normaal dicteren een andere engine gebruikt.",
         audioUploadAutomatic: "Automatisch",
-        audioUploadModelReady: "Gereed op deze Unsloth-server",
+        audioUploadModelReady: "Gereed op deze Unsloth+-server",
         audioUploadRetryTitle: "Kan {file} niet transcriberen",
         audioUploadRetry: "Transcriptie opnieuw proberen",
         audioUploadChooseModel:
@@ -2926,7 +2926,7 @@ export const nl = {
         audioUploadCancel: "Transcriptie annuleren",
         audioUploadTranscribing: "Audio transcriberen…",
         recordingTranscribe: "Opname transcriberen",
-        recordingDescription: "{file} wordt op je Unsloth-server omgezet in tekst en aan je bericht toegevoegd. Lange opnamen kunnen enkele minuten duren. Het transcript wordt ook op de audiopagina opgeslagen.",
+        recordingDescription: "{file} wordt op je Unsloth+-server omgezet in tekst en aan je bericht toegevoegd. Lange opnamen kunnen enkele minuten duren. Het transcript wordt ook op de audiopagina opgeslagen.",
         recordingPercent: "Transcriberen {percent}%",
         recordingPercentLeft: "Transcriberen {percent}%, nog ongeveer {minutes} min",
         recordingStopped: "De transcriptie is gestopt omdat je van chat bent gewisseld.",
@@ -3032,7 +3032,7 @@ export const nl = {
           "Sta microfoontoegang toe om apparaatnamen te tonen",
         allowMicrophone: "Microfoon toestaan",
         micAccessBlocked:
-          "Microfoontoegang is geblokkeerd. Sta microfoontoegang toe voor deze Unsloth-pagina en probeer het opnieuw.",
+          "Microfoontoegang is geblokkeerd. Sta microfoontoegang toe voor deze Unsloth+-pagina en probeer het opnieuw.",
         micAccessBlockedDesktop:
           "Microfoontoegang is geblokkeerd. Probeer het opnieuw en kies Toestaan, of schakel de microfoon in via de privacyinstellingen van je systeem.",
         micAccessUnsupported:
@@ -3108,7 +3108,7 @@ export const nl = {
         engineStudioDescription:
           "Spreekt met een model dat is geladen in Audio",
         engineSystem: "Systeemstemmen",
-        engineStudio: "Unsloth-model",
+        engineStudio: "Unsloth+-model",
         engineCustom: "Aangepast eindpunt",
         engineCustomDescription:
           "Een OpenAI-compatibele TTS-server uit Modelaanbieders (bijv. Kokoro)",
@@ -3148,7 +3148,7 @@ export const nl = {
     },
     general: {
       title: "Algemeen",
-      description: "Algemene voorkeuren voor Unsloth.",
+      description: "Algemene voorkeuren voor Unsloth+.",
       account: "Account",
       huggingFaceToken: "Hugging Face-token",
       huggingFaceTokenDescription:
@@ -3159,7 +3159,7 @@ export const nl = {
       checkingToken: "Token controleren...",
       tokenValidated: "Token gevalideerd",
       password: "Wachtwoord",
-      passwordDescription: "Wijzig het wachtwoord voor dit Unsloth-account.",
+      passwordDescription: "Wijzig het wachtwoord voor dit Unsloth+-account.",
       passwordDialog: {
         trigger: "Wachtwoord wijzigen",
         title: "Wachtwoord wijzigen",
@@ -3168,7 +3168,7 @@ export const nl = {
         setTrigger: "Extern wachtwoord instellen",
         setTitle: "Extern wachtwoord instellen",
         setDescription:
-          "Kies het wachtwoord waarmee externe browsers inloggen als unsloth (minimaal {minLength} tekens). De Unsloth Desktop-app blijft automatisch inloggen.",
+          "Kies het wachtwoord waarmee externe browsers inloggen als unsloth (minimaal {minLength} tekens). De Unsloth+ Desktop-app blijft automatisch inloggen.",
         setSubmit: "Wachtwoord instellen",
         setting: "Instellen...",
         setDone: "Wachtwoord ingesteld.",
@@ -3195,7 +3195,7 @@ export const nl = {
       mlWarmup: {
         sectionTitle: "Prestaties bij het opstarten",
         description: "Bereid geselecteerde functies voor om ze bij het eerste gebruik sneller beschikbaar te maken. Alles staat standaard uit. Deze opties kunnen gedeelde afhankelijkheden laden en meer RAM gebruiken wanneer de app inactief is.",
-        restartRequired: "Wijzigingen worden toegepast nadat Unsloth opnieuw is gestart.",
+        restartRequired: "Wijzigingen worden toegepast nadat Unsloth+ opnieuw is gestart.",
         hardwareLabel: "Hardwaredetectie",
         hardwareDescription: "GPU's detecteren en PyTorch voorbereiden.",
         textLabel: "Tekstmodellen",
@@ -3292,7 +3292,7 @@ export const nl = {
           "kv cache context wisselen swap hervatten afbeelding video",
         apiOnly: "Alleen modellen ontladen die via de API zijn geladen",
         apiOnlyDescription:
-          "Ontladen bij inactiviteit laat een model dat je vanuit Unsloth hebt geladen in het geheugen staan en maakt alleen modellen vrij die door een API-verzoek zijn geladen.",
+          "Ontladen bij inactiviteit laat een model dat je vanuit Unsloth+ hebt geladen in het geheugen staan en maakt alleen modellen vrij die door een API-verzoek zijn geladen.",
       },
       modelAliases: {
         sectionTitle: "Modelaliassen (OpenAI API)",
@@ -3310,11 +3310,11 @@ export const nl = {
         loadError: "Kan de modelaliassen niet laden.",
         saveError: "Kan de modelaliassen niet opslaan.",
         contextLength: "Contextlengte",
-        contextLengthHint: "Hoeveel tokens het model kan bevatten. Automatisch gebruikt je opgeslagen run-instellingen voor dit model als je die hebt; anders past Unsloth de context aan je geheugen aan.",
+        contextLengthHint: "Hoeveel tokens het model kan bevatten. Automatisch gebruikt je opgeslagen run-instellingen voor dit model als je die hebt; anders past Unsloth+ de context aan je geheugen aan.",
         kvCacheType: "Type KV-cache",
-        kvCacheTypeHint: "Hoe nauwkeurig de attention-cache wordt opgeslagen. q8_0 of q4_0 passen meer context in het geheugen tegen een klein kwaliteitsverlies. Automatisch gebruikt je opgeslagen instellingen voor dit model als je die hebt; anders kiest Unsloth de standaard.",
+        kvCacheTypeHint: "Hoe nauwkeurig de attention-cache wordt opgeslagen. q8_0 of q4_0 passen meer context in het geheugen tegen een klein kwaliteitsverlies. Automatisch gebruikt je opgeslagen instellingen voor dit model als je die hebt; anders kiest Unsloth+ de standaard.",
         speculativeDecoding: "Speculatieve decodering",
-        speculativeDecodingHint: "Ontwerpt tokens vooraf om het genereren te versnellen. Automatisch gebruikt je opgeslagen instellingen voor dit model als je die hebt; anders kiest Unsloth de standaard.",
+        speculativeDecodingHint: "Ontwerpt tokens vooraf om het genereren te versnellen. Automatisch gebruikt je opgeslagen instellingen voor dit model als je die hebt; anders kiest Unsloth+ de standaard.",
         savedSetting: "Automatisch",
         loadSettings: "Laadinstellingen",
         fillFromSaved: "Invullen vanuit opgeslagen instelling",
@@ -3380,7 +3380,7 @@ export const nl = {
         fahrenheit: "Temperaturen in Fahrenheit",
         fahrenheitDescription: "Toon CPU- en GPU-temperaturen in °F in plaats van °C.",
         time: "Tijd",
-        timeDescription: "Klokweergave en tijdzone voor alle tijden in Unsloth.",
+        timeDescription: "Klokweergave en tijdzone voor alle tijden in Unsloth+.",
         timeZoneSystem: "Systeemstandaard",
         timeZoneSearch: "Tijdzones zoeken",
         timeZoneNoResults: "Geen overeenkomende tijdzones",
@@ -3408,24 +3408,24 @@ export const nl = {
       },
       startup: {
         sectionTitle: "Opstarten",
-        launchAtLogin: "Unsloth starten bij inloggen",
+        launchAtLogin: "Unsloth+ starten bij inloggen",
         launchAtLoginDescription:
-          "Unsloth op de achtergrond starten wanneer je inlogt. Het blijft in de menubalk of het systeemvak tot je het opent.",
+          "Unsloth+ op de achtergrond starten wanneer je inlogt. Het blijft in de menubalk of het systeemvak tot je het opent.",
         closeToTray: "Sluiten naar systeemvak",
         closeToTrayDescription:
-          "Unsloth en de server op de achtergrond laten draaien wanneer je het hoofdvenster sluit.",
+          "Unsloth+ en de server op de achtergrond laten draaien wanneer je het hoofdvenster sluit.",
         closeToTraySaveError:
           "Kan de instelling voor sluiten naar systeemvak niet bijwerken.",
         menuBarIcon: "Tonen in menubalk",
         menuBarIconDescription:
-          "Het Unsloth-symbool tonen in de menubalk van macOS. Wanneer het verborgen is, blijft Unsloth in plaats daarvan in het Dock staan, ook wanneer het bij inloggen start.",
+          "Het Unsloth+-symbool tonen in de menubalk van macOS. Wanneer het verborgen is, blijft Unsloth+ in plaats daarvan in het Dock staan, ook wanneer het bij inloggen start.",
         menuBarIconSaveError:
           "Kan de instelling voor het menubalksymbool niet bijwerken.",
         hideFromDock: "Verbergen in Dock",
         hideFromDockDescription:
-          "Verwijdert het Dock-symbool en de Cmd-Tab-vermelding zolang het Unsloth-venster gesloten is, zodat Unsloth vanuit de menubalk draait. Ze komen terug zolang het venster open is.",
+          "Verwijdert het Dock-symbool en de Cmd-Tab-vermelding zolang het Unsloth+-venster gesloten is, zodat Unsloth+ vanuit de menubalk draait. Ze komen terug zolang het venster open is.",
         hideFromDockNeedsMenuBar:
-          "Schakel eerst Tonen in menubalk in: zonder het menubalksymbool is het Dock-symbool de enige weg terug naar Unsloth.",
+          "Schakel eerst Tonen in menubalk in: zonder het menubalksymbool is het Dock-symbool de enige weg terug naar Unsloth+.",
         hideFromDockSaveError:
           "Kan de instelling Verbergen in Dock niet bijwerken.",
         loadError: "Kan de instelling voor starten bij inloggen niet laden.",
@@ -3446,7 +3446,7 @@ export const nl = {
         sectionTitle: "Energie",
         keepAwake: "Computer wakker houden",
         keepAwakeDescription:
-          "Voorkomt dat deze computer vanzelf in slaapstand gaat zolang Unsloth draait. Het scherm kan wel uitgaan.",
+          "Voorkomt dat deze computer vanzelf in slaapstand gaat zolang Unsloth+ draait. Het scherm kan wel uitgaan.",
         keepAwakeKeywords: "slaapstand sluimer stand-by energie sleep caffeinate",
         loadError: "De instelling computer wakker houden kon niet worden geladen.",
         saveError: "De instelling computer wakker houden kon niet worden bijgewerkt.",
@@ -3456,10 +3456,10 @@ export const nl = {
         sourceDescription:
           "Waar de modelhub zoekt en downloadt. Kies ModelScope als Hugging Face op je netwerk geblokkeerd of traag is.",
         sourceFallback:
-          "Kan ModelScope niet starten, dus Hugging Face wordt gebruikt. Controleer de Unsloth-logboeken.",
+          "Kan ModelScope niet starten, dus Hugging Face wordt gebruikt. Controleer de Unsloth+-logboeken.",
         autoSourceTitle: "Modelbron gewijzigd naar ModelScope",
         autoSourceDescription:
-          "Hugging Face is in jouw regio vaak traag of geblokkeerd, dus Unsloth downloadt modellen nu van ModelScope.",
+          "Hugging Face is in jouw regio vaak traag of geblokkeerd, dus Unsloth+ downloadt modellen nu van ModelScope.",
         autoSourceAction: "Instellingen voor modelbron openen",
         sectionTitle: "Modelhub",
         endpoint: "Hugging Face-eindpunt",
@@ -3588,7 +3588,7 @@ export const nl = {
         menuSubtitle: "Voor zoeken in bestanden",
         device: "Embeddingapparaat",
         deviceDescription:
-          "Waar het embeddingmodel draait, voor elk model. De GPU indexeert grote documentverzamelingen sneller, maar houdt wat VRAM in gebruik tot Unsloth opnieuw start.",
+          "Waar het embeddingmodel draait, voor elk model. De GPU indexeert grote documentverzamelingen sneller, maar houdt wat VRAM in gebruik tot Unsloth+ opnieuw start.",
         deviceAuto: "Automatisch",
         deviceCpu: "CPU",
         deviceGpu: "GPU",
@@ -3662,14 +3662,14 @@ export const nl = {
         action: "Voorkeuren resetten",
         confirmTitle: "Alle lokale voorkeuren resetten?",
         confirmDescription:
-          "Wist voorkeuren die alleen lokaal zijn opgeslagen en laadt Unsloth opnieuw. Chats, API-toegang en instellingen in de database blijven behouden.",
+          "Wist voorkeuren die alleen lokaal zijn opgeslagen en laadt Unsloth+ opnieuw. Chats, API-toegang en instellingen in de database blijven behouden.",
         confirmAction: "Resetten en opnieuw laden",
       },
       devices: {
         label: "Aangemelde apparaten",
         description: "Browsers en apps die zijn aangemeld bij dit account.",
         current: "Dit apparaat",
-        desktopApp: "Unsloth Desktop",
+        desktopApp: "Unsloth+ Desktop",
         browserOn: "{browser} op {system}",
         unknown: "Onbekend apparaat",
         lastUsed: "Laatst actief {when}",
@@ -3682,11 +3682,11 @@ export const nl = {
       network: {
         sectionTitle: "Netwerk",
         proxy: "Proxy",
-        proxyDescription: "Hoe Unsloth verbinding maakt met internet voor downloads, zoeken op het web en cloudmodellen.",
+        proxyDescription: "Hoe Unsloth+ verbinding maakt met internet voor downloads, zoeken op het web en cloudmodellen.",
         system: "Systeem",
         custom: "Aangepast",
         none: "Geen proxy",
-        overridesInherited: "Wordt gebruikt in plaats van de proxy waarmee Unsloth is gestart.",
+        overridesInherited: "Wordt gebruikt in plaats van de proxy waarmee Unsloth+ is gestart.",
         address: "Proxyadres",
         bypass: "Proxy overslaan voor",
         bypassDescription: "Scheid sites met komma's. Deze computer wordt altijd overgeslagen.",
@@ -3694,20 +3694,20 @@ export const nl = {
         testing: "Testen…",
         okProxy: "Verbonden via de proxy in {ms} ms",
         okDirect: "Rechtstreeks verbonden in {ms} ms",
-        restart: "Herstart Unsloth om dit overal toe te passen.",
+        restart: "Herstart Unsloth+ om dit overal toe te passen.",
         saveError: "Kan de netwerkinstellingen niet opslaan",
         keywords: "http_proxy https_proxy proxy vpn firewall corporate",
       },
     },
     profile: {
       title: "Account",
-      description: "Hoe je profiel wordt weergegeven in Unsloth.",
+      description: "Hoe je profiel wordt weergegeven in Unsloth+.",
       changePicture: "Profielfoto wijzigen",
       uploadPhoto: "Foto uploaden",
       removePhoto: "Verwijderen",
       pictureOptions: "Opties voor profielfoto",
       displayName: "Weergavenaam",
-      nickname: "Hoe moet Unsloth je noemen?",
+      nickname: "Hoe moet Unsloth+ je noemen?",
       nicknamePlaceholder: "Bijnaam",
       nicknameSaved: "Voorkeursnaam opgeslagen",
       avatarShape: "Avatarvorm",
@@ -3739,12 +3739,12 @@ export const nl = {
       stats: {
         title: "Je statistieken",
         subtitle:
-          "Alles hieronder is geteld op basis van je eigen geschiedenis. Er wordt niets verzameld of naar Unsloth gestuurd.",
+          "Alles hieronder is geteld op basis van je eigen geschiedenis. Er wordt niets verzameld of naar Unsloth+ gestuurd.",
         retry: "Opnieuw proberen",
         exportCsv: "CSV exporteren",
         exportError: "Kan je tokengebruik niet exporteren",
         privacyNote:
-          "Statistieken worden berekend uit de lokale chat-, API-gebruiks- en traininggeschiedenis van je Unsloth-installatie. API-prompts, -antwoorden en -sleutels worden nooit opgeslagen voor statistieken. Er wordt niets naar Unsloth of een derde partij gestuurd.",
+          "Statistieken worden berekend uit de lokale chat-, API-gebruiks- en traininggeschiedenis van je Unsloth+-installatie. API-prompts, -antwoorden en -sleutels worden nooit opgeslagen voor statistieken. Er wordt niets naar Unsloth+ of een derde partij gestuurd.",
         emptyChats:
           "Nog geen chat- of API-gebruik. Begin een gesprek of doe een geverifieerd lokaal API-verzoek, en je statistieken verschijnen hier.",
         lifetimeTokens: "Tokens in totaal",
@@ -3776,7 +3776,7 @@ export const nl = {
         tokensIn: "Verzonden tokens",
         tokensOut: "Gegenereerde tokens",
         totalTokens: "Totaal aantal tokens",
-        studioChatTokens: "Unsloth Chat-tokens",
+        studioChatTokens: "Unsloth+ Chat-tokens",
         apiTokens: "API-tokens",
         cachedTokens: "Gecachte tokens",
         cachedValue: "{tokens} ({percent}% van invoer)",
@@ -3811,7 +3811,7 @@ export const nl = {
         description: "Toont dit seizoen de feestrij in de zijbalk.",
       },
       title: "Weergave",
-      description: "Hoe Unsloth eruitziet op dit apparaat.",
+      description: "Hoe Unsloth+ eruitziet op dit apparaat.",
       themeFile: {
         title: "Themabestand",
         importLabel: "Een thema importeren",
@@ -3839,7 +3839,7 @@ export const nl = {
         undone: "Vorig uiterlijk hersteld",
         undoneWithoutBackground: "Vorige weergave hersteld, maar de achtergrondafbeelding kon niet worden teruggezet.",
         fileTooLarge: "Dit bestand is te groot om een thema te zijn.",
-        fileInvalid: "Dit bestand is geen geldig Unsloth-thema.",
+        fileInvalid: "Dit bestand is geen geldig Unsloth+-thema.",
         copyCode: "Aangepast thema kopiëren of exporteren",
         copyAction: "Kopiëren",
         copyNeedsFile: "Lettertypen en een achtergrondafbeelding passen alleen in een geëxporteerd bestand.",
@@ -3847,10 +3847,10 @@ export const nl = {
         copied: "Thema gekopieerd. Plak het in Thema importeren om het terug te halen.",
         copyFailed: "Het thema kon niet worden gekopieerd.",
         importCode: "Thema importeren",
-        pasteDescription: "Plak een thema dat uit Unsloth is gekopieerd, of kies een themabestand.",
+        pasteDescription: "Plak een thema dat uit Unsloth+ is gekopieerd, of kies een themabestand.",
         pastePlaceholder: "unsloth-theme-v1:{...}",
         pasteContinue: "Doorgaan",
-        codeInvalid: "Dat is geen thema dat uit Unsloth is gekopieerd.",
+        codeInvalid: "Dat is geen thema dat uit Unsloth+ is gekopieerd.",
         change: {
           palette: "Kleurthema",
           colors: "Kleuren en contrast",
@@ -3863,7 +3863,7 @@ export const nl = {
           background: "Achtergrondafbeelding",
         },
         warning: {
-          newerVersion: "Gemaakt met een nieuwere versie van Unsloth. Instellingen die deze versie niet kent, zijn overgeslagen.",
+          newerVersion: "Gemaakt met een nieuwere versie van Unsloth+. Instellingen die deze versie niet kent, zijn overgeslagen.",
           unknownPalette: "Onbekend kleurthema “{palette}”, in plaats daarvan wordt Standaard gebruikt.",
           unknown: "Onbekende instelling overgeslagen: {path}",
           invalid: "Ongeldige waarde vervangen: {path}",
@@ -3875,28 +3875,28 @@ export const nl = {
         sectionTitle: "Rendering",
         label: "GPU-rendering",
         description:
-          "Unsloth tekenen met je videokaart. Automatisch gebruikt deze waar bekend is dat het werkt. Wijzigingen worden toegepast nadat Unsloth opnieuw is gestart.",
+          "Unsloth+ tekenen met je videokaart. Automatisch gebruikt deze waar bekend is dat het werkt. Wijzigingen worden toegepast nadat Unsloth+ opnieuw is gestart.",
         auto: "Automatisch",
         on: "Aan",
         off: "Uit",
         oldWebkitWarning:
-          "WebKitGTK {version} op Wayland: GPU-rendering kan bij het starten crashen op NVIDIA met fractionele schaling (WebKit-bug 280210). Als dat gebeurt, schakelt Unsloth vanzelf terug naar CPU-rendering. Op WebKitGTK 2.50.4 leverde het geen meetbare versnelling op (in beide gevallen 8 fps), dus Aan wordt hier niet aanbevolen.",
+          "WebKitGTK {version} op Wayland: GPU-rendering kan bij het starten crashen op NVIDIA met fractionele schaling (WebKit-bug 280210). Als dat gebeurt, schakelt Unsloth+ vanzelf terug naar CPU-rendering. Op WebKitGTK 2.50.4 leverde het geen meetbare versnelling op (in beide gevallen 8 fps), dus Aan wordt hier niet aanbevolen.",
         oldDriverWarning:
-          "NVIDIA-stuurprogramma {version} op X11: Unsloth houdt GPU-rendering uit tot het stuurprogramma versie 590 of nieuwer is. Oudere stuurprogramma's lekken per frame een bestandsdescriptor, en het venster stopt binnen enkele minuten met tekenen.",
+          "NVIDIA-stuurprogramma {version} op X11: Unsloth+ houdt GPU-rendering uit tot het stuurprogramma versie 590 of nieuwer is. Oudere stuurprogramma's lekken per frame een bestandsdescriptor, en het venster stopt binnen enkele minuten met tekenen.",
         fallbackNote:
-          "GPU-rendering is bij het starten gecrasht op dit systeem, dus Unsloth gebruikt CPU-rendering.",
+          "GPU-rendering is bij het starten gecrasht op dit systeem, dus Unsloth+ gebruikt CPU-rendering.",
         tryAgain: "GPU opnieuw proberen",
         envOverride:
           "Ingesteld door de omgevingsvariabele {name}. Deze instelling heeft geen effect totdat die is verwijderd.",
         macNote:
           "macOS rendert altijd met de GPU. WebKit heeft geen ondersteunde optie om dit uit te schakelen.",
-        restartPending: "Start Unsloth opnieuw om toe te passen.",
+        restartPending: "Start Unsloth+ opnieuw om toe te passen.",
         restartNow: "Nu opnieuw starten",
         loadError: "Kan de instelling voor GPU-rendering niet laden.",
         saveError: "Kan de instelling voor GPU-rendering niet opslaan.",
-        restartError: "Kan Unsloth niet opnieuw starten.",
+        restartError: "Kan Unsloth+ niet opnieuw starten.",
         releaseMemory: "Ongebruikt VRAM vrijgeven",
-        releaseMemoryDescription: "Het NVIDIA-stuurprogramma houdt VRAM vast dat Unsloth niet meer gebruikt. Deze optie geeft het terug, zodat er meer overblijft voor modellen. Er komt een regel voor het stuurprogramma in ~/.nv die ook voor andere WebKitGTK-apps geldt.",
+        releaseMemoryDescription: "Het NVIDIA-stuurprogramma houdt VRAM vast dat Unsloth+ niet meer gebruikt. Deze optie geeft het terug, zodat er meer overblijft voor modellen. Er komt een regel voor het stuurprogramma in ~/.nv die ook voor andere WebKitGTK-apps geldt.",
       },
       theme: {
         title: "Visuele stijl",
@@ -3909,8 +3909,9 @@ export const nl = {
       palette: {
         label: "Thema",
         description:
-          "Kleuren die in heel Unsloth worden gebruikt, in de lichte en donkere modus.",
-        standard: "Standaard",
+          "Kleuren die in heel Unsloth+ worden gebruikt, in de lichte en donkere modus.",
+        		"unsloth-plus": "Unsloth+",
+		standard: "Standaard",
         moreThemes: "Meer thema's",
         christmas: "Fijne feestdagen",
         winter: "Winterthema's",
@@ -4005,7 +4006,7 @@ export const nl = {
         },
         uiFontSize: {
           label: "Lettergrootte interface",
-          description: "De basisgrootte voor de Unsloth-interface aanpassen.",
+          description: "De basisgrootte voor de Unsloth+-interface aanpassen.",
         },
         codeFontSize: {
           label: "Lettergrootte code",
@@ -4038,7 +4039,7 @@ export const nl = {
       language: {
         title: "Taal",
         label: "Weergavetaal",
-        description: "De taal die Unsloth gebruikt.",
+        description: "De taal die Unsloth+ gebruikt.",
         autoDetect: "Automatisch detecteren",
         search: "Talen zoeken",
         noResults: "Geen overeenkomende talen",
@@ -4071,7 +4072,7 @@ export const nl = {
     },
     resources: {
       title: "Systeem en engine",
-      description: "De hardware en opslag van deze Unsloth-server bewaken.",
+      description: "De hardware en opslag van deze Unsloth+-server bewaken.",
       liveUpdates: "Live-updates",
       floatingWindow: "Zwevend venster",
       monitorPage: "Pagina Monitor",
@@ -4083,7 +4084,7 @@ export const nl = {
       monitorWindowUnit: "min",
       showFloatingWindow: "Zwevend venster tonen",
       showFloatingWindowDescription:
-        "CPU-, RAM- en GPU-gebruik zichtbaar houden boven Unsloth.",
+        "CPU-, RAM- en GPU-gebruik zichtbaar houden boven Unsloth+.",
       liveMonitor: {
         title: "Live monitor",
         apiTitle: "API-monitor",
@@ -4102,11 +4103,11 @@ export const nl = {
         otherApps: "Andere apps",
         otherInUse: "Overig in gebruik",
         freeLabel: "Vrij",
-        unslothApp: "Unsloth-app",
-        unslothShare: "Aandeel van Unsloth tonen",
-        unslothShareDescription: "Verdeel het geheugen in wat Unsloth gebruikt, wat andere apps gebruiken en wat vrij is.",
+        unslothApp: "Unsloth+-app",
+        unslothShare: "Aandeel van Unsloth+ tonen",
+        unslothShareDescription: "Verdeel het geheugen in wat Unsloth+ gebruikt, wat andere apps gebruiken en wat vrij is.",
         modelBreakdown: "Uitsplitsen per model",
-        modelBreakdownDescription: "Verdeel het deel van Unsloth in de geheugenbalk over elk geladen model en de rest van de app.",
+        modelBreakdownDescription: "Verdeel het deel van Unsloth+ in de geheugenbalk over elk geladen model en de rest van de app.",
         autoOpen: "Zwevende monitor opent automatisch",
         autoOpenDescription:
           "Opent een klein paneel wanneer er API-verkeer binnenkomt.",
@@ -4147,7 +4148,7 @@ export const nl = {
         sharedWithSystemRam: "Gedeeld met systeem-RAM",
         estimatedAvailable: "Geschat beschikbaar: {value}",
         alsoSystemRam: "Kan daarnaast tot {value} systeem-RAM lenen",
-        llamaCppBuild: "Unsloth optimized llama.cpp {backend}-build",
+        llamaCppBuild: "Unsloth+ optimized llama.cpp {backend}-build",
         ggufInference: "Geheugen voor GGUF-modellen",
         unavailable: "niet beschikbaar",
         detecting: "Zoeken naar GPU's...",
@@ -4187,27 +4188,27 @@ export const nl = {
         title: "GGUF-inferentie-engine",
         label: "Rekenbackend",
         description:
-          "De backend die Unsloth optimized llama.cpp gebruikt om GGUF-modellen uit te voeren.",
-        runningOn: "Unsloth optimized llama.cpp draait momenteel op {backend}.",
-        hint: "Installeert de Unsloth optimized llama.cpp-build voor deze backend en behoudt die bij updates. Handig als de automatische keuze crasht of je GPU-stuurprogramma die niet ondersteunt. Alleen backends met een build voor deze machine worden getoond; training wordt niet beïnvloed.",
+          "De backend die Unsloth+ optimized llama.cpp gebruikt om GGUF-modellen uit te voeren.",
+        runningOn: "Unsloth+ optimized llama.cpp draait momenteel op {backend}.",
+        hint: "Installeert de Unsloth+ optimized llama.cpp-build voor deze backend en behoudt die bij updates. Handig als de automatische keuze crasht of je GPU-stuurprogramma die niet ondersteunt. Alleen backends met een build voor deze machine worden getoond; training wordt niet beïnvloed.",
         autoWith: "Automatisch ({backend})",
         unavailableOption: "{backend} ({reason})",
         unavailableHint: "{backend}: {hint}",
         unavailable: {
           rocmNotInstalled: "ROCm niet geïnstalleerd",
           rocmNoAccess: "geen toegang tot de GPU",
-          otherRelease: "vereist een Unsloth optimized llama.cpp-update",
+          otherRelease: "vereist een Unsloth+ optimized llama.cpp-update",
           checkFailed: "kon niet worden gecontroleerd",
           noBuild: "geen build voor deze computer",
         },
         apply: "Toepassen",
         applying: "Installeren...",
         applyHint:
-          "Downloadt de nieuwe build en start Unsloth optimized llama.cpp opnieuw. Een geladen model wordt ontladen.",
+          "Downloadt de nieuwe build en start Unsloth+ optimized llama.cpp opnieuw. Een geladen model wordt ontladen.",
         applyHintWithSize:
-          "Downloadt {size} en start Unsloth optimized llama.cpp opnieuw. Een geladen model wordt ontladen.",
-        switchedTo: "Unsloth optimized llama.cpp draait nu op {backend}.",
-        switchFailed: "Kan de Unsloth optimized llama.cpp-backend niet wijzigen.",
+          "Downloadt {size} en start Unsloth+ optimized llama.cpp opnieuw. Een geladen model wordt ontladen.",
+        switchedTo: "Unsloth+ optimized llama.cpp draait nu op {backend}.",
+        switchFailed: "Kan de Unsloth+ optimized llama.cpp-backend niet wijzigen.",
         switchInterrupted:
           "Het wisselen is onderbroken voordat het was voltooid.",
         envLocked:
@@ -4218,7 +4219,7 @@ export const nl = {
           hint: "Kies de llama.cpp-map met llama-server, of een build waarin die onder build/bin staat. De aangepaste runtime wordt gebruikt voor GGUF-chat, embeddings en ondersteunde spraakmodellen. Omgevingsvariabelen hebben nog steeds voorrang.",
           automatic: "Automatisch (meegeleverd)",
           bundled:
-            "Gebruikt de Unsloth optimized llama.cpp-runtime die door Unsloth is geïnstalleerd.",
+            "Gebruikt de Unsloth+ optimized llama.cpp-runtime die door Unsloth+ is geïnstalleerd.",
           active:
             "Je aangepaste llama-server wordt gebruikt bij het volgende laden van een model.",
           environmentManaged: "Beheerd door de omgevingsvariabele {variable}.",
@@ -4244,9 +4245,9 @@ export const nl = {
         },
         unsupported: {
           notInstalled:
-            "Er is geen beheerde Unsloth optimized llama.cpp-installatie gevonden, dus er is geen backend om te wisselen.",
+            "Er is geen beheerde Unsloth+ optimized llama.cpp-installatie gevonden, dus er is geen backend om te wisselen.",
           localLink:
-            "llama.cpp is een lokale map die je zelf hebt gekoppeld, dus Unsloth vervangt die niet.",
+            "llama.cpp is een lokale map die je zelf hebt gekoppeld, dus Unsloth+ vervangt die niet.",
           sourceBuild:
             "Deze llama.cpp is gebouwd vanuit de broncode, dus de backend kan hier niet worden gewijzigd.",
           customPath:
@@ -4257,7 +4258,7 @@ export const nl = {
             "Controles op updates zijn uitgeschakeld (UNSLOTH_DISABLE_UPDATE_CHECK=1), dus de beschikbare backends worden niet opgezocht.",
         },
         llamaBackendKeywords:
-          "Unsloth optimized llama.cpp backend gguf inferentie inference cuda rocm hip vulkan metal cpu gpu versneller accelerator prebuilt wisselen engine aangepast pad map directory llama-server uitvoerbaar bestand binary",
+          "Unsloth+ optimized llama.cpp backend gguf inferentie inference cuda rocm hip vulkan metal cpu gpu versneller accelerator prebuilt wisselen engine aangepast pad map directory llama-server uitvoerbaar bestand binary",
       },
       modelMemory: {
         title: "Model laden",
@@ -4282,12 +4283,12 @@ export const nl = {
         multiModelDescriptionAlways:
           "Het laden van een model ontlaadt nooit een ander model. Een model dat niet past, wordt niet geladen. Automatisch ontladen bij inactiviteit en training maken nog steeds geheugen vrij.",
         multiModelHint:
-          "Geldt voor chat-, spraak-, afbeeldings- en videomodellen. Elk geladen chatmodel beantwoordt de verzoeken die het noemen. Met meerdere GPU's probeert Unsloth een nieuw model op een GPU te plaatsen die door geen ander model wordt gebruikt. “Als ze passen” laat ongeveer 1 GB vrij. Een model dat naast andere wordt geladen, krijgt het geheugen dat zij vrijlaten, dus het kan met een kortere context starten. “Als ze passen” en “Altijd” ontladen nooit een model op een andere GPU.",
+          "Geldt voor chat-, spraak-, afbeeldings- en videomodellen. Elk geladen chatmodel beantwoordt de verzoeken die het noemen. Met meerdere GPU's probeert Unsloth+ een nieuw model op een GPU te plaatsen die door geen ander model wordt gebruikt. “Als ze passen” laat ongeveer 1 GB vrij. Een model dat naast andere wordt geladen, krijgt het geheugen dat zij vrijlaten, dus het kan met een kortere context starten. “Als ze passen” en “Altijd” ontladen nooit een model op een andere GPU.",
         allowOversizedLoad: "Te grote modellen toch laden",
         allowOversizedLoadDescription:
           "Afbeeldings- en videomodellen laden, ook als de geheugencontrole aangeeft dat ze niet passen.",
         allowOversizedLoadHint:
-          "Geldt waar de CPU en GPU één geheugenpool delen (Apple Silicon, geïntegreerde GPU's). Unsloth weigert te laden wanneer de geschatte grootte van de modelgewichten groter is dan het geheugen dat overblijft na het reserveren van ruimte voor het besturingssysteem. Als dit aan staat, wordt toch geprobeerd die modellen te laden. De schatting kan in beide richtingen verkeerd zijn: het laden van een te groot model kan mislukken, al het geheugen opgebruiken, de computer zwaar laten swappen of niet meer laten reageren, of Unsloth laten stoppen. Standaard uit.",
+          "Geldt waar de CPU en GPU één geheugenpool delen (Apple Silicon, geïntegreerde GPU's). Unsloth+ weigert te laden wanneer de geschatte grootte van de modelgewichten groter is dan het geheugen dat overblijft na het reserveren van ruimte voor het besturingssysteem. Als dit aan staat, wordt toch geprobeerd die modellen te laden. De schatting kan in beide richtingen verkeerd zijn: het laden van een te groot model kan mislukken, al het geheugen opgebruiken, de computer zwaar laten swappen of niet meer laten reageren, of Unsloth+ laten stoppen. Standaard uit.",
         mediaIdleUnloadDescription:
           "VRAM vrijmaken door de afbeeldings- en videomodellen na dit aantal seconden inactiviteit te ontladen. 0 houdt ze geladen, minimaal 60.",
         mlockVetoed:
@@ -4356,7 +4357,7 @@ export const nl = {
           label: "Cachebestanden",
           description:
             "{size} in caches, waarvan {reclaimable} nu kan worden gewist.",
-          hint: "Pakketdownloads, gecompileerde kernels en overdrachtscaches die Unsloth opnieuw opbouwt wanneer het ze nodig heeft. Gedownloade modellen, projecten, chats, instellingen en je Hugging Face-token worden hier nooit gewist.",
+          hint: "Pakketdownloads, gecompileerde kernels en overdrachtscaches die Unsloth+ opnieuw opbouwt wanneer het ze nodig heeft. Gedownloade modellen, projecten, chats, instellingen en je Hugging Face-token worden hier nooit gewist.",
           keywords:
             "cache caches opschonen purge prune wissen clear clean ruimte vrijmaken schijf uv pip npm bun triton inductor cuda numba matplotlib vllm gecompileerd compiled xet tijdelijk",
           measuring: "Cachegrootten meten...",
@@ -4378,7 +4379,7 @@ export const nl = {
           confirmDescription: "Hiermee komt ongeveer {size} vrij.",
           confirmOneTitle: "{name} wissen?",
           safety:
-            "Unsloth bouwt een cache opnieuw op wanneer het die weer nodig heeft. Gedownloade modellen, projecten, chats, instellingen en je Hugging Face-token blijven onaangetast.",
+            "Unsloth+ bouwt een cache opnieuw op wanneer het die weer nodig heeft. Gedownloade modellen, projecten, chats, instellingen en je Hugging Face-token blijven onaangetast.",
           hubCost:
             "Dit is de modelcache. Als je deze wist, worden die modellen opnieuw gedownload wanneer je ze weer gebruikt.",
           datasetsCost:
@@ -4401,7 +4402,7 @@ export const nl = {
             numba: "Numba-compileercache",
             matplotlib: "Matplotlib-lettertypecache",
             vllm: "vLLM-cache",
-            unslothCompiled: "Gecompileerde Unsloth-modules",
+            unslothCompiled: "Gecompileerde Unsloth+-modules",
             mlxDiffusion: "Voor Mac geconverteerde afbeeldingsmodellen",
             unslothFp8: "Naar FP8 omgezette modellen",
             hfXet: "Hugging Face-overdrachtscache",
@@ -4443,7 +4444,7 @@ export const nl = {
       vscodeNote:
         "VS Code is de uitzondering: deze opdracht voegt het aangeboden model toe aan de modellenlijst van Copilot Chat in VS Code (chatLanguageModels.json).",
       intro:
-        "verbindt Claude Code, Codex, DeepSeek Harness, Hermes, OpenClaw, OpenCode en andere agents met een model dat lokaal door Unsloth wordt aangeboden, volledig offline. Het draait een OpenAI-compatibele server en raakt de configuratiebestanden van je agent nooit aan.",
+        "verbindt Claude Code, Codex, DeepSeek Harness, Hermes, OpenClaw, OpenCode en andere agents met een model dat lokaal door Unsloth+ wordt aangeboden, volledig offline. Het draait een OpenAI-compatibele server en raakt de configuratiebestanden van je agent nooit aan.",
       readDocs: "Documentatie lezen",
       copy: "Kopiëren",
       copied: "Gekopieerd",
@@ -4468,13 +4469,13 @@ export const nl = {
       agentDocs: "Installatiedocumentatie voor {agent} openen",
       copyGeneratedCommand: "Gegenereerde opdracht kopiëren",
       automaticSettingsNote:
-        "Unsloth past automatisch de aanbevolen instellingen van het model toe als je geen flags hebt ingesteld.",
+        "Unsloth+ past automatisch de aanbevolen instellingen van het model toe als je geen flags hebt ingesteld.",
       configurationNote:
         "Je kunt ook elke configuratie aanpassen. Zie verderop of de",
       configurationDocs: "documentatie",
       configurationFlagsSuffix: "voor flags.",
       modelNote:
-        "Claude Code en Codex vereisen een GGUF-model dat door llama-server wordt aangeboden, of een MLX-model. Andere agents kunnen ook modellen op basis van Transformers gebruiken; verwijder --model om het model te gebruiken dat al in Unsloth is geladen.",
+        "Claude Code en Codex vereisen een GGUF-model dat door llama-server wordt aangeboden, of een MLX-model. Andere agents kunnen ook modellen op basis van Transformers gebruiken; verwijder --model om het model te gebruiken dat al in Unsloth+ is geladen.",
       health: {
         notDetected: "Niet gedetecteerd",
         terminal: "Controleer de instellingen van {agent} in de terminal.",
@@ -4482,7 +4483,7 @@ export const nl = {
       subagent: {
         title: "Een lokaal model als subagent gebruiken",
         description:
-          "Laat {agent} op het huidige model draaien en delegeer geselecteerde taken aan dit lokale Unsloth-model.",
+          "Laat {agent} op het huidige model draaien en delegeer geselecteerde taken aan dit lokale Unsloth+-model.",
         setupCommand: "Installatieopdracht",
         copySetupCommand: "Installatieopdracht voor subagent kopiëren",
         usagePrompt: "Typ daarna in {agent}:",
@@ -4494,7 +4495,7 @@ export const nl = {
       quickstart: {
         title: "Een opdracht samenstellen",
         description:
-          "Start een agent met het model dat momenteel in Unsloth is geladen. Laad eerst een model en vervang claude daarna door een van de ondersteunde agents hieronder.",
+          "Start een agent met het model dat momenteel in Unsloth+ is geladen. Laad eerst een model en vervang claude daarna door een van de ondersteunde agents hieronder.",
         noneDetected:
           "Er zijn geen ondersteunde agent-CLI's gevonden in je PATH.",
         installed: "Geïnstalleerd",
@@ -4514,9 +4515,9 @@ export const nl = {
       options: {
         title: "Veelgebruikte opties",
         description:
-          "Unsloth-flags worden eerst verwerkt; alles wat niet wordt herkend, wordt rechtstreeks doorgegeven aan de agent.",
+          "Unsloth+-flags worden eerst verwerkt; alles wat niet wordt herkend, wordt rechtstreeks doorgegeven aan de agent.",
         model:
-          "Selecteer een model. Zonder --model gebruikt unsloth start het model dat momenteel in Unsloth is geladen, en geeft een fout als er geen model is geladen.",
+          "Selecteer een model. Zonder --model gebruikt unsloth start het model dat momenteel in Unsloth+ is geladen, en geeft een fout als er geen model is geladen.",
         contextLength:
           "Stel de gevraagde contextlengte in (alias: --max-seq-length).",
         ggufVariant: "Kies de GGUF-kwantisatievariant.",
@@ -4527,10 +4528,10 @@ export const nl = {
         serve: "De automatische lokale server in- of uitschakelen.",
         launch:
           "De agent starten, of alleen de opdracht en omgeving weergeven.",
-        persist: "Door Unsloth beheerde agentopslag bewaren tussen runs.",
+        persist: "Door Unsloth+ beheerde agentopslag bewaren tussen runs.",
         asSubagent:
-          "Houd de bovenliggende agent op zijn huidige model en registreer Unsloth als lokale subagent (Claude Code, Codex, OpenClaw, Hermes, DeepSeek Harness, Mistral Vibe, OpenCode en Pi).",
-        apiKey: "Geef je Unsloth-API-sleutel op (of stel UNSLOTH_API_KEY in).",
+          "Houd de bovenliggende agent op zijn huidige model en registreer Unsloth+ als lokale subagent (Claude Code, Codex, OpenClaw, Hermes, DeepSeek Harness, Mistral Vibe, OpenCode en Pi).",
+        apiKey: "Geef je Unsloth+-API-sleutel op (of stel UNSLOTH_API_KEY in).",
         reasoning:
           "Redeneren gebruiken in de chat: aan, uit of automatisch. Automatisch volgt het chatsjabloon van het model, wat meestal aan betekent.",
         reasoningEffort:
@@ -4538,14 +4539,14 @@ export const nl = {
         yolo: "Goedkeuringsprompts overslaan. Alleen gebruiken in vertrouwde omgevingen.",
       },
       remote: {
-        title: "Verbinden met een externe Unsloth",
+        title: "Verbinden met een externe Unsloth+",
         description:
-          "Laat unsloth start verwijzen naar een Unsloth-instantie die elders draait door deze variabelen in te stellen vóór het starten (of geef --api-key direct op):",
+          "Laat unsloth start verwijzen naar een Unsloth+-instantie die elders draait door deze variabelen in te stellen vóór het starten (of geef --api-key direct op):",
       },
       passthrough: {
         title: "Agentargumenten doorgeven",
         description:
-          "Argumenten na de Unsloth-flags worden doorgestuurd naar de agent zelf, zodat eigen opdrachten zoals resume blijven werken:",
+          "Argumenten na de Unsloth+-flags worden doorgestuurd naar de agent zelf, zodat eigen opdrachten zoals resume blijven werken:",
       },
       claudeDesktop: {
         description:
@@ -4695,9 +4696,9 @@ export const nl = {
         "scrollen automatisch scrollen volgen onderaan springen streamen genereren weergave vergrendelen vasthouden handmatig scroll autoscroll auto-scroll follow bottom manual",
       replyNotification: "Melden wanneer een antwoord klaar is",
       replyNotificationDescription:
-        "Een systeemmelding tonen wanneer een antwoord klaar is terwijl Unsloth geminimaliseerd is of op de achtergrond draait.",
+        "Een systeemmelding tonen wanneer een antwoord klaar is terwijl Unsloth+ geminimaliseerd is of op de achtergrond draait.",
       replyNotificationBlocked:
-        "Meldingen zijn geblokkeerd. Sta ze toe voor Unsloth in je browser- of systeeminstellingen en probeer het opnieuw.",
+        "Meldingen zijn geblokkeerd. Sta ze toe voor Unsloth+ in je browser- of systeeminstellingen en probeer het opnieuw.",
       replyNotificationKeywords:
         "melden melding waarschuwing klaar voltooid gereed antwoord reactie achtergrond geminimaliseerd bureaublad geluid notify notification alert done reply",
       showLinkPreviews: "Linkvoorbeelden",
@@ -4734,7 +4735,7 @@ export const nl = {
       temporaryByDefault: "Nieuwe chats als tijdelijk starten",
       temporaryByDefaultDescription: "Nieuwe chats komen pas in je geschiedenis als je ze opslaat.",
       temporaryByDefaultHint:
-        "Geldt voor Nieuwe chat en bij het openen van Unsloth. Chats in een project of zijbalksectie en chats met een personage worden nog steeds opgeslagen. Zet het voor één chat uit met de knop voor tijdelijke chats bovenaan.",
+        "Geldt voor Nieuwe chat en bij het openen van Unsloth+. Chats in een project of zijbalksectie en chats met een personage worden nog steeds opgeslagen. Zet het voor één chat uit met de knop voor tijdelijke chats bovenaan.",
       projectAttachments: "Bestanden delen binnen een project",
       projectAttachmentsDescription:
         "Nieuwe chatbijlagen beschikbaar maken voor elke chat in het project.",
@@ -4776,7 +4777,7 @@ export const nl = {
       toolResultLimitDescription:
         "Aantal tekens van één Python-, Terminal- of MCP-toolresultaat dat het model leest. Standaard is {count}.",
       toolResultLimitHint:
-        "Langere Python- en Terminal-uitvoer wordt opgeslagen in een bestand dat het model in delen kan lezen. Een hogere limiet geldt voor modellen die in Unsloth draaien, en kleine contextvensters krijgen nog steeds minder. API-modellen houden de standaardwaarde, tenzij je die verlaagt.",
+        "Langere Python- en Terminal-uitvoer wordt opgeslagen in een bestand dat het model in delen kan lezen. Een hogere limiet geldt voor modellen die in Unsloth+ draaien, en kleine contextvensters krijgen nog steeds minder. API-modellen houden de standaardwaarde, tenzij je die verlaagt.",
       toolResultLimitDefault: "{count} (standaard)",
       toolResultLimitLocked: "Ingesteld door UNSLOTH_TOOL_RESULT_MAX_CHARS",
       toolResultLimitLoadError: "Kan de lengte van tooluitvoer niet laden.",
@@ -4915,7 +4916,7 @@ export const nl = {
       importFailed: "Importeren mislukt.",
       importFromSource: "Importeren uit {source}",
       importFromSourceDescription:
-        "Kopieer je {source}-gesprekken naar Unsloth, gegroepeerd per project waartoe ze behoren.",
+        "Kopieer je {source}-gesprekken naar Unsloth+, gegroepeerd per project waartoe ze behoren.",
       importingAction: "Importeren...",
       importedSourceOneChat: "1 gesprek geïmporteerd uit {source}.",
       importedSourceChatCount: "{count} gesprekken geïmporteerd uit {source}.",
@@ -4924,12 +4925,12 @@ export const nl = {
       importedSourcePartial:
         "Sommige {source}-gesprekken konden niet worden geïmporteerd.",
       documentsNotImported: "Sommige documenten konden niet worden geïmporteerd.",
-      importFromUnsloth: "Importeren uit een andere Unsloth-installatie",
+      importFromUnsloth: "Importeren uit een andere Unsloth+-installatie",
       importFromUnslothDescription:
-        "Voeg chats en projecten samen uit een andere Unsloth-installatie, zoals een oudere of een kopie van een andere computer.",
+        "Voeg chats en projecten samen uit een andere Unsloth+-installatie, zoals een oudere of een kopie van een andere computer.",
       importFromUnslothDialogDescription:
         "Chats en projecten worden naast die van jou gekopieerd. Dezelfde map opnieuw importeren voegt alleen toe wat nieuw is.",
-      importFromUnslothFolder: "Unsloth-map",
+      importFromUnslothFolder: "Unsloth+-map",
       importFromUnslothFolderHint:
         "De map die studio.db bevat, meestal .unsloth/studio in de thuismap van de andere installatie.",
       importFromUnslothFound: "Gevonden op deze computer",
@@ -5138,7 +5139,7 @@ export const nl = {
         running: "Back-up maken… {percent}%",
         checking: "Controleren… {percent}%",
         schedule: "Automatische back-ups",
-        scheduleDescription: "Worden gemaakt zolang Unsloth draait.",
+        scheduleDescription: "Worden gemaakt zolang Unsloth+ draait.",
         off: "Uit",
         daily: "Elke dag",
         every3Days: "Om de 3 dagen",
@@ -5146,7 +5147,7 @@ export const nl = {
         keep: "Automatische back-ups om te bewaren",
         keepDescription: "Oudere worden verwijderd. Back-ups die je zelf maakt blijven altijd bewaard.",
         media: "Afbeeldingen, video en audio opnemen",
-        mediaDescription: "Media die in Unsloth zijn gemaakt. Back-ups worden veel groter.",
+        mediaDescription: "Media die in Unsloth+ zijn gemaakt. Back-ups worden veel groter.",
         folder: "Back-upmap",
         chooseFolder: "Kies een back-upmap",
         list: "Je back-ups",
@@ -5155,8 +5156,8 @@ export const nl = {
         automatic: "Automatisch",
         restore: "Herstellen",
         restoreTitle: "Deze back-up herstellen?",
-        restoreDescription: "Hiermee worden je chats, bestanden en instellingen vervangen zodra Unsloth opnieuw start. Bestanden worden teruggezet in de standaardmappen. Bestanden in zelfgekozen mappen blijven staan.",
-        pending: "Herstart Unsloth om {name} te herstellen.",
+        restoreDescription: "Hiermee worden je chats, bestanden en instellingen vervangen zodra Unsloth+ opnieuw start. Bestanden worden teruggezet in de standaardmappen. Bestanden in zelfgekozen mappen blijven staan.",
+        pending: "Herstart Unsloth+ om {name} te herstellen.",
         cancelRestore: "Herstel annuleren",
         restored: "{name} is hersteld. Je eerdere gegevens staan in {folder}. Bestanden uit zelfgekozen mappen staan daar nog steeds.",
         deleteTitle: "Deze back-up verwijderen?",
@@ -5187,12 +5188,12 @@ export const nl = {
       description: "Beheer providers en externe verbindingen.",
     },
     remoteLan: {
-      toolsPaused: "Unsloth-tools en gekoppelde apps zijn gepauzeerd voor deze link voor externe toegang.",
+      toolsPaused: "Unsloth+-tools en gekoppelde apps zijn gepauzeerd voor deze link voor externe toegang.",
       imagePaused: "Afbeelding maken is ook gepauzeerd.",
       allowToolCalls: "Toolaanroepen toestaan",
       title: "Extern en LAN",
       description:
-        "Bereik deze Unsloth vanaf je andere apparaten, via je lokale netwerk of een tijdelijke openbare URL.",
+        "Bereik deze Unsloth+ vanaf je andere apparaten, via je lokale netwerk of een tijdelijke openbare URL.",
     },
     apiKeys: {
       requestUsage: {
@@ -5202,7 +5203,7 @@ export const nl = {
       remoteToolsOnly: {
         label: "Tools nooit op deze computer uitvoeren",
         description:
-          "Als de externe Unsloth een tool niet kan uitvoeren, wordt je bericht niet verzonden.",
+          "Als de externe Unsloth+ een tool niet kan uitvoeren, wordt je bericht niet verzonden.",
       },
       firstTokenWait: {
         useSettings: "Limiet uit instellingen",
@@ -5210,7 +5211,7 @@ export const nl = {
       },
       title: "API",
       description:
-        "Toegang tot Unsloth via de met OpenAI en Anthropic compatibele API.",
+        "Toegang tot Unsloth+ via de met OpenAI en Anthropic compatibele API.",
       readDocs: "API-documentatie lezen",
       noAccess: "Nog geen API-toegang.",
       accessTokens: "Toegangstokens",
@@ -5231,7 +5232,7 @@ export const nl = {
       expiresInDaysHint: "Verloopt over {n} dagen",
       accessFull: "Volledige toegang",
       accessInference: "Alleen inferentie",
-      accessFullHint: "Kan de volledige Unsloth API gebruiken, inclusief modellen laden, downloaden en verwijderen",
+      accessFullHint: "Kan de volledige Unsloth+ API gebruiken, inclusief modellen laden, downloaden en verwijderen",
       accessInferenceHint: "Kan chatten met geladen modellen en ze weergeven, maar kan geen modellen laden, ontladen of downloaden en geen instellingen wijzigen",
       accessInferenceBadge: "Inferentie",
       accessSwitchAllow: "Wisselen van model toestaan",
@@ -5261,7 +5262,7 @@ export const nl = {
       osWindows: "Windows",
       secureHttps: "Beveiligde HTTPS",
       secureHttpsHint:
-        "De 0.0.0.0-poort is nog steeds wereldwijd bereikbaar. Start Unsloth voor volledige beveiliging met --secure om alleen deze HTTPS-link beschikbaar te maken.",
+        "De 0.0.0.0-poort is nog steeds wereldwijd bereikbaar. Start Unsloth+ voor volledige beveiliging met --secure om alleen deze HTTPS-link beschikbaar te maken.",
       copyTunnelUrl: "Tunnel-URL kopiëren",
       copySnippet: "Fragment kopiëren",
       copy: "Kopiëren",
@@ -5406,36 +5407,36 @@ export const nl = {
       mcp: {
         title: "Agenttoegang (MCP)",
         description:
-          "Laat codeeragents zoals Claude Code en Codex Unsloth gebruiken via MCP.",
+          "Laat codeeragents zoals Claude Code en Codex Unsloth+ gebruiken via MCP.",
         enable: "Agentverbindingen toestaan",
         enableDescription:
-          "Biedt /mcp/ aan voor verzoeken met een Unsloth-API-sleutel.",
+          "Biedt /mcp/ aan voor verzoeken met een Unsloth+-API-sleutel.",
         lockedByEnv: "Ingesteld door {name}.",
         loadError: "Kan instellingen voor agenttoegang niet laden.",
         saveError: "Kan de instelling voor agenttoegang niet opslaan.",
         agent: "Agent",
         exportKeyHint:
-          "Stel {name} in op een Unsloth-API-sleutel voordat je de agent start.",
+          "Stel {name} in op een Unsloth+-API-sleutel voordat je de agent start.",
         configFileHint: "Voeg dit toe aan {path}.",
         keywords:
           "mcp model context protocol agents claude codex tools toegang verbinding",
       },
     },
     mcp: {
-      title: "Unsloth MCP",
-      keyHint: "Agents melden zich aan met een Unsloth-API-sleutel.",
+      title: "Unsloth+ MCP",
+      keyHint: "Agents melden zich aan met een Unsloth+-API-sleutel.",
       createKey: "Een API-sleutel maken",
       tools: {
         title: "Tools",
         count: "{on} van {total} aan",
         choose: "Tools kiezen",
-        dialogTitle: "Unsloth MCP-tools",
+        dialogTitle: "Unsloth+ MCP-tools",
         allTools: "Alle tools",
         selectAll: "Alles selecteren",
         selectNone: "Niets selecteren",
         description:
           "Elke tool die aan staat telt mee in wat agents lezen voordat ze beginnen, dus zet uit wat je niet nodig hebt. Agents zien een uitgezette tool nooit, en aanroepen ervan worden geweigerd. Al verbonden agents zien de wijziging als ze opnieuw verbinden.",
-        saveError: "Kon de instelling voor Unsloth MCP-tools niet opslaan.",
+        saveError: "Kon de instelling voor Unsloth+ MCP-tools niet opslaan.",
         chatNote: "De chat krijgt nooit {tools}.",
         groups: {
           models: "Modellen",
@@ -5512,11 +5513,11 @@ export const nl = {
       title: "Over",
       description:
         "Documentatie, releaseopmerkingen, feedback en buildinformatie.",
-      studioVersion: "Unsloth-versie",
+      studioVersion: "Unsloth+-versie",
       packageVersion: "Pakketversie",
       backendVersion: "Backendversie",
       desktopAppVersionUnavailable: "Niet beschikbaar",
-      llamaCppVersion: "Unsloth optimized llama.cpp-versie",
+      llamaCppVersion: "Unsloth+ optimized llama.cpp-versie",
       audioCppVersion: "audio.cpp-versie",
       mlxVersion: "MLX-versie",
       fastflowlmVersion: "FastFlowLM-versie",
@@ -5525,7 +5526,7 @@ export const nl = {
       engines: {
         title: "Engines",
         description:
-          "De runtimes die Unsloth gebruikt om modellen uit te voeren. Updates worden op de achtergrond geïnstalleerd, zonder herstart.",
+          "De runtimes die Unsloth+ gebruikt om modellen uit te voeren. Updates worden op de achtergrond geïnstalleerd, zonder herstart.",
         updatesLabel: "Engine-updates",
         notInstalled: "Niet geïnstalleerd",
         available: "{version} beschikbaar",
@@ -5535,7 +5536,7 @@ export const nl = {
         checkFailed:
           "Kan niet controleren op updates. Probeer het later opnieuw.",
         unsupported:
-          "De engines van deze installatie worden buiten Unsloth beheerd.",
+          "De engines van deze installatie worden buiten Unsloth+ beheerd.",
         checkForUpdates: "Controleren op updates",
         update: "Bijwerken",
         updating: "Bijwerken...",
@@ -5560,24 +5561,24 @@ export const nl = {
         studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Open source onder de GNU AGPL v3.0.",
-        libraryLabel: "Unsloth Core",
+        libraryLabel: "Unsloth+ Core",
         libraryLicense: "Apache-2.0",
         libraryDescription: "Gelicentieerd onder Apache 2.0.",
       },
       dangerZone: "Gevarenzone",
-      shutDownStudio: "Unsloth afsluiten",
+      shutDownStudio: "Unsloth+ afsluiten",
       shutDownStudioDescription:
-        "Stopt de Unsloth-server en beëindigt je sessie.",
+        "Stopt de Unsloth+-server en beëindigt je sessie.",
       shutDown: "Afsluiten",
       update: {
-        title: "Unsloth bijwerken",
+        title: "Unsloth+ bijwerken",
         commandText: "Tekst van {label}",
         copied: "Gekopieerd",
         copyCommand: "Opdracht kopiëren",
         commandCopied: "{label} gekopieerd",
         copyNamedCommand: "{label} kopiëren",
-        checkingInstall: "Controleren hoe Unsloth is geïnstalleerd...",
-        installIntro: "Unsloth installeren of bijwerken:",
+        checkingInstall: "Controleren hoe Unsloth+ is geïnstalleerd...",
+        installIntro: "Unsloth+ installeren of bijwerken:",
         localUpdateHeading: "Lokale update",
         installCommandUnix: "Installatieopdracht voor macOS/Linux",
         installCommandWindows: "Installatieopdracht voor Windows",
@@ -5591,14 +5592,14 @@ export const nl = {
           "Installatie vanuit broncode of VCS-pakket gedetecteerd. Installeer opnieuw vanaf het oorspronkelijke lokale pad of de Git-URL.",
         repoCheckoutFallback:
           "Als je de repository-checkout nog hebt, voer je daaruit het lokale installatieprogramma uit:",
-        restartAfterUpdate: "Start Unsloth opnieuw na het bijwerken.",
+        restartAfterUpdate: "Start Unsloth+ opnieuw na het bijwerken.",
         dockerInstallDetected: "Docker-installatie gedetecteerd. Voer deze opdrachten uit op de host, niet in de container.",
-        dockerUpdateInPlace: "Ter plekke bijwerken, met <container> vervangen door de naam of ID van de container. Unsloth start vanzelf opnieuw, en de update blijft tot de container wordt verwijderd:",
+        dockerUpdateInPlace: "Ter plekke bijwerken, met <container> vervangen door de naam of ID van de container. Unsloth+ start vanzelf opnieuw, en de update blijft tot de container wordt verwijderd:",
         dockerUpdateCommand: "Docker-updateopdracht",
-        dockerPullThenRecreate: "Om naar de nieuwste image te gaan: haal hem op, verwijder dan de container en start hem opnieuw met dezelfde docker run-opdracht en dezelfde volumes. De volumes bewaren de gegevens van Unsloth:",
+        dockerPullThenRecreate: "Om naar de nieuwste image te gaan: haal hem op, verwijder dan de container en start hem opnieuw met dezelfde docker run-opdracht en dezelfde volumes. De volumes bewaren de gegevens van Unsloth+:",
         dockerPullCommand: "docker pull-opdracht",
-        dockerDataNotKept: "De gegevens van Unsloth staan niet op een volume met een naam of in een map op de host, dus je account, chats, projecten en getrainde modellen gaan verloren wanneer deze container wordt verwijderd.",
-        dockerCopyData: "Kopieer ze naar een nieuw volume voordat je naar de nieuwste image gaat om ze te behouden. De opdracht stopt Unsloth eerst. Bestanden in andere mappen van de container worden niet gekopieerd. Voer hem in Windows uit in de Opdrachtprompt (cmd), omdat PowerShell de kopie kan beschadigen:",
+        dockerDataNotKept: "De gegevens van Unsloth+ staan niet op een volume met een naam of in een map op de host, dus je account, chats, projecten en getrainde modellen gaan verloren wanneer deze container wordt verwijderd.",
+        dockerCopyData: "Kopieer ze naar een nieuw volume voordat je naar de nieuwste image gaat om ze te behouden. De opdracht stopt Unsloth+ eerst. Bestanden in andere mappen van de container worden niet gekopieerd. Voer hem in Windows uit in de Opdrachtprompt (cmd), omdat PowerShell de kopie kan beschadigen:",
         dockerCopyDataCommand: "Docker-kopieeropdracht",
         dockerPullThenAddVolume: "Haal daarna de nieuwste image op, verwijder de container en start hem opnieuw met dezelfde docker run-opdracht, aangevuld met de volume-optie hieronder:",
         dockerModelsNotKept: "Gedownloade modellen staan niet op een volume met een naam of in een map op de host, dus ze gaan verloren wanneer deze container wordt verwijderd. De volume-optie hieronder bewaart de modellen die je daarna downloadt. Het volume begint leeg en brengt de modellen die je nu hebt niet terug.",
@@ -5613,14 +5614,14 @@ export const nl = {
         desktopAvailableDescription:
           "Werk nu bij; de desktop-app start opnieuw wanneer dit klaar is.",
         desktopExternalServer:
-          "Verbonden met een Unsloth-server op poort {port} die deze app niet heeft gestart, zoals `unsloth studio` in een terminal. Bijwerken stopt eerst die server.",
+          "Verbonden met een Unsloth+-server op poort {port} die deze app niet heeft gestart, zoals `unsloth studio` in een terminal. Bijwerken stopt eerst die server.",
         desktopManualInstall:
           "Open de releasepagina om het nieuwste Linux-pakket te installeren.",
         desktopCheckFailed: "Kan niet controleren op updates",
         desktopCheckFailedDescription:
           "Controleer je verbinding en probeer het opnieuw.",
         desktopCurrent: "Desktop-app is up-to-date",
-        desktopCurrentDescription: "Unsloth blijft automatisch controleren.",
+        desktopCurrentDescription: "Unsloth+ blijft automatisch controleren.",
         checkForUpdates: "Controleren op updates",
         checkAgain: "Opnieuw controleren",
         retryCheck: "Opnieuw proberen",
@@ -5629,7 +5630,7 @@ export const nl = {
         stopServerAndUpdate: "Server stoppen en bijwerken",
         openReleasePage: "Releasepagina openen",
         unknownInstall:
-          "Kan niet detecteren hoe Unsloth is geïnstalleerd. Gebruik voor installaties via het installatieprogramma of PyPI de opdrachten hierboven.",
+          "Kan niet detecteren hoe Unsloth+ is geïnstalleerd. Gebruik voor installaties via het installatieprogramma of PyPI de opdrachten hierboven.",
         localCheckout:
           "Voer voor installaties vanuit een lokale checkout het lokale installatieprogramma uit vanuit die checkout:",
         docs: "Installatiedocumentatie:",
@@ -6166,7 +6167,7 @@ export const nl = {
       grpoTemperature: "Temperatuur",
       grpoBeta: "KL-coëfficiënt (beta)",
       grpoLossType: "Verliestype",
-      grpoUnslothDefault: "Unsloth-standaard",
+      grpoUnslothDefault: "Unsloth+-standaard",
       grpoUseVllm: "Genereren met vLLM",
       grpoUseVllmTooltip: "Snellere generatie als vLLM is geïnstalleerd. Uit gebruikt Hugging Face generate.",
       grpoVllmMemory: "vLLM-aandeel GPU-geheugen",
@@ -6273,7 +6274,7 @@ export const nl = {
         adamwTorch: "AdamW (PyTorch)",
         adamwTorchFused: "AdamW (PyTorch Fused)",
         adamwTorch8bit: "AdamW 8-bit (torchao)",
-        adamw4bitUnsloth: "AdamW 4-bit (Unsloth)",
+        adamw4bitUnsloth: "AdamW 4-bit (Unsloth+)",
         lion8bit: "Lion 8-bit",
         pagedLion8bit: "Paged Lion 8-bit",
         ademamix8bit: "AdEMAMix 8-bit",
@@ -6410,7 +6411,7 @@ export const nl = {
         decisionColumnsMissing:
           "Beslissingsmodellen hebben de kolommen state, questions en gold (of answers) nodig. Ontbrekend: {columns}.",
         decisionOwnerOnly:
-          "Alleen de eigenaar van Unsloth kan beslissingsmodellen finetunen.",
+          "Alleen de eigenaar van Unsloth+ kan beslissingsmodellen finetunen.",
         hfDatasetRequired: "Selecteer eerst een Hugging Face-dataset.",
         hfDatasetSplitRequired:
           "Selecteer of voer eerst een trainingssplit in.",
@@ -6419,7 +6420,7 @@ export const nl = {
       },
       startFailed: "Kan training niet starten",
       startUnconfirmed:
-        "Unsloth kan niet bevestigen of de training is gestart. Status wordt op de achtergrond gecontroleerd.",
+        "Unsloth+ kan niet bevestigen of de training is gestart. Status wordt op de achtergrond gecontroleerd.",
       stopFailed: "Kan training niet stoppen",
       trainingStillActiveTitle: "Training nog actief",
       stopBeforeConfig:
@@ -6731,7 +6732,7 @@ export const nl = {
     clearSearch: "Zoekopdracht wissen",
     readOnlyClaude:
       "Alleen-lezen: gevonden in ~/.claude/skills. Bewerk het bestand daar.",
-    readOnlyBundled: "Alleen-lezen: meegeleverd met Unsloth.",
+    readOnlyBundled: "Alleen-lezen: meegeleverd met Unsloth+.",
     readOnlyLinked:
       "Alleen-lezen: dit item is een link. Bewerk de bestanden op hun eigen locatie.",
     characters: "{count} tekens",
@@ -6743,7 +6744,7 @@ export const nl = {
       "Opgeslagen in ~/.agents/skills. Maak, bewerk en verwijder ze hier.",
     sectionClaudeHint:
       "Gevonden in ~/.claude/skills. Hier alleen-lezen; bewerk de bestanden daar.",
-    sectionBundledHint: "Meegeleverd met Unsloth. Alleen-lezen.",
+    sectionBundledHint: "Meegeleverd met Unsloth+. Alleen-lezen.",
     linked: "Link",
     agentOnly: "Alleen agent",
     agentOnlyHint: "user-invocable: false. Het model kan deze skill laden, maar hij wordt niet aangeboden in het @-menu.",
@@ -7117,7 +7118,7 @@ export const nl = {
       examplesHint: "Voorbeeldgesprekken die laten horen hoe het personage praat. Begin elk voorbeeld met <START>.",
       promptSection: "Prompt-overschrijvingen",
       systemPrompt: "Instructies",
-      systemPromptHint: "Vervangt de rollenspelinstructies van Unsloth voor dit personage. Schrijf {{original}} om ze te behouden en aan te vullen. Wordt niet gebruikt in groepschats.",
+      systemPromptHint: "Vervangt de rollenspelinstructies van Unsloth+ voor dit personage. Schrijf {{original}} om ze te behouden en aan te vullen. Wordt niet gebruikt in groepschats.",
       postHistory: "Laatste instructies",
       postHistoryHint: "Verzonden na de chat, vlak voor elk antwoord van het personage.",
       characterNote: "Personagenotitie",
@@ -7144,7 +7145,7 @@ export const nl = {
       discard: "Negeren",
       keepEditing: "Verder bewerken",
       macrosHint: "{{char}} en {{user}} worden de naam van het personage en die van jou.",
-      importedNote: "Geïmporteerd uit een {spec}-kaart. Velden die Unsloth niet bewerkt, blijven bewaard voor export.",
+      importedNote: "Geïmporteerd uit een {spec}-kaart. Velden die Unsloth+ niet bewerkt, blijven bewaard voor export.",
     },
     lorebook: {
       hint: "Feiten die alleen aan de prompt worden toegevoegd wanneer hun trefwoorden in recente berichten voorkomen.",
@@ -7260,7 +7261,7 @@ export const nl = {
       viewPrompt: "Prompt bekijken",
       promptTitle: "Wat het model ontvangt",
       promptHint: "Wordt vóór de chat verzonden voor het volgende antwoord van {name}. Onder elk deel staat waar het wordt ingesteld.",
-      sourceBuiltIn: "Ingebouwd in Unsloth",
+      sourceBuiltIn: "Ingebouwd in Unsloth+",
       sourceCard: "Personagekaart",
       sourceChat: "Deze chat",
       lorebookInUse: "Lore in gebruik",
@@ -7486,15 +7487,15 @@ export const nl = {
       model: "Model",
       modelLoaded: "Het model dat geladen is",
       modelNote:
-        "Als dit model niet geladen is wanneer de taak wordt uitgevoerd, vraagt Unsloth het eerst.",
+        "Als dit model niet geladen is wanneer de taak wordt uitgevoerd, vraagt Unsloth+ het eerst.",
       modelNoteAllowed:
-        "Laadt dit model alleen terwijl je niet met Unsloth bezig bent en zet daarna terug wat je had.",
+        "Laadt dit model alleen terwijl je niet met Unsloth+ bezig bent en zet daarna terug wat je had.",
       modelMissing: "{model} (niet op dit apparaat)",
       modelIncompatible: "{model} (ondersteunt geen tekstuitvoer)",
       modelAdapter: "{model} is een adapter. Kies het model waarin je hem hebt samengevoegd of naar hebt geëxporteerd.",
       allowLoad: "Automatisch wisselen als ik weg ben",
       allowLoadHint:
-        "Wanneer deze taak aan de beurt is en je Unsloth 5 minuten niet hebt gebruikt, wordt dit model zonder te vragen geladen, wordt de taak uitgevoerd en wordt daarna teruggeschakeld naar het model dat je had. Als je op dat moment Unsloth gebruikt of aan het trainen bent, wordt de uitvoering overgeslagen en blijft je model ongemoeid. Als dit uit staat, vraagt Unsloth het voordat er wordt geladen.",
+        "Wanneer deze taak aan de beurt is en je Unsloth+ 5 minuten niet hebt gebruikt, wordt dit model zonder te vragen geladen, wordt de taak uitgevoerd en wordt daarna teruggeschakeld naar het model dat je had. Als je op dat moment Unsloth+ gebruikt of aan het trainen bent, wordt de uitvoering overgeslagen en blijft je model ongemoeid. Als dit uit staat, vraagt Unsloth+ het voordat er wordt geladen.",
       reasoning: "Denkinspanning",
       reasoningDefault: "Standaard",
       reasoningLowest: "Laagst",
@@ -7514,11 +7515,11 @@ export const nl = {
       modelLoadFailed:
         "Kan het model van de taak niet laden. Controleer of het nog is gedownload in Modelhub.",
       modelBusy:
-        "Overgeslagen omdat je Unsloth aan het gebruiken was, dus je model is ongemoeid gelaten.",
+        "Overgeslagen omdat je Unsloth+ aan het gebruiken was, dus je model is ongemoeid gelaten.",
       connectionUnavailable: "De verbinding van de taak ontbreekt of is uitgeschakeld. Controleer deze in Modelaanbieders.",
       timeout: "Het model deed er te lang over om te antwoorden.",
       cancelled: "De uitvoering is gestopt voordat deze klaar was.",
-      interrupted: "Unsloth is gesloten voordat de uitvoering klaar was.",
+      interrupted: "Unsloth+ is gesloten voordat de uitvoering klaar was.",
       empty: "Het model gaf een leeg antwoord.",
       timeLimit: "De uitvoering bereikte de tijdslimiet.",
       toolsDisabled: "Tools staan uit op deze server, dus de taak kon niet draaien.",
@@ -7535,7 +7536,7 @@ export const nl = {
       description:
         "“{title}” draait op {model}, dat niet geladen is. Bij uitvoeren wordt {model} geladen totdat de taak klaar is, waarna wordt teruggezet wat je had.",
       always:
-        "Niet meer vragen. Alleen wisselen als ik niet met Unsloth bezig ben.",
+        "Niet meer vragen. Alleen wisselen als ik niet met Unsloth+ bezig ben.",
       notNow: "Niet nu",
       load: "Laden en uitvoeren",
     },
@@ -7547,7 +7548,7 @@ export const nl = {
       view: "Bekijken",
     },
     notificationBody:
-      "Je geplande taak is voltooid. Open Unsloth om het antwoord te lezen.",
+      "Je geplande taak is voltooid. Open Unsloth+ om het antwoord te lezen.",
   },
   library: {
     tabs: {
@@ -7712,7 +7713,7 @@ export const nl = {
         "Spraak, muziek en stems die je op de pagina Audio maakt, verschijnen hier.",
       modelsTitle: "Nog geen gefinetunede modellen",
       modelsDescription:
-        "Modellen die je in Unsloth traint of exporteert, verschijnen hier.",
+        "Modellen die je in Unsloth+ traint of exporteert, verschijnen hier.",
       createFolder: "Map maken",
       generateImage: "Een afbeelding genereren",
       generateVideo: "Een video genereren",
@@ -8242,7 +8243,7 @@ export const nl = {
     signInToChange:
       "Log één keer in met de vooraf ingestelde inloggegevens om het wachtwoord te wijzigen.",
     alreadyUpdated: "Wachtwoord is al bijgewerkt. Gebruik het inlogscherm.",
-    busy: "Unsloth is bezig. Probeer het zo opnieuw.",
+    busy: "Unsloth+ is bezig. Probeer het zo opnieuw.",
     updateFailed: "Wachtwoord bijwerken mislukt.",
     loadFailed: "Laden mislukt.",
     failed: "Verificatie mislukt.",
@@ -8316,7 +8317,7 @@ export const nl = {
     noItemisedNotes:
       "Deze build is ouder dan gespecificeerde release notes, dus de wijzigingen kunnen niet worden vergeleken.",
     compareFailed: "Kan deze releases niet vergelijken.",
-    llamaChangesLabel: "Nieuwe Unsloth optimized llama.cpp-wijzigingen van {from} tot {to}",
+    llamaChangesLabel: "Nieuwe Unsloth+ optimized llama.cpp-wijzigingen van {from} tot {to}",
     showingChanges: "{shown} van {total} wijzigingen getoond",
     noCarriedChanges:
       "Er zijn geen nieuwe overgenomen wijzigingen vermeld voor deze build.",
@@ -8332,7 +8333,7 @@ export const nl = {
   },
   desktopStartup: {
     checking: "Controleren...",
-    installPrompt: "Klik op Aan de slag om Unsloth te installeren.",
+    installPrompt: "Klik op Aan de slag om Unsloth+ te installeren.",
     getStarted: "Aan de slag",
     chatOnly: "Alleen chat: kleinere installatie, geen training",
     installLocation: "Installatielocatie:",
@@ -8351,7 +8352,7 @@ export const nl = {
       preparingDetail: "Controleren wat deze computer nodig heeft.",
       downloading: "Vereiste onderdelen downloaden...",
       downloadingDetail: "Je lokale omgeving maken.",
-      installing: "Unsloth installeren...",
+      installing: "Unsloth+ installeren...",
       installingDetail: "Lokale AI-tools instellen...",
       finishing: "Installatie voltooien...",
       finishingDetail: "Alles klaarmaken.",
@@ -8377,7 +8378,7 @@ export const nl = {
       upgradeFailed: "Kan niet upgraden naar de volledige installatie",
       updateFailed: "Update mislukt",
     },
-    closing: "Unsloth Desktop sluiten...",
+    closing: "Unsloth+ Desktop sluiten...",
     closingDetail: "De backend afsluiten.",
     diskFull: "Onvoldoende schijfruimte",
     setupFailed: "Er is een probleem opgetreden bij de installatie",
@@ -8388,7 +8389,7 @@ export const nl = {
       packages: "De volgende systeempakketten moeten worden geïnstalleerd:",
       allow: "Toestaan",
     },
-    starting: "Unsloth starten...",
+    starting: "Unsloth+ starten...",
     loadingProjects: "Projecten laden...",
     loadingModels: "Modellen laden...",
     nearlyDone: "Bijna klaar...",
@@ -8405,16 +8406,16 @@ export const nl = {
     },
   },
   desktopUpdate: {
-    updatingUnslothAndBackend: "Unsloth en backend bijwerken",
+    updatingUnslothAndBackend: "Unsloth+ en backend bijwerken",
     installing: "Update installeren",
-    restartWhenDone: "Unsloth start opnieuw op zodra de installatie klaar is.",
+    restartWhenDone: "Unsloth+ start opnieuw op zodra de installatie klaar is.",
     failed: "Update mislukt",
     failedDetail: "Er is iets misgegaan tijdens de update.",
     skipRestart: "Overslaan en opnieuw starten",
     banner: {
       dismiss: "Melding over app-update sluiten",
       failedTitle: "App-update mislukt",
-      newVersion: "Nieuwe versie van Unsloth",
+      newVersion: "Nieuwe versie van Unsloth+",
       backendRecovered:
         "Backend hersteld. Diagnostiek is nog steeds beschikbaar.",
       linuxManual:
@@ -8474,9 +8475,9 @@ export const nl = {
     newBackend: "Nieuwe runtime-backend",
     newUpdate: "Nieuwe runtime-update",
     hideUpdate:
-      "De update van {component} verbergen totdat Unsloth opnieuw wordt geopend",
+      "De update van {component} verbergen totdat Unsloth+ opnieuw wordt geopend",
     hideUpdates:
-      "De updates van {components} verbergen totdat Unsloth opnieuw wordt geopend",
+      "De updates van {components} verbergen totdat Unsloth+ opnieuw wordt geopend",
     whatsNew: "Nieuw",
     hideWhatsNew: "Nieuwe functies verbergen",
     later: "Later",
@@ -8581,7 +8582,7 @@ export const nl = {
     },
   },
   onboarding: {
-    dialogTitle: "Unsloth instellen",
+    dialogTitle: "Unsloth+ instellen",
     close: "Sluiten",
     back: "Terug",
     continue: "Doorgaan",
@@ -8589,7 +8590,7 @@ export const nl = {
     getStarted: "Aan de slag",
     progress: "Stap {current} van {total}",
     welcome: {
-      title: "Welkom bij Unsloth",
+      title: "Welkom bij Unsloth+",
       titleName: "Welkom, {name}",
       body: "Draai en train open modellen, gewoon op je eigen computer.",
     },
@@ -8668,8 +8669,8 @@ export const nl = {
   chatComposer: {
     workspace: {
       label: "Werkruimte",
-      host: "Unsloth-host",
-      hostTitle: "De machine waarop Unsloth draait, waar de tools van deze chat werken",
+      host: "Unsloth+-host",
+      hostTitle: "De machine waarop Unsloth+ draait, waar de tools van deze chat werken",
       noProject: "Niet in een project werken",
       openFolder: "Map openen…",
       browse: "Bestanden in {name} bekijken",
@@ -8949,9 +8950,9 @@ export const nl = {
       information: "Informatie",
     },
     llama: {
-      update: "Unsloth optimized llama.cpp bijwerken",
+      update: "Unsloth+ optimized llama.cpp bijwerken",
       updating: "Bijwerken...",
-      updated: "Unsloth optimized llama.cpp bijgewerkt naar {tag}.",
+      updated: "Unsloth+ optimized llama.cpp bijgewerkt naar {tag}.",
       latestBuild: "de nieuwste build",
       modelReloaded: "Je model is opnieuw geladen.",
       reloadToEnable: "Laad je model opnieuw om {drafter} in te schakelen.",
@@ -8986,14 +8987,14 @@ export const nl = {
       mtpNotFoundLocal:
         "Dit lokale model ondersteunt MTP, maar er is geen bijpassend drafterbestand gevonden. Zet de bijbehorende mtp-*.gguf naast het model of in de MTP-map ervan en laad het model opnieuw.",
       mtpNotFoundRemote:
-        "Dit model ondersteunt MTP, maar het drafterbestand kon niet worden gedownload. MTP staat daarom uit en het model valt terug op speculatieve n-gram-decodering als de Unsloth optimized llama.cpp-build dat ondersteunt. Controleer je netwerkverbinding of de toegang tot Hugging Face en laad het model opnieuw om de drafter nogmaals te proberen.",
+        "Dit model ondersteunt MTP, maar het drafterbestand kon niet worden gedownload. MTP staat daarom uit en het model valt terug op speculatieve n-gram-decodering als de Unsloth+ optimized llama.cpp-build dat ondersteunt. Controleer je netwerkverbinding of de toegang tot Hugging Face en laad het model opnieuw om de drafter nogmaals te proberen.",
       notInBuild:
-        "{drafter} is niet beschikbaar in de geïnstalleerde Unsloth optimized llama.cpp-build, dus dit model draait zonder.",
-      updateToEnable: "Werk Unsloth optimized llama.cpp bij om het in te schakelen.",
+        "{drafter} is niet beschikbaar in de geïnstalleerde Unsloth+ optimized llama.cpp-build, dus dit model draait zonder.",
+      updateToEnable: "Werk Unsloth+ optimized llama.cpp bij om het in te schakelen.",
     },
     context: {
       aboveFreeMemory:
-        "Het contextvenster is groter dan de schatting van Unsloth voor het vrije geheugen ({count} tokens). Het model laadt misschien toch, maar macOS moet mogelijk andere apps comprimeren of swappen en het genereren kan trager worden. Verlaag de context, laat deze op Auto staan of stel de KV-cache in op q8_0.",
+        "Het contextvenster is groter dan de schatting van Unsloth+ voor het vrije geheugen ({count} tokens). Het model laadt misschien toch, maar macOS moet mogelijk andere apps comprimeren of swappen en het genereren kan trager worden. Verlaag de context, laat deze op Auto staan of stel de KV-cache in op q8_0.",
       aboveVram:
         "Het contextvenster overschrijdt de geschatte VRAM-capaciteit ({count} tokens). Het model gebruikt mogelijk systeem-RAM.",
     },
@@ -9087,7 +9088,7 @@ export const nl = {
       minutes: "{count} minuten",
       autoHeal: "Toolaanroepen automatisch herstellen",
       autoHealInfo:
-        "Unsloth herstelt kapotte toolaanroepen automatisch, zodat de inferentie-uitvoer nooit stukloopt.",
+        "Unsloth+ herstelt kapotte toolaanroepen automatisch, zodat de inferentie-uitvoer nooit stukloopt.",
       nudge: "Toolaanroepen opnieuw vragen",
       nudgeInfo:
         "Als een toolaanroep niet te herstellen is, wordt het model één keer opnieuw gevraagd, zodat de bedoelde tool toch wordt uitgevoerd. Voor API-verzoeken blijft dit opt-in.",
@@ -9096,11 +9097,11 @@ export const nl = {
         "Slaat een toolaanroep over die identiek is aan een aanroep die in dit antwoord al is geslaagd, en meldt het model dat het een duplicaat was. Schakel uit om een herhaalde aanroep opnieuw te laten uitvoeren.",
       confirm: "Toolaanroepen bevestigen",
       confirmInfo:
-        "Als dit aan staat, wacht elke lokale toolaanroep van Unsloth op je goedkeuring voordat deze wordt uitgevoerd (het niveau ‘Om goedkeuring vragen’). Als dit uit staat, worden toolaanroepen zonder vragen binnen de sandbox uitgevoerd (het niveau ‘Automatisch uitvoeren’); op een computer zonder werkende OS-sandbox vragen riskante Python- en Terminal-aanroepen nog steeds om goedkeuring. Tools die door de provider worden gehost, vallen hier niet onder.",
+        "Als dit aan staat, wacht elke lokale toolaanroep van Unsloth+ op je goedkeuring voordat deze wordt uitgevoerd (het niveau ‘Om goedkeuring vragen’). Als dit uit staat, worden toolaanroepen zonder vragen binnen de sandbox uitgevoerd (het niveau ‘Automatisch uitvoeren’); op een computer zonder werkende OS-sandbox vragen riskante Python- en Terminal-aanroepen nog steeds om goedkeuring. Tools die door de provider worden gehost, vallen hier niet onder.",
       overriddenByFullAccess: "Overschreven door Volledige toegang",
       permissions: "Toolmachtigingen",
       permissionsInfo:
-        "Kies hoe Unsloth toolaanroepen goedkeurt voordat ze worden uitgevoerd. Volledige toegang schakelt bevestigingen en de codesandbox uit.",
+        "Kies hoe Unsloth+ toolaanroepen goedkeurt voordat ze worden uitgevoerd. Volledige toegang schakelt bevestigingen en de codesandbox uit.",
       fullAccessNote: "Toolaanroepen worden uitgevoerd zonder bevestiging en zonder sandbox.",
     },
   },
@@ -9228,7 +9229,7 @@ export const nl = {
   },
   notifications: {
     replyFinished: "Antwoord klaar",
-    replyFinishedBody: "Je antwoord in Unsloth staat klaar.",
+    replyFinishedBody: "Je antwoord in Unsloth+ staat klaar.",
     trainingFinished: "Training voltooid",
     trainingFinishedBody: "{model} is voltooid.",
     trainingFailed: "Training mislukt",
@@ -9345,7 +9346,7 @@ export const nl = {
       saveFailed: "Kan VRAM-budget niet opslaan",
       resetFailed: "Kan VRAM-budget niet opnieuw instellen",
       infoShared: "Gedeeld tussen modellen. Wijzigingen gelden bij het volgende laden van een model. Standaard {percent}%.",
-      infoGpu: "Bepaalt hoeveel GPU-geheugen Unsloth mag gebruiken. Elke engine reserveert ook geheugen om het model te draaien, dus 100% garandeert niet dat het model volledig op de GPU blijft.",
+      infoGpu: "Bepaalt hoeveel GPU-geheugen Unsloth+ mag gebruiken. Elke engine reserveert ook geheugen om het model te draaien, dus 100% garandeert niet dat het model volledig op de GPU blijft.",
       infoWindowsMoe: "Op Windows houden MoE-modellen die niet volledig op de GPU passen op een kaart met 16 GB of meer minstens {size} GB vrij, ook bij 100%.",
       imageNote: "Gedeeld tussen modellen. Geldt bij het volgende laden of bij Opnieuw toepassen. Afbeeldingsmodellen houden extra geheugenruimte vrij.",
       above: "Boven standaard: geheugen kan opraken.",
@@ -9370,7 +9371,7 @@ export const nl = {
       loadingClears: "Laden wist je opgeslagen instellingen voor dit model. Sluit zonder te laden om ze te behouden.",
       tickRemember: "Vink “Onthouden voor dit model” aan om deze instellingen voor de volgende keer te bewaren.",
       requested: "{value} gevraagd, aangepast voor dit apparaat of model.",
-      summaryFailed: "Het overzicht van de linkinstellingen kan niet worden geladen. Laad Unsloth opnieuw en open de link nogmaals om het te bekijken.",
+      summaryFailed: "Het overzicht van de linkinstellingen kan niet worden geladen. Laad Unsloth+ opnieuw en open de link nogmaals om het te bekijken.",
       variantUnresolved: "De GGUF-variant kan niet worden bepaald. Je kunt deze instellingen offline bewerken en delen. Open de link opnieuw zodra het Hugging Face-model bereikbaar is voordat je laadt. Kopieer eerst een nieuwe link met Delen om je wijzigingen te bewaren.",
       importCancelled: "Import van uitvoerinstellingen geannuleerd",
       importCancelledDescription: "De editor is gesloten voordat de instellingen werden geïmporteerd. Open de link opnieuw om het nogmaals te proberen.",
@@ -9424,7 +9425,7 @@ export const nl = {
       replacedByKeepResident: "Dit wordt vervangen door mmap+mlock: Model in GPU-geheugen houden, in Instellingen, bepaalt hoe de gewichten worden vastgehouden.",
       removedByNoRamReserve: "Dit wordt verwijderd: Geen systeem-RAM reserveren, in Instellingen, bepaalt het laadbeleid. Ondersteunde Windows-builds slaan de mapping over bij een volledige GPU-offload; andere plaatsingen gebruiken het standaard mmap-pad.",
       label: "Mmap/Mlock",
-      hint: "Hoe de gewichten van schijf worden gelezen (--load-mode). Automatisch is de standaard en laat Unsloth kiezen. mmap mapt het bestand, mlock houdt het model in RAM, DirectIO streamt het en Geen vraagt om geen speciale modus. Model laden, in Instellingen, overschrijft dit wanneer het aan staat.",
+      hint: "Hoe de gewichten van schijf worden gelezen (--load-mode). Automatisch is de standaard en laat Unsloth+ kiezen. mmap mapt het bestand, mlock houdt het model in RAM, DirectIO streamt het en Geen vraagt om geen speciale modus. Model laden, in Instellingen, overschrijft dit wanneer het aan staat.",
     },
     chatTemplate: {
       label: "Chatsjabloon",
@@ -9449,14 +9450,14 @@ export const nl = {
       tokens: "{tokens} tokens",
       autoCurrently: "Automatisch, nu {tokens} tokens",
       diffusionNotApplied: "DiffusionGemma heeft deze waarde niet toegepast. Het heeft de context aan het geheugen aangepast en draait met {tokens} tokens.",
-      aboveUnifiedEstimate: "Boven de schatting van Unsloth voor vrij geheugen ({tokens} tokens). Het kan nog steeds laden, maar macOS moet mogelijk andere apps comprimeren of swappen en het genereren kan trager worden.",
+      aboveUnifiedEstimate: "Boven de schatting van Unsloth+ voor vrij geheugen ({tokens} tokens). Het kan nog steeds laden, maar macOS moet mogelijk andere apps comprimeren of swappen en het genereren kan trager worden.",
       exceedsVram: "Overschrijdt de geschatte VRAM-capaciteit ({tokens} tokens). Het model kan systeem-RAM gebruiken.",
       npuHint: "Context waarmee de NPU het model laadt. Automatisch past die aan het vrije RAM bij het laden aan, tot 65.536 tokens of de limiet van het model.",
       npuExceedsEstimate: "Dit venster overschrijdt de schatting van het vrije geheugen bij het laden ({tokens} tokens).",
     },
     gpuMemory: {
       label: "GPU-geheugen",
-      defaultHint: "Unsloth past het model en de context aan je GPU's aan.",
+      defaultHint: "Unsloth+ past het model en de context aan je GPU's aan.",
       manualHint: "stel GPU-lagen zelf in.",
       gpuLayers: "GPU-lagen",
       gpuLayersHint: "Lagen die op de GPU blijven (--gpu-layers); de rest draait op de CPU. Automatisch kiest de verdeling zodat die in het VRAM past.",
@@ -9465,7 +9466,7 @@ export const nl = {
     },
     gpus: {
       label: "GPU's",
-      hint: "Unsloth kiest GPU's automatisch. Door ze hier aan te vinken, beperk je het tot die GPU's.",
+      hint: "Unsloth+ kiest GPU's automatisch. Door ze hier aan te vinken, beperk je het tot die GPU's.",
       orderHint: "Hun volgorde hier is de volgorde waarin het model ze krijgt.",
       keepOne: "Houd er minstens één geselecteerd.",
       splitPercentHint: "Het getal ernaast is het aandeel van elke laag, in procenten (--tensor-split).",
@@ -9481,16 +9482,16 @@ export const nl = {
     },
     diskOffload: {
       experts: "Experts op schijf",
-      expertsHint: "Deel van de MoE-experts dat pas bij gebruik van schijf wordt gelezen in plaats van in het geheugen te blijven. Bespaart geheugen, maar vertraagt het genereren sterk. 0% houdt alle experts in het geheugen; Automatisch laat het aan Unsloth over.",
+      expertsHint: "Deel van de MoE-experts dat pas bij gebruik van schijf wordt gelezen in plaats van in het geheugen te blijven. Bespaart geheugen, maar vertraagt het genereren sterk. 0% houdt alle experts in het geheugen; Automatisch laat het aan Unsloth+ over.",
       ple: "PLE op schijf",
-      pleHint: "Deel van de embeddingtabellen per laag dat van schijf wordt gelezen in plaats van in het geheugen te blijven. Bespaart geheugen tegen een kleine snelheidskost bij het genereren. 0% houdt ze allemaal in het geheugen; Automatisch laat het aan Unsloth over.",
+      pleHint: "Deel van de embeddingtabellen per laag dat van schijf wordt gelezen in plaats van in het geheugen te blijven. Bespaart geheugen tegen een kleine snelheidskost bij het genereren. 0% houdt ze allemaal in het geheugen; Automatisch laat het aan Unsloth+ over.",
       label: "Schijf-offload",
-      defaultHint: "Unsloth leest delen van het model alleen van schijf als het anders niet in het geheugen past.",
+      defaultHint: "Unsloth+ leest delen van het model alleen van schijf als het anders niet in het geheugen past.",
       manualHint: "stel in hoeveel van elk deel op schijf blijft.",
     },
     advanced: {
       label: "Geavanceerde instellingen",
-      hint: "Extra opties voor hoe het model wordt geladen. Unsloth kiest al de beste instellingen voor je apparaat, dus de meeste configuraties hebben deze niet nodig.",
+      hint: "Extra opties voor hoe het model wordt geladen. Unsloth+ kiest al de beste instellingen voor je apparaat, dus de meeste configuraties hebben deze niet nodig.",
       showAria: "Geavanceerde instellingen tonen",
     },
     vision: {
@@ -9510,7 +9511,7 @@ export const nl = {
     batch: {
       mlxBatchHint: "Maximaal aantal prompttokens dat één prefillstap leest over antwoorden die samen zijn gestart. Leeg laten om alle wachtende antwoorden tegelijk te lezen. Lagere waarden houden minder geheugen tegelijk vast; onder de microbatchgrootte worden antwoorden één voor één gelezen.",
       mlxCacheRamHint: "Geheugen in MiB dat wordt bewaard om eerdere prompts te hergebruiken, zodat een terugkerend gesprek niet opnieuw wordt gelezen. Leeg laten voor de standaard (15% van het geheugen dat de GPU mag gebruiken); 0 schakelt het uit. Het gaat af van het geheugen dat het model en de context kunnen gebruiken.",
-      mlxMicroBatchHint: "Prompttokens die elke prefillstap leest. Leeg laten voor de standaard (2048). Grotere waarden lezen lange prompts sneller, maar gebruiken meer geheugen; als experts van schijf worden gelezen, is de eigen stap van Unsloth het maximum dat wordt gebruikt.",
+      mlxMicroBatchHint: "Prompttokens die elke prefillstap leest. Leeg laten voor de standaard (2048). Grotere waarden lezen lange prompts sneller, maar gebruiken meer geheugen; als experts van schijf worden gelezen, is de eigen stap van Unsloth+ het maximum dat wordt gebruikt.",
       batchSize: "Batchgrootte",
       batchSizeAria: "Batchgrootte prompt",
       microBatchSize: "Microbatchgrootte",
@@ -9537,7 +9538,7 @@ export const nl = {
       label: "Speculatieve decodering",
       mlxHint: "Sneller genereren. Automatisch gebruikt de eerste gecachete drafter (een MTP-head of assistent, dan DFlash2, DFlash, DSpark, EAGLE-3), stemt de draftlengte af op deze machine en draft alleen zolang dat sneller is. Kies een soort om die af te dwingen. Elke drafter kopieert ook herhaalde tekst; Ngram kopieert zonder drafter. Drafters worden gelezen uit de lokale Hugging Face-cache en nooit gedownload.",
       draftTokens: "Drafttokens",
-      mlxDraftTokensHint: "Tokens per draft: tot de diepte van de drafter (3 voor MTP-heads) draft elke stap precies zoveel, ook als gewoon decoderen sneller zou zijn (een kopie van herhaalde tekst vervangt een draft als die meer zou opleveren). Boven die diepte, of bij Ngram, is het een maximum en decodeert Unsloth gewoon als draften trager zou zijn. Leeg laten om Unsloth het voor deze machine te laten afstemmen.",
+      mlxDraftTokensHint: "Tokens per draft: tot de diepte van de drafter (3 voor MTP-heads) draft elke stap precies zoveel, ook als gewoon decoderen sneller zou zijn (een kopie van herhaalde tekst vervangt een draft als die meer zou opleveren). Boven die diepte, of bij Ngram, is het een maximum en decodeert Unsloth+ gewoon als draften trager zou zijn. Leeg laten om Unsloth+ het voor deze machine te laten afstemmen.",
       draftTokensAria: "Drafttokens voor speculatieve decodering",
       drafter: "Drafter",
       drafterHint: "Een drafter uit de lokale Hugging Face-cache die bij dit model past. Automatisch gebruikt de eigen head van het model of de eerste gecachete drafter die ervoor bedoeld is.",
@@ -9580,8 +9581,8 @@ export const nl = {
       anePrefillHint: "Leest lange prompts sneller door een deel van elke laag op de Neural Engine naast de GPU uit te voeren. Antwoorden kunnen iets veranderen. Het eerste laden duurt langer omdat deze Mac dan wordt gemeten.",
     },
     engram: {
-      unsupportedSwapped: "Deze Unsloth optimized llama.cpp-build kan geen aparte tabel laden, dus het volgende laden mislukt. Werk Unsloth optimized llama.cpp bij of kies de ingebouwde tabel.",
-      unsupported: "Voor het wisselen van de tabel is een nieuwere Unsloth optimized llama.cpp nodig. Werk die bij om een andere precisie te kiezen.",
+      unsupportedSwapped: "Deze Unsloth+ optimized llama.cpp-build kan geen aparte tabel laden, dus het volgende laden mislukt. Werk Unsloth+ optimized llama.cpp bij of kies de ingebouwde tabel.",
+      unsupported: "Voor het wisselen van de tabel is een nieuwere Unsloth+ optimized llama.cpp nodig. Werk die bij om een andere precisie te kiezen.",
       downloadsTable: "Bij het volgende laden wordt de {precision}-tabel ({size}) gedownload.",
       builtInNotNeeded: "De ingebouwde {precision}-tabel ({size}) is niet nodig.",
       downloadsBuiltIn: "Bij het volgende laden wordt de ingebouwde {precision}-tabel ({size}) gedownload.",
@@ -9625,7 +9626,7 @@ export const nl = {
     extraArgs: {
       label: "Extra argumenten",
       hint: "Rechtstreeks doorgegeven aan llama-server na de instellingen hierboven, dus alles wat op beide plaatsen is ingesteld, wordt hiervandaan genomen.",
-      quotingHint: "Zet waarden met spaties of backslashes tussen aanhalingstekens. Er wordt geen shell uitgevoerd, dus $HOME, ; en | zijn gewone tekens. Vlaggen die Unsloth beheert, zoals het model en de poort, worden geweigerd.",
+      quotingHint: "Zet waarden met spaties of backslashes tussen aanhalingstekens. Er wordt geen shell uitgevoerd, dus $HOME, ; en | zijn gewone tekens. Vlaggen die Unsloth+ beheert, zoals het model en de poort, worden geweigerd.",
       aria: "Extra argumenten voor llama-server",
       countOne: "1 argument",
       countOther: "{count} argumenten",
@@ -9657,7 +9658,7 @@ export const nl = {
         spacesAround: "Verwijder de spaties rond “{token}”. llama-server leest ze als deel van de vlag.",
         equalsForm: "llama-server leest “{flag}=waarde” niet. Schrijf {flag} en de waarde als twee argumenten.",
         setByControl: "{flag} wordt ingesteld door {control} hierboven en kan hier niet worden doorgegeven.",
-        managed: "{flag} wordt beheerd door Unsloth en kan hier niet worden doorgegeven.",
+        managed: "{flag} wordt beheerd door Unsloth+ en kan hier niet worden doorgegeven.",
         requestScoped: "{flag} stelt hier alleen een standaard in. Sampling voor een gesprek staat in de chatinstellingen.",
         requestScopedApi: "{flag} is de standaard van dit model voor API-verzoeken die het weglaten. Chats gebruiken hun eigen chatinstellingen.",
         strippedGpuSelection: "{flags} wordt verwijderd: de GPU-selectie hierboven bepaalt de plaatsing. Zet GPU-geheugen op Standaard om het zelf door te geven.",
@@ -9941,7 +9942,7 @@ export const nl = {
       inklingTools: "Met tools ingeschakeld kan Inkling 2 nog steeds kort nadenken.",
     },
     toasts: {
-      notAudioModel: "{model} is nog geen audiomodel dat Unsloth kan draaien. De pagina Audio toont de ondersteunde families.",
+      notAudioModel: "{model} is nog geen audiomodel dat Unsloth+ kan draaien. De pagina Audio toont de ondersteunde families.",
       npuLoadFailed: "Kan dit model niet laden op de NPU",
       mlxMacOnly: "MLX-modellen draaien alleen op Macs met Apple Silicon, dus het kan niet worden geladen op deze computer.",
       alreadyDownloaded: "{model} is al gedownload",
@@ -10122,9 +10123,9 @@ export const nl = {
     },
     folderStatus: {
       permissionMac: "Geef toegang via Systeeminstellingen > Privacy en beveiliging > Bestanden en mappen en vernieuw daarna de lijst.",
-      permissionWindows: "Controleer de beveiligingsmachtigingen van de map of sta Unsloth toe in Beheerde maptoegang en vernieuw daarna de lijst.",
+      permissionWindows: "Controleer de beveiligingsmachtigingen van de map of sta Unsloth+ toe in Beheerde maptoegang en vernieuw daarna de lijst.",
       permission: "Controleer de machtigingen van de map en vernieuw daarna de lijst.",
-      denied: "Unsloth mag deze map niet lezen",
+      denied: "Unsloth+ mag deze map niet lezen",
       partial: "Sommige modellen in deze map konden niet worden gelezen",
       missing: "Deze map bestaat niet meer",
       missingHint: "De map is verplaatst, hernoemd of staat op een station dat niet is aangesloten.",
@@ -10211,7 +10212,7 @@ export const nl = {
       },
       signInNotes: {
         refused: "Meld je opnieuw aan of gebruik een ander account.",
-        install: "Installeer om je aan te melden de gratis GitHub CLI op de computer waarop Unsloth draait.",
+        install: "Installeer om je aan te melden de gratis GitHub CLI op de computer waarop Unsloth+ draait.",
       },
       openWithCode: "Code kopiëren en GitHub openen",
       getTool: "GitHub CLI downloaden",
@@ -10595,7 +10596,7 @@ export const nl = {
     downloading: "{packages} downloaden...",
     installing: "Installeren...",
     failedTitle: "Data Recipes kon niet worden voorbereid",
-    offline: "Unsloth kon de pakketserver niet bereiken. Controleer je internetverbinding.",
+    offline: "Unsloth+ kon de pakketserver niet bereiken. Controleer je internetverbinding.",
     diskFull: "Er is niet genoeg vrije schijfruimte.",
     failed: "De installatie is niet voltooid. De details staan in het serverlogboek.",
     retry: "Opnieuw proberen",
@@ -10603,7 +10604,7 @@ export const nl = {
   },
   recipeCommand: {
     title: "Opdracht van dit recept uitvoeren?",
-    body: "Dit recept is geïmporteerd en start een lokale MCP-server: de opdracht hieronder wordt buiten de sandbox uitgevoerd op de computer waarop Unsloth draait. Voer deze alleen uit als je de herkomst van het recept vertrouwt.",
+    body: "Dit recept is geïmporteerd en start een lokale MCP-server: de opdracht hieronder wordt buiten de sandbox uitgevoerd op de computer waarop Unsloth+ draait. Voer deze alleen uit als je de herkomst van het recept vertrouwt.",
     env: "Omgevingsvariabelen: {names}",
     run: "Uitvoeren",
     refused: "De opdracht uit het geïmporteerde recept is niet goedgekeurd.",
@@ -10625,9 +10626,9 @@ export const nl = {
     workingFolder: {
       title: "Werkmap",
       description: "Waar code- en bestandstools draaien voor elke chat in dit project.",
-      managedFolder: "Door Unsloth beheerde map",
+      managedFolder: "Door Unsloth+ beheerde map",
       chosenHint: "Tools lezen en schrijven hier bestanden.",
-      managedHint: "Unsloth bewaart de bestanden van dit project in een eigen map.",
+      managedHint: "Unsloth+ bewaart de bestanden van dit project in een eigen map.",
       branch: "Branch {name}",
       copyPath: "Mappad kopiëren",
       pathCopied: "Mappad gekopieerd",
@@ -10637,7 +10638,7 @@ export const nl = {
       change: "Map wijzigen",
       choose: "Map kiezen",
       reselect: "Kies de map opnieuw om het nog eens te proberen, of gebruik de beheerde map.",
-      remoteHint: "Een map kiezen werkt hier op deze computer met externe toegang uit. Gebruik anders Unsloth Desktop of de beheerde map.",
+      remoteHint: "Een map kiezen werkt hier op deze computer met externe toegang uit. Gebruik anders Unsloth+ Desktop of de beheerde map.",
       ownerOnly: "Alleen de eigenaar kan een lokale werkmap kiezen.",
       unavailable: "Map selecteren is niet beschikbaar met deze verbinding.",
       changeFailed: "Kan de werkmap niet wijzigen",
@@ -10656,7 +10657,7 @@ export const nl = {
       chooseLocal: "Kies een lokale map",
       description: "Houd ondersteunde documenten gesynchroniseerd zodat chats ze kunnen doorzoeken. Koppelen geeft geen toegang om de originele bestanden te bewerken.",
       unavailableDesktop: "Map selecteren is niet beschikbaar met deze verbinding. Je kunt nog steeds documenten uploaden.",
-      unavailableWeb: "Open Unsloth Desktop om een bronmap toe te voegen. Je kunt nog steeds documenten uploaden.",
+      unavailableWeb: "Open Unsloth+ Desktop om een bronmap toe te voegen. Je kunt nog steeds documenten uploaden.",
     },
     sources: {
       title: "Bronnen",
@@ -10767,7 +10768,7 @@ export const nl = {
     hidePassword: "Wachtwoord verbergen",
     enterPassword: "Voer het wachtwoord van je tokenlimiet in",
     locked: "Voor deze wijziging is het wachtwoord van de limiet nodig.",
-    forgot: "Vergeten? Voer dit uit op de computer waarop Unsloth draait:",
+    forgot: "Vergeten? Voer dit uit op de computer waarop Unsloth+ draait:",
     change: "Limiet wijzigen",
   },
 } satisfies DeepPartialMessageTree<typeof en>;

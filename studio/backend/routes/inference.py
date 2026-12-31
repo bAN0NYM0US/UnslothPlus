@@ -36107,6 +36107,12 @@ async def _proxy_to_external_provider(
         monitor_id = api_monitor.start(
             endpoint = request.url.path,
             via_api_key = _request_used_api_key(request),
+            # UnslothPlus: proxied connector calls (OpenRouter, etc.) count as
+            # cloud spend in the usage tracker; local engines (including via
+            # Unsloth Remote) count as local savings.
+            via_provider = bool(
+                getattr(payload, "provider_id", None) or getattr(payload, "provider_type", None)
+            ),
             method = request.method,
             model = managed.public_model
             if managed is not None

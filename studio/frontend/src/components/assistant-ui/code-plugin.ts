@@ -472,7 +472,7 @@ export function createCodePlugin(
     try {
       result = tokenize(fence, highlighter, code, language, themes, budgetMs);
     } catch (error) {
-      console.error("[Unsloth Code] Failed to highlight code:", error);
+      console.error("[Unsloth+ Code] Failed to highlight code:", error);
       resetFence(fence);
       // A fence without tokens has no anchor and would be stranded, so drop it.
       if (fence.result === null) dropFence(fence);
@@ -534,7 +534,7 @@ export function createCodePlugin(
         resume(highlighter);
       })
       .catch((error) => {
-        console.error("[Unsloth Code] Failed to highlight code:", error);
+        console.error("[Unsloth+ Code] Failed to highlight code:", error);
         highlighters.delete(key);
         // Failed callbacks must not pin fences or fire after a later retry.
         for (const waiting of fences) {

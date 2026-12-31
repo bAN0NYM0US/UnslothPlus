@@ -591,7 +591,7 @@ export function endSequenceWithPage(id: string): (complete: boolean) => void {
   const end = () => {
     void authFetch(
       "/api/inference/images/generate/end-sequence",
-      { method: "POST", headers: { "X-Unsloth-Run-Sequence": id }, keepalive: true },
+      { method: "POST", headers: { "X-Unsloth+-Run-Sequence": id }, keepalive: true },
       { retryNetworkErrors: false },
     ).catch(() => undefined);
   };
@@ -620,8 +620,8 @@ export async function generateDiffusionImage(
         headers: {
           "Content-Type": "application/json",
           ...PADDED_REPLY_HEADER,
-          ...(sequence && { "X-Unsloth-Run-Sequence": sequence.id }),
-          ...(sequence?.more && { "X-Unsloth-More-Runs": "1" }),
+          ...(sequence && { "X-Unsloth+-Run-Sequence": sequence.id }),
+          ...(sequence?.more && { "X-Unsloth+-More-Runs": "1" }),
         },
         body: JSON.stringify(body),
       },

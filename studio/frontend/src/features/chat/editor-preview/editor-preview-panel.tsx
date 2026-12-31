@@ -289,7 +289,7 @@ export function EditorPreviewPanel({ onClose, threadId }: { onClose?: () => void
               const response = await request(sessionPath(session, "/frame", { after: lastFrame }), { signal: controller.signal });
               if (response.status !== 204) {
                 onFrame(new Uint8Array(await response.arrayBuffer()));
-                lastFrame = response.headers.get("X-Unsloth-Frame") ?? lastFrame;
+                lastFrame = response.headers.get("X-Unsloth+-Frame") ?? lastFrame;
               }
             } catch (cause) {
               if (controller.signal.aborted || isAccessError(cause)) throw cause;
@@ -723,7 +723,7 @@ export function EditorPreviewPanel({ onClose, threadId }: { onClose?: () => void
                           ? "Waiting for a viewport frame from the editor."
                           : "Use an editor in this chat to open its live viewport."
                       : pairedSession
-                        ? `Paste the pairing code into the Unsloth adapter in ${editorName}.`
+                        ? `Paste the pairing code into the Unsloth+ adapter in ${editorName}.`
                         : `Install the adapter in ${editorName}, then start the preview to get a pairing code.`}
                   </p>
                   {localPairing ? (

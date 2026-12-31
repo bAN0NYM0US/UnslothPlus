@@ -45,14 +45,17 @@ function readStoredTheme(): Theme {
 }
 
 function readStoredPalette(): Palette {
-  if (typeof window === "undefined") return "standard";
+  // UnslothPlus: the Unsloth+ theme is the first-run default; "standard"
+  // (the stock Unsloth look) stays selectable in Settings > Appearance.
+  const FALLBACK: Palette = "unsloth-plus";
+  if (typeof window === "undefined") return FALLBACK;
   let stored: string | null = null;
   try {
     stored = window.localStorage.getItem(PALETTE_STORAGE_KEY);
   } catch {
-    return "standard";
+    return FALLBACK;
   }
-  return isPalette(stored) ? stored : "standard";
+  return isPalette(stored) ? stored : FALLBACK;
 }
 
 let currentTheme: Theme = readStoredTheme();

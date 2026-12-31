@@ -1656,7 +1656,7 @@ export function ModelsPage() {
         resetDiscoverFilters();
         setSortBrowseActive(false);
       } else if (query.trim() === "") {
-        // A new search starts on every uploader (Unsloth's still listed first), whatever was picked.
+        // A new search starts on every uploader (Unsloth+'s still listed first), whatever was picked.
         setUploaderPick(null);
       }
       // Clearing the split view's auto-picked preview only re-picks it: 2 navigations per key (#15221).
@@ -1921,7 +1921,7 @@ export function ModelsPage() {
         )
       ) {
         toast.error(
-          `${selectedModel.hubRepoId} is not an audio model Unsloth can run yet. The Audio page lists the families it supports.`,
+          `${selectedModel.hubRepoId} is not an audio model Unsloth+ can run yet. The Audio page lists the families it supports.`,
           { duration: 7000 },
         );
         return;

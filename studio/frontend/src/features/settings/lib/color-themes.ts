@@ -3,7 +3,7 @@
 
 // Keep ids in sync with theme-boot.js and settings.py.
 
-export const UNSLOTH_THEME_IDS = ["standard"] as const;
+export const UNSLOTH_THEME_IDS = ["standard", "unsloth-plus"] as const;
 
 export const FLAVOR_THEME_IDS = [
   "matcha",
@@ -66,6 +66,21 @@ export const COLOR_THEMES: Record<ColorThemeId, ColorThemeMeta> = {
   standard: {
     light: { accent: "#17b88b", background: "#fefefd", foreground: "#0f1114" },
     dark: { accent: "#17b88b", background: "#181818", foreground: "#fcfcfc" },
+  },
+  "unsloth-plus": {
+    name: "Unsloth+",
+    light: {
+      accent: "#17b88b",
+      background: "#f4f8f7",
+      foreground: "#0e1512",
+      surface: "#eaf3ef",
+    },
+    dark: {
+      accent: "#17b88b",
+      background: "#0d1214",
+      foreground: "#eef4f1",
+      surface: "#151d20",
+    },
   },
   matcha: {
     name: "Matcha",

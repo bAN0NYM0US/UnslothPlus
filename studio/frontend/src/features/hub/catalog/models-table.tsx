@@ -276,7 +276,7 @@ function VerifiedOwner({ owner }: { owner: string }) {
       <span className="truncate">{owner}</span>
       {owner.toLowerCase() === "unsloth" && (
         <span
-          aria-label="Verified Unsloth"
+          aria-label="Verified Unsloth+"
           className="hub-verified-badge size-3.5 shrink-0 text-verified"
         />
       )}

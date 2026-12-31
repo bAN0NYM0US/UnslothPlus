@@ -386,7 +386,7 @@ export function adapterCompatibilityTip(
     return features?.non_uniform
       ? base +
           " Adapters with per-module ranks/alphas exported as MLX require " +
-          "Unsloth to load them; stock mlx-lm supports uniform adapters " +
+          "Unsloth+ to load them; stock mlx-lm supports uniform adapters " +
           "only — choose PEFT for maximum compatibility."
       : base;
   }
@@ -417,7 +417,7 @@ export function adapterCompatibilityTip(
   }
   return (
     base +
-    "loads in transformers, vLLM, and Unsloth on GPU machines, and " +
+    "loads in transformers, vLLM, and Unsloth+ on GPU machines, and " +
     "is required for GGUF adapter export."
   );
 }

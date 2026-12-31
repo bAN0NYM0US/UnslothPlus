@@ -17,15 +17,15 @@ export type McpPreset = {
 export const MCP_PRESETS: readonly McpPreset[] = [
   {
     id: "unsloth-studio",
-    displayName: "Unsloth",
+    displayName: "Unsloth+",
     url: UNSLOTH_STUDIO_TOOLS_MCP_URL,
-    label: "Unsloth (this app)",
+    label: "Unsloth+ (this app)",
   },
   {
     id: "unsloth-docs",
-    displayName: "Unsloth Docs",
+    displayName: "Unsloth+ Docs",
     url: "https://unsloth.ai/docs/~gitbook/mcp",
-    description: "Search the Unsloth documentation.",
+    description: "Search the Unsloth+ documentation.",
   },
   {
     id: "context7",

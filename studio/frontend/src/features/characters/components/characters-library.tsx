@@ -96,7 +96,7 @@ export function CharactersLibrary({ kind }: { kind: "character" | "assistant" })
     setPicked([]);
   };
 
-  // useNativeFileDrop also catches drops in Unsloth Desktop.
+  // useNativeFileDrop also catches drops in Unsloth+ Desktop.
   const drop = useNativeFileDrop({
     onFiles: (files) => void importCards(files, t),
     accept: CARD_EXTENSIONS,

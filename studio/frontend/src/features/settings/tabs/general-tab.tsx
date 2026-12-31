@@ -121,7 +121,7 @@ const UPDATE_REMINDER_CHANNELS: {
   name: string;
   hintKey?: TranslationKey;
 }[] = [
-  { channel: "unsloth", name: "Unsloth" },
+  { channel: "unsloth", name: "Unsloth+" },
   {
     channel: "llama",
     name: UNSLOTH_LLAMA_CPP_NAME,

@@ -1,5 +1,5 @@
 {
-  "productName": "Unsloth",
+  "productName": "UnslothPlus",
   "identifier": "ai.unsloth.studio",
   "build": {
     "beforeDevCommand": {
@@ -21,7 +21,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Unsloth",
+        "title": "Unsloth+",
         "width": 760,
         "height": 560,
         "center": true,
@@ -29,7 +29,10 @@
         "resizable": false,
         "decorations": true,
         "titleBarStyle": "Overlay",
-        "trafficLightPosition": { "x": 14, "y": 24 },
+        "trafficLightPosition": {
+          "x": 14,
+          "y": 24
+        },
         "hiddenTitle": true
       }
     ]
@@ -37,11 +40,13 @@
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["unsloth"]
+        "schemes": [
+          "unsloth"
+        ]
       }
     },
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFBQzA4RjczODM0RjE1QjcKUldTM0ZVK0RjNC9BR2t4R0RVaFR5cTkyUlRVQ1FwaGV0Nk04eWNwWXBhZnlzalJydllmZm1QTS8K",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM5QzlGMzJCREYyODBBQjIKUldTeUNpamZLL1BKT2VsZlVjVThGemZSM2syWk1OZVNGT1pCdW5RU0xKb1hPeE1RSEJqWGlaZEQK",
       "endpoints": [
         "https://github.com/bAN0NYM0US/UnslothPlus/releases/latest/download/latest.json"
       ],
@@ -55,9 +60,15 @@
     "createUpdaterArtifacts": true,
     "publisher": "Unsloth AI",
     "homepage": "https://unsloth.ai/",
-    "copyright": "© 2026 Unsloth AI. All rights reserved.",
+    "copyright": "\u00a9 2026 Unsloth AI. All rights reserved.",
     "license": "AGPL-3.0-only",
-    "targets": ["app", "appimage", "deb", "dmg", "nsis"],
+    "targets": [
+      "app",
+      "appimage",
+      "deb",
+      "dmg",
+      "nsis"
+    ],
     "icon": [
       "icons/icon.png",
       "icons/32x32.png",
@@ -78,7 +89,9 @@
         "headerImage": "./windows/branding/nsis-header.bmp",
         "sidebarImage": "./windows/branding/nsis-sidebar.bmp",
         "installMode": "currentUser",
-        "languages": ["English"],
+        "languages": [
+          "English"
+        ],
         "displayLanguageSelector": false
       }
     },
@@ -99,9 +112,15 @@
         "files": {
           "/usr/share/polkit-1/actions/ai.unsloth.studio.update.policy": "./linux/ai.unsloth.studio.update.policy"
         },
-        "provides": ["unsloth-studio-desktop"],
-        "conflicts": ["unsloth-studio-desktop"],
-        "replaces": ["unsloth-studio-desktop"],
+        "provides": [
+          "unsloth-studio-desktop"
+        ],
+        "conflicts": [
+          "unsloth-studio-desktop"
+        ],
+        "replaces": [
+          "unsloth-studio-desktop"
+        ],
         "postRemoveScript": "./linux/postremove.sh"
       }
     }

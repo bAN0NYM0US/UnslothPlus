@@ -20,7 +20,7 @@ export interface ServerPick {
 export const FOLDER = "{folder}";
 
 const PRESET_PROMPTS: Record<string, string[]> = {
-  "unsloth-docs": ["How do I train a model on my own chats with Unsloth?", "Which file should I use to run a model on this computer?"],
+  "unsloth-docs": ["How do I train a model on my own chats with Unsloth+?", "Which file should I use to run a model on this computer?"],
   context7: ["Show me how to stream a response with the latest FastAPI.", "What changed in the newest React release?"],
 };
 

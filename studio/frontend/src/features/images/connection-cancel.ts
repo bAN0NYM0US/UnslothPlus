@@ -10,7 +10,7 @@ export async function cancelConnectionImageGeneration(
 ): Promise<{ cancelled: boolean; ordered?: number }> {
   const response = await authFetch(
     "/api/inference/images/generate/cancel?target=connection",
-    { method: "POST", signal, ...(sequence && { headers: { "X-Unsloth-Run-Sequence": sequence } }) },
+    { method: "POST", signal, ...(sequence && { headers: { "X-Unsloth+-Run-Sequence": sequence } }) },
     { retryNetworkErrors: false },
   );
   if (!response.ok) throw new Error(await readFastApiError(response));

@@ -413,6 +413,30 @@ async function* mergedModelIterator(
       signal,
     );
   const lanes: [AsyncGenerator<unknown>, number, () => void][] = [];
+  if (!query.trim()) {
+    // UnslothPlus: with no search yet, the Hub leads with our own unNyx builds.
+    const unnyx = prefetchListing(
+      (unnyxSignal) =>
+        mergeTaskIterators(
+          tasks,
+          (task, taskSignal) =>
+            listModels({
+              hubUrl: getHfEndpoint(),
+              search: { owner: "unNyx", ...(task ? { task } : {}) },
+              fetch: makeSortFetch(sortBy, direction, taskSignal, parameterFilter),
+              ...(sortBy && POPULARITY_SORTS.has(sortBy) ? { limit: UNSLOTH_PREFETCH } : {}),
+              ...common,
+            }) as AsyncGenerator<unknown>,
+          unnyxSignal,
+        ),
+      signal,
+    );
+    lanes.push([
+      filterPriority ? filterPriority(unnyx.read()) : unnyx.read(),
+      limit,
+      unnyx.cancel,
+    ]);
+  }
   if (query.trim() && !keepUnslothRow) {
     // Old releases all trend at zero, and "gemma 2" also finds gemma-4-26B, so family names go first.
     const ggufs = unslothListing(
@@ -664,8 +688,8 @@ function rankListing(
 }
 
 /**
- * A search naming a model maker ("meta", "alibaba"): Unsloth's uploads of that maker's models, the
- * ones shown with its avatar, then (beyond Unsloth-only) the maker's own org uploads. Each group's
+ * A search naming a model maker ("meta", "alibaba"): Unsloth+'s uploads of that maker's models, the
+ * ones shown with its avatar, then (beyond Unsloth+-only) the maker's own org uploads. Each group's
  * first pool is ranked by the listing's sort; the rest of each listing follows in its own order,
  * then the search's own results without repeats.
  */
@@ -1099,7 +1123,7 @@ export function useHubModelSearch(
   }, [query]);
   const isPublisherQuery = publisher !== null;
 
-  // An owner/repo query must not widen to a maker's Unsloth uploads.
+  // An owner/repo query must not widen to a maker's Unsloth+ uploads.
   const queryProvider = useMemo(
     () => (isPublisherQuery || !trimmed ? null : matchProviderByQuery(trimmed)),
     [isPublisherQuery, trimmed],

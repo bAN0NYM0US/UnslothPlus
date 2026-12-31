@@ -10,7 +10,7 @@ import type { TransportMode } from "./constants";
 function parseErrorText(status: number, body: unknown): string {
   const formatted = formatApiErrorBody(body);
   if (status === 405) {
-    return `${formatted || "Method Not Allowed"} - the Unsloth backend did not accept this API method. Restart Unsloth so the frontend and backend are on the same build.`;
+    return `${formatted || "Method Not Allowed"} - the Unsloth+ backend did not accept this API method. Restart Unsloth+ so the frontend and backend are on the same build.`;
   }
   return formatted ?? `Request failed (${status})`;
 }

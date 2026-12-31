@@ -29,7 +29,7 @@ export function reportsServedControls(provider: ExternalProviderConfig): boolean
 
 const openQuestions = new Map<string, ReturnType<typeof listProviderModelCapabilities>>();
 
-/** vLLM/remote Unsloth can be slow: share one request per saved state. */
+/** vLLM/remote Unsloth+ can be slow: share one request per saved state. */
 function askServer(provider: ExternalProviderConfig) {
   const ask = () =>
     listProviderModelCapabilities({

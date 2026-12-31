@@ -1611,8 +1611,8 @@ type LocalMediaToolState = Pick<
 >;
 
 /**
- * Create image runs on the image or video model loaded in Unsloth: the chat
- * model calls Unsloth tools and one of them is resident. A hosted image model
+ * Create image runs on the image or video model loaded in Unsloth+: the chat
+ * model calls Unsloth+ tools and one of them is resident. A hosted image model
  * keeps its own image_generation, so it wins.
  */
 export function localImageTool(s: LocalMediaToolState): boolean {

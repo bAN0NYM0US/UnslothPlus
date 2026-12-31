@@ -112,7 +112,7 @@ export const ModelsToolbar = memo(function ModelsToolbar({
   searchFilters: ModelSearchFilters;
   onSearchFiltersChange: (value: ModelSearchFilters) => void;
   uploaders: readonly HubUploader[];
-  /** False while the default applies (Unsloth's uploads, or every uploader for a search). */
+  /** False while the default applies (Unsloth+'s uploads, or every uploader for a search). */
   uploadersChanged: boolean;
   onUploadersChange: (value: HubUploader[]) => void;
   onResetFilters: () => void;

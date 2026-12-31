@@ -26,7 +26,7 @@ export function NativeVideoNotice({ active, repair }: { active: boolean; repair:
   const [open, setOpen] = useState(false);
   const facts = [
     { icon: HardDriveIcon, text: "Needs at least 5 GB of free disk space" },
-    { icon: Clock01Icon, text: repair ? "Restarts Unsloth and can take several minutes" : "Can take several minutes" },
+    { icon: Clock01Icon, text: repair ? "Restarts Unsloth+ and can take several minutes" : "Can take several minutes" },
     { icon: CheckmarkCircle02Icon, text: "Keeps your chats, models and settings" },
   ];
   if (!(active && isMac) || (seen && !open)) return null;
@@ -79,7 +79,7 @@ export function NativeVideoNotice({ active, repair }: { active: boolean; repair:
         </ul>
         {!repair && (
           <div className="grid gap-2">
-            <p className="text-muted-foreground">To upgrade, quit Unsloth and run this in Terminal:</p>
+            <p className="text-muted-foreground">To upgrade, quit Unsloth+ and run this in Terminal:</p>
             <CommandBlock command={FULL_INSTALL_COMMAND} />
           </div>
         )}

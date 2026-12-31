@@ -9,7 +9,7 @@ import {
 } from "../api/mcp-access";
 import { McpToolsDialog } from "./mcp-tools-dialog";
 
-/** The chat's Unsloth server honors this list too. */
+/** The chat's Unsloth+ server honors this list too. */
 export function StudioMcpToolsDialog({
   open,
   onOpenChange,

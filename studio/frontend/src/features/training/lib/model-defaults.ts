@@ -72,7 +72,7 @@ function toGradientCheckpointing(
     value.trim().toLowerCase(),
   );
   if (resolved === undefined) return undefined;
-  // Unsloth GC is GPU-only, so Mac uses mlx.
+  // Unsloth+ GC is GPU-only, so Mac uses mlx.
   if (
     resolved === "unsloth" &&
     usePlatformStore.getState().deviceType === "mac"

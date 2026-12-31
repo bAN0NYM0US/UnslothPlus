@@ -342,7 +342,7 @@ const EMPTY_CATALOG_HINTS: Record<string, { title: string; description: string }
 const SYSTEM_ONE_EMPTY_CATALOG_HINT = {
   title: "No decision models found on this server.",
   description:
-    "Type the model name in the box below. For another Unsloth server, type default.",
+    "Type the model name in the box below. For another Unsloth+ server, type default.",
 };
 
 function emptyCatalogHint(providerType: string): {
@@ -373,7 +373,7 @@ function shouldShowProviderApiType(providerType: string): boolean {
 }
 
 const PROVIDERS_INTRO =
-  "Use cloud providers, your own servers or other computers running Unsloth in chat, Images and Video.";
+  "Use cloud providers, your own servers or other computers running Unsloth+ in chat, Images and Video.";
 
 type FormCheck =
   | { state: "checking" }
@@ -2536,7 +2536,7 @@ export function ChatProvidersSettings({
                 id="provider-extra-headers"
                 value={extraHeadersDraft}
                 onChange={(event) => setExtraHeadersDraft(event.target.value)}
-                placeholder={"X-Title: Unsloth\nX-Session-Id: {{CHAT_SESSION_ID}}"}
+                placeholder={"X-Title: Unsloth+\nX-Session-Id: {{CHAT_SESSION_ID}}"}
                 aria-describedby="provider-extra-headers-help"
                 className="min-h-20 font-mono text-xs md:text-xs"
               />
@@ -2556,7 +2556,7 @@ export function ChatProvidersSettings({
                   id="provider-auto-reload-models-help"
                   className="text-xs text-muted-foreground"
                 >
-                  Refresh once on connect and after a disconnect while Unsloth is open.
+                  Refresh once on connect and after a disconnect while Unsloth+ is open.
                   New model IDs are enabled automatically. Saved in this browser.
                 </p>
               </div>
@@ -2859,7 +2859,7 @@ export function ChatProvidersSettings({
               ) : null}
               {editingProviderId == null && isRemoteUnsloth ? (
                 <p className="pb-3 text-xs leading-snug text-muted-foreground">
-                  On the other computer, open Unsloth and press Start under LAN access in Settings &gt; Remote &amp; LAN,
+                  On the other computer, open Unsloth+ and press Start under LAN access in Settings &gt; Remote &amp; LAN,
                   then create a Full access token in Settings &gt; API &amp; Deploy. Paste its address and the token
                   here. Its chat models then work in chat, and the image model loaded there in Images.
                 </p>
@@ -3053,7 +3053,7 @@ export function ChatProvidersSettings({
                     </Label>
                     <p className="text-xs leading-snug text-muted-foreground">
                       {decisionsOnly
-                        ? "Up to the version, such as /v1. Unsloth adds /systemone."
+                        ? "Up to the version, such as /v1. Unsloth+ adds /systemone."
                         : isRemoteUnsloth
                           ? "The other computer's address, with its port."
                           : "OpenAI-compatible endpoint."}
@@ -3249,8 +3249,8 @@ export function ChatProvidersSettings({
                       ? "Everything before the latest turn leaves the model's context at once, as on a local model, with no summary call. Search conversation brings it back word for word."
                       : compactionModeDraft === "provider"
                         ? compactingProvider === "OpenAI"
-                          ? "OpenAI compacts older turns for this model and connection. If you switch, Studio uses the saved chat to start again. If compaction fails, Unsloth writes a summary."
-                          : "Claude compacts the older turns itself. Unsloth writes a summary instead if this fails or the model can't do it."
+                          ? "OpenAI compacts older turns for this model and connection. If you switch, Studio uses the saved chat to start again. If compaction fails, Unsloth+ writes a summary."
+                          : "Claude compacts the older turns itself. Unsloth+ writes a summary instead if this fails or the model can't do it."
                         : "The same model writes a summary of the older turns; the recent ones stay as they are."}
                 </p>
               </div>
@@ -3606,8 +3606,8 @@ export function ChatProvidersSettings({
               {!isRemoteUnsloth
                 ? "Search, Tools and MCP run on this machine and send results to the provider."
                 : remoteToolsOnly
-                  ? "Search, Tools and MCP only run on the remote Unsloth."
-                  : "Search, Tools and MCP run on the remote Unsloth when it allows them, otherwise on this machine. Change this in Advanced settings."}{" "}
+                  ? "Search, Tools and MCP only run on the remote Unsloth+."
+                  : "Search, Tools and MCP run on the remote Unsloth+ when it allows them, otherwise on this machine. Change this in Advanced settings."}{" "}
               Risky calls still ask first.
             </p>
           ) : null}

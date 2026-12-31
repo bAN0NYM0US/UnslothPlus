@@ -143,7 +143,7 @@ export function llamaBackendSelectionNeedsApply(
   status: LlamaBackendStatus | null,
   selected: LlamaBackend | null,
 ): boolean {
-  // A null backendRequest came from a newer Unsloth; picking over it replaces it.
+  // A null backendRequest came from a newer Unsloth+; picking over it replaces it.
   const requested = selected ?? status?.backendRequest ?? null;
   if (!status || requested === null) {
     return false;

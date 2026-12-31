@@ -56,8 +56,8 @@ function retryDelaysFor(
     ? TAURI_FETCH_RETRY_DELAYS_MS
     : TAURI_FETCH_RETRY_DELAYS_UNSAFE_MS;
 }
-const BROWSER_TIMEZONE_HEADER = "X-Unsloth-Timezone";
-const BROWSER_TIMEZONE_OFFSET_HEADER = "X-Unsloth-Timezone-Offset-Minutes";
+const BROWSER_TIMEZONE_HEADER = "X-Unsloth+-Timezone";
+const BROWSER_TIMEZONE_OFFSET_HEADER = "X-Unsloth+-Timezone-Offset-Minutes";
 
 function addBrowserTimezoneHeaders(headers: Headers): void {
   try {
@@ -168,9 +168,9 @@ async function redirectToAuth(passwordChangeRequired = false): Promise<void> {
 }
 
 export const BACKEND_NOT_RUNNING_MESSAGE =
-  "Unsloth isn't running -- please relaunch it.";
+  "Unsloth+ isn't running -- please relaunch it.";
 export const BACKEND_NOT_ANSWERING_MESSAGE =
-  "Unsloth is running but did not answer in time. It may still be starting up. Please try again in a moment.";
+  "Unsloth+ is running but did not answer in time. It may still be starting up. Please try again in a moment.";
 
 let nativeHealthInflight: { port: number; probe: Promise<boolean> } | null = null;
 
@@ -246,7 +246,7 @@ async function asTransportFailure(err: unknown): Promise<unknown> {
   if (!isTauri) {
     const message = typeof navigator !== "undefined" && navigator.onLine === false
       ? "You appear to be offline. Check your network connection and try again."
-      : "The connection to Unsloth was interrupted. Check your connection and try again.";
+      : "The connection to Unsloth+ was interrupted. Check your connection and try again.";
     return Object.assign(new Error(message), { unslothTransportFailure: true });
   }
   // Failed webview fetch doesn't prove backend died; relaunch would kill its work.

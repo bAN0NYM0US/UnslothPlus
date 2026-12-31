@@ -154,7 +154,7 @@ const JAVASCRIPT_TYPES = new Set<ExampleType>([
   "javascriptAdvanced",
 ]);
 
-const PROMPT = "What is Unsloth?";
+const PROMPT = "What is Unsloth+?";
 const TOOLS = ["web_search", "python", "terminal"];
 const ADV = {
   temperature: 0.7,

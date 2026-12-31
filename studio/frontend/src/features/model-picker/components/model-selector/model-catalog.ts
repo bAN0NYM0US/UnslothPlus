@@ -204,6 +204,18 @@ const MINIMAX_H3_IMAGE_AUTO_TE = { denseGb: 62.14, quantisedGb: 25.28 } as const
 
 export const IMAGE_CATALOG: CatalogGroup[] = [
   {
+    // UnslothPlus: our uncensored community builds lead the image catalog.
+    canonicalId: "unNyx/minimax-h3-image-atomicunsloth-uncensored-gguf",
+    displayName: "MiniMax-H3-Image Uncensored (unNyx)",
+    description: "Uncensored community build, text-to-image and image editing",
+    scope: "image",
+    pinToTop: true,
+    pinRowsTogether: true,
+    artifacts: [
+      gguf("unNyx/minimax-h3-image-atomicunsloth-uncensored-gguf"),
+    ],
+  },
+  {
     canonicalId: "unsloth/Z-Image-Turbo",
     displayName: "Z-Image-Turbo",
     description: "Text-to-image",
@@ -568,6 +580,21 @@ const LTX25_OFFLOAD_TIERS: readonly OffloadFitTier[] = [
 const LTX25_SINGLE_FILE_OFFLOAD_TIERS: readonly OffloadFitTier[] = [{ gpuGb: 24, systemRamGb: 100 }];
 
 export const VIDEO_CATALOG: CatalogGroup[] = [
+  {
+    // UnslothPlus: our uncensored community build leads the video catalog.
+    canonicalId: "unNyx/minimax-h3-video-atomicunsloth-uncensored-gguf",
+    displayName: "MiniMax H3 Uncensored (unNyx)",
+    description: "Uncensored community build, text/image/reference to video with audio",
+    scope: "video",
+    capabilities: { audio: true },
+    pinToTop: true,
+    artifacts: [
+      gguf("unNyx/minimax-h3-video-atomicunsloth-uncensored-gguf", {
+        label: "GGUF",
+        keywords: ["gguf", "quantized", "fl2va", "ref2va", "uncensored"],
+      }),
+    ],
+  },
   {
     canonicalId: "MiniMaxAI/MiniMax-H3",
     displayName: "MiniMax H3",

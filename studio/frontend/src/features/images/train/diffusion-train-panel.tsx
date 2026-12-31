@@ -1401,7 +1401,7 @@ const TrainPanel = memo(function TrainPanel({
       return;
     }
     if (!outputDir.trim()) {
-      toast.error("Name the adapter (this becomes its folder under Unsloth outputs).");
+      toast.error("Name the adapter (this becomes its folder under Unsloth+ outputs).");
       return;
     }
     // The backend silently skips uncaptioned images when instance_prompt is empty.

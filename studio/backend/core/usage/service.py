@@ -44,6 +44,7 @@ def record_entry(entry: dict[str, Any]) -> None:
             endpoint=str(entry.get("endpoint") or ""),
             via_api_key=bool(entry.get("via_api_key")),
             status=str(entry.get("status") or ""),
+            via_provider=bool(entry.get("via_provider")),
         )
     except Exception:  # noqa: BLE001 - usage recording must never break inference
         logger.warning("usage record failed", exc_info=True)
@@ -59,6 +60,7 @@ def _remote_provider_models() -> set[str]:
 
 
 def heuristic_kind(model: str) -> str:
+    """Fallback only, for events recorded before via_provider existed."""
     m = (model or "").lower()
     if m.endswith(":free") or "-free" in m:
         return "remote"
@@ -78,8 +80,12 @@ def summary(days: int = 30) -> dict[str, Any]:
 
     by_model: dict[str, dict[str, Any]] = {}
     daily: dict[str, dict[str, float]] = defaultdict(lambda: {"saved_usd": 0.0, "spent_usd": 0.0})
+    ev_via_provider: dict[str, bool] = {}
     for ev in events:
         model = ev["model"]
+        ev_via_provider[model] = bool(ev_via_provider.get(model)) or bool(
+            ev.get("via_provider")
+        )
         agg = by_model.setdefault(
             model,
             {"model": model, "requests": 0, "prompt_tokens": 0, "completion_tokens": 0,
@@ -98,7 +104,13 @@ def summary(days: int = 30) -> dict[str, Any]:
     unmatched: list[dict[str, Any]] = []
     for model, agg in by_model.items():
         mapping = mappings.get(model) or {}
-        kind = mapping.get("kind") or heuristic_kind(model)
+        # UnslothPlus: the recorded flag is the truth — proxied connector calls
+        # (OpenRouter etc.) are cloud spend; local engines, including calls that
+        # arrive over Unsloth Remote, are local savings. Heuristic only fills in
+        # events recorded before the flag existed.
+        kind = "remote" if ev_via_provider.get(model) else (
+            mapping.get("kind") or heuristic_kind(model)
+        )
         agg["kind"] = kind
         price = None
         matched_id = mapping.get("openrouter_id")

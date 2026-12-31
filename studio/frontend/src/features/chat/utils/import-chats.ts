@@ -44,7 +44,7 @@ export async function runChatImport(source: ImportSource, target: ChatImportTarg
       updated > 0
         ? `${updated} of the chats already here got new messages.`
         : unchanged > 0
-          ? "These chats are already in Unsloth, with nothing new to add."
+          ? "These chats are already in Unsloth+, with nothing new to add."
           : undefined;
     if (imported === 0 && failed === 0) {
       toast.info(known ?? "No conversations found in file.", { id: toastId });

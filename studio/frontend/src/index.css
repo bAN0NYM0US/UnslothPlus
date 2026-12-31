@@ -10142,3 +10142,90 @@ html.webkit-cpu-paint .holiday-glint { display: none; }
 @media (prefers-reduced-motion: reduce) {
 	:root [data-slot="sidebar-inner"]::before { animation: none; }
 }
+
+/* UnslothPlus: the hub-site teal + Liquid Glass palette. */
+:root[data-palette="unsloth-plus"] {
+	--background: var(--th-bg);
+	--foreground-base: var(--th-fg);
+	--action-base: var(--foreground);
+	--card-base: var(--th-surface);
+	--card-foreground-base: var(--th-fg);
+	--popover-base: var(--th-surface);
+	--popover-foreground-base: var(--th-fg);
+	--primary: var(--th-accent);
+	--primary-foreground: var(--th-accent-fg);
+	--control-accent: var(--th-accent);
+	--control-accent-foreground: var(--th-accent-fg);
+	--secondary-base: var(--th-raised);
+	--secondary-foreground-base: var(--th-fg);
+	--muted-base: var(--th-raised);
+	--accent-base: var(--th-hover);
+	--accent-foreground-base: var(--th-fg);
+	--border-base: var(--th-border);
+	--input-base: var(--th-border);
+	--ring: var(--th-fg);
+	--chart-1: var(--th-chart-1);
+	--chart-2: var(--th-chart-2);
+	--chart-3: var(--th-chart-3);
+	--chart-4: var(--th-chart-4);
+	--chart-5: var(--th-chart-5);
+	--sidebar-base: var(--th-surface);
+	--sidebar-foreground-base: var(--th-fg);
+	--sidebar-primary: var(--th-accent);
+	--sidebar-primary-foreground: var(--th-accent-fg);
+	--sidebar-accent-base: var(--th-hover);
+	--sidebar-accent-foreground-base: var(--th-fg);
+	--sidebar-border-base: var(--th-border);
+	--sidebar-ring: var(--th-fg);
+	--tabs-line-indicator-base: var(--th-hover);
+
+	--nav-fg-base: var(--th-fg);
+	--nav-fg-muted-base: var(--th-muted);
+	--nav-surface-hover-base: var(--th-hover);
+	--nav-icon-idle-base: var(--th-subtle);
+	--nav-beta-border: var(--th-border);
+	--panel-surface-hover-base: var(--th-hover);
+	--panel-input-surface-base: color-mix(in srgb, var(--th-fg) 7%, transparent);
+	--panel-input-surface-hover-base: color-mix(in srgb, var(--th-fg) 11%, transparent);
+	--panel-surface-fg-muted: var(--th-muted);
+	--panel-slider-fg-base: var(--th-muted);
+	--chat-icon-fg-base: color-mix(in srgb, var(--th-fg) 80%, var(--th-bg));
+	--chat-icon-bg-hover-base: var(--th-hover);
+}
+[data-palette="unsloth-plus"] {
+	--muted-foreground: var(--th-muted);
+}
+:root[data-palette="unsloth-plus"]:not(.dark) {
+	--th-bg: #f4f8f7;
+	--th-surface: #eaf3ef;
+	--th-raised: #e0ece6;
+	--th-hover: #d5e6de;
+	--th-border: #a9c4b8;
+	--th-fg: #0e1512;
+	--th-muted: #52655d;
+	--th-subtle: #7f968c;
+	--th-accent: #17b88b;
+	--th-accent-fg: #ffffff;
+	--th-chart-1: #17b88b;
+	--th-chart-2: #0e6b52;
+	--th-chart-3: #57d9b4;
+	--th-chart-4: #4a5bdc;
+	--th-chart-5: #c2634a;
+}
+:root[data-palette="unsloth-plus"].dark {
+	--th-bg: #0d1214;
+	--th-surface: #151d20;
+	--th-raised: #1b262a;
+	--th-hover: #223036;
+	--th-border: #2c3e45;
+	--th-fg: #eef4f1;
+	--th-muted: #9db3a8;
+	--th-subtle: #6e837b;
+	--th-accent: #17b88b;
+	--th-accent-fg: #06231a;
+	--th-chart-1: #17b88b;
+	--th-chart-2: #2dd4bf;
+	--th-chart-3: #57d9b4;
+	--th-chart-4: #7c8cff;
+	--th-chart-5: #e09a7a;
+}

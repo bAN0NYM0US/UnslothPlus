@@ -134,7 +134,7 @@ export function useSourceDrop({
     setDragging(false);
   }, []);
 
-  // Cancel every drag, not just files, or a link drop navigates away from Unsloth.
+  // Cancel every drag, not just files, or a link drop navigates away from Unsloth+.
   const dropProps: SourceDropProps = {
     onDragEnter: (event) => {
       event.preventDefault();

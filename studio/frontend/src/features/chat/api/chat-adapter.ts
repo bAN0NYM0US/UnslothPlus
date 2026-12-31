@@ -3785,7 +3785,7 @@ async function ensureDefaultModelDownloaded(
   };
   const totalLabel = formatDownloadBytes(expectedBytes);
   const description =
-    `Unsloth couldn’t find an existing model. Unsloth is now getting ` +
+    `Unsloth+ couldn’t find an existing model. Unsloth+ is now getting ` +
     `${DEFAULT_CHAT_MODEL_LABEL} ready for use. You can stop the download or ` +
     `manage models later in the 'Model hub'`;
   setToast(
@@ -4111,7 +4111,7 @@ async function autoLoadSmallestModel(options?: AutoLoadOptions): Promise<{
       label,
       // Older backends and non-Error throws carry no detail; still name the model that failed.
       detail:
-        detail || "The server did not report a reason. Check the Unsloth logs.",
+        detail || "The server did not report a reason. Check the Unsloth+ logs.",
       blamesModel,
     };
   }
@@ -5030,7 +5030,7 @@ async function deepResearchRunSettings(
       ) !== true)
   ) {
     throw new Error(
-      "Deep research requires a selected local model or a provider that supports Unsloth tools.",
+      "Deep research requires a selected local model or a provider that supports Unsloth+ tools.",
     );
   }
   const inferenceRequest = buildResearchInferenceRequest({
@@ -8224,7 +8224,7 @@ export function createOpenAIStreamAdapter(
                 throw new ChatGenerationTerminalError(
                   "failed",
                   generationRun?.error ||
-                    "The Unsloth backend restarted during generation.",
+                    "The Unsloth+ backend restarted during generation.",
                 );
               }
               if (generationStatus === "cancelled" && !runSignal.aborted) {
@@ -8507,7 +8507,7 @@ export function createOpenAIStreamAdapter(
                 chunk as unknown as { _toolEvent?: Record<string, unknown> }
               )._toolEvent;
               if (toolEvent !== undefined) {
-                // Unsloth tool events end the provider turn; finish_reason won't do, as hosted tools run inside it.
+                // Unsloth+ tool events end the provider turn; finish_reason won't do, as hosted tools run inside it.
                 if (!chunk.choices && toolEvent.tool_name !== "studio_load_skill") {
                   endProviderTurn();
                 }
@@ -8692,7 +8692,7 @@ export function createOpenAIStreamAdapter(
                         body: JSON.stringify({
                           action_id: raw.id,
                           session_id: typeof raw.session_id === "string" ? raw.session_id : "",
-                          result: { ok: false, error: "the browser panel could not load; ask the user to reload Unsloth." },
+                          result: { ok: false, error: "the browser panel could not load; ask the user to reload Unsloth+." },
                         }),
                       }).catch(() => undefined);
                     },
@@ -10135,7 +10135,7 @@ export function createOpenAIStreamAdapter(
               toast.error("Response interrupted", {
                 description:
                   err.message ||
-                  "The Unsloth backend stopped during generation.",
+                  "The Unsloth+ backend stopped during generation.",
                 duration: 8000,
               });
             }

@@ -73,7 +73,7 @@ export const pl = {
     materialLiquid3d: "Liquid Glass 3D",
     materialMacos: "Systemowe szkło macOS",
     materialMacosNote: "Używa półprzezroczystego materiału okien macOS, więc widać przez nie pulpit.",
-    materialNativeFailed: "Ta wersja Unsloth Desktop nie może używać materiału macOS. Zaktualizuj aplikację, aby go włączyć.",
+    materialNativeFailed: "Ta wersja Unsloth+ Desktop nie może używać materiału macOS. Zaktualizuj aplikację, aby go włączyć.",
     glassTheme: "Motyw szkła",
     materialStyle: "Styl",
     materialMenus: "Szklane menu",
@@ -86,18 +86,18 @@ export const pl = {
     lensShrink: "Pomniejsz",
   },
   linkMenu: {
-    openInBrowser: "Otwórz w przeglądarce Unsloth",
+    openInBrowser: "Otwórz w przeglądarce Unsloth+",
     openExternal: "Otwórz w zewnętrznej przeglądarce",
     copyLink: "Kopiuj link",
     saveLinkAs: "Zapisz link jako…",
-    alwaysInBrowser: "Zawsze otwieraj linki w przeglądarce Unsloth",
+    alwaysInBrowser: "Zawsze otwieraj linki w przeglądarce Unsloth+",
     linkCopied: "Skopiowano link",
     copyFailed: "Nie udało się skopiować.",
     saveFailed: "Nie udało się zapisać pliku.",
     openFile: "Otwórz plik",
     openDefaultApp: "Otwórz w domyślnej aplikacji",
     openWith: "Otwórz za pomocą",
-    unslothBrowser: "Przeglądarka Unsloth",
+    unslothBrowser: "Przeglądarka Unsloth+",
     newChat: "Nowy czat",
     browserTab: "Nowa karta przeglądarki",
     saveAs: "Zapisz jako…",
@@ -290,22 +290,22 @@ export const pl = {
       siteInvalid: "Wpisz witrynę, np. example.com lub *.example.com.",
     },
     agent: {
-      working: "Unsloth przegląda strony w tej karcie",
-      waiting: "Unsloth czeka na Twoją odpowiedź w przeglądarce (czat: {chat})",
+      working: "Unsloth+ przegląda strony w tej karcie",
+      waiting: "Unsloth+ czeka na Twoją odpowiedź w przeglądarce (czat: {chat})",
       otherChat: "inny czat",
       show: "Pokaż",
       stop: "Zatrzymaj",
       allow: "Zezwól",
       deny: "Odmów",
       ask: {
-        open: "Zezwolić Unsloth na otwarcie {host}?",
-        signIn: "Zezwolić Unsloth na zalogowanie się w {host}?",
-        submit: "Zezwolić Unsloth na wysłanie tego formularza w {host}?",
-        click: "Zezwolić Unsloth na kliknięcie „{name}” w {host}?",
-        history: "Zezwolić Unsloth na odczyt Twojej historii przeglądania?",
-        script: "Zezwolić Unsloth na uruchomienie tego skryptu w {host}?",
+        open: "Zezwolić Unsloth+ na otwarcie {host}?",
+        signIn: "Zezwolić Unsloth+ na zalogowanie się w {host}?",
+        submit: "Zezwolić Unsloth+ na wysłanie tego formularza w {host}?",
+        click: "Zezwolić Unsloth+ na kliknięcie „{name}” w {host}?",
+        history: "Zezwolić Unsloth+ na odczyt Twojej historii przeglądania?",
+        script: "Zezwolić Unsloth+ na uruchomienie tego skryptu w {host}?",
         pointer:
-          "Zezwolić Unsloth na klikanie nieoznaczonych elementów {host}, np. kanwy?",
+          "Zezwolić Unsloth+ na klikanie nieoznaczonych elementów {host}, np. kanwy?",
       },
       step: {
         open: "Otwieranie: {detail}",
@@ -467,7 +467,7 @@ export const pl = {
     openLinksSettingDescription:
       "Gdzie otwierają się linki z czatu: w domyślnej przeglądarce lub w karcie przeglądarki obok rozmowy. Linki do adresów lokalnych zawsze otwierają się w domyślnej przeglądarce.",
     linkDestinationDefault: "Domyślna przeglądarka",
-    linkDestinationPanel: "Przeglądarka Unsloth",
+    linkDestinationPanel: "Przeglądarka Unsloth+",
     openFilesSetting: "Otwieraj pliki w przeglądarce",
     openFilesSettingDescription:
       "Załączane dokumenty, np. pliki PDF, pliki Office, HTML i tekstowe, otwierają się w karcie przeglądarki obok rozmowy zamiast w oknie podglądu.",
@@ -527,7 +527,7 @@ export const pl = {
     importBookmarksDoneMany: "Zaimportowane zakładki: {count}.",
     importBookmarksNone: "Ten plik nie zawiera nowych zakładek.",
     importBookmarksPartial:
-      "Zaimportowane: {count}, pominięte z powodu limitu: {leftOut}. Unsloth przechowuje maksymalnie {max} zakładek.",
+      "Zaimportowane: {count}, pominięte z powodu limitu: {leftOut}. Unsloth+ przechowuje maksymalnie {max} zakładek.",
     importBookmarksFailed:
       "Nie udało się odczytać tego pliku. Wybierz plik HTML z zakładkami wyeksportowany z przeglądarki.",
     downloadsTitle: "Pobrane",
@@ -576,7 +576,7 @@ export const pl = {
     importHistoryDoneOne: "Zaimportowano {count} wizytę.",
     importHistoryDoneMany: "Zaimportowano wizyty: {count}.",
     importHistoryNone: "W tym pliku nie ma nowych wizyt.",
-    importHistoryPartial: "Zaimportowano {count}, ale pominięto {leftOut} starszych wizyt: wykraczają poza okres lub liczbę wizyt przechowywanych przez Unsloth.",
+    importHistoryPartial: "Zaimportowano {count}, ale pominięto {leftOut} starszych wizyt: wykraczają poza okres lub liczbę wizyt przechowywanych przez Unsloth+.",
     importHistoryFailed: "Nie udało się odczytać pliku. Wybierz plik History.json wyeksportowany z Safari lub Google Takeout.",
     downloadSiteAllow: "Zawsze zezwalaj",
     downloadSiteAllowAll: "Zezwalaj też na programy",
@@ -625,7 +625,7 @@ export const pl = {
     annotationScreenshotsNever: "Nigdy nie dołączaj",
     clearDataSetting: "Wyczyść dane przeglądania",
     clearDataSettingDescription:
-      "Wyczyść historię przeglądania, historię pobierania i strony w pamięci podręcznej. Strony przechowują pliki cookie i dane witryn tylko do ponownego wczytania Unsloth.",
+      "Wyczyść historię przeglądania, historię pobierania i strony w pamięci podręcznej. Strony przechowują pliki cookie i dane witryn tylko do ponownego wczytania Unsloth+.",
     manage: "Zarządzaj",
     fullView: {
       enter: "Włącz pełny widok",
@@ -729,7 +729,7 @@ export const pl = {
       openFailed: "Nie udało się otworzyć: {name}.",
       wrap: "Zawijaj wiersze",
       reactNeedsNode:
-        "Podglądy React wymagają Node.js 20.19 lub nowszego. Zainstaluj go, jeśli go brakuje, a następnie ponownie uruchom konfigurację Unsloth.",
+        "Podglądy React wymagają Node.js 20.19 lub nowszego. Zainstaluj go, jeśli go brakuje, a następnie ponownie uruchom konfigurację Unsloth+.",
       reactFailed:
         "Nie udało się przygotować tego podglądu. Uruchom go ponownie, aby spróbować jeszcze raz.",
     },
@@ -841,7 +841,7 @@ export const pl = {
         "{host} prosi odwiedzających o potwierdzenie, że są ludźmi, czego widok w aplikacji nie może tutaj zrobić. Otwórz witrynę w swojej przeglądarce lub w aplikacji {app}, która może ją otworzyć.",
       tooLargeTitle: "Zbyt duże, aby otworzyć tutaj",
       tooLargeDescription: "{host} wysłał więcej niż {limit}, czyli maksimum, które ten widok może otworzyć. Otwórz to w swojej przeglądarce.",
-      desktopApp: "Unsloth Desktop",
+      desktopApp: "Unsloth+ Desktop",
       resubmit:
         "Ta strona pochodzi z formularza. Ponowne wczytanie wyśle formularz jeszcze raz, co może powtórzyć wykonaną operację.",
       upload:
@@ -864,7 +864,7 @@ export const pl = {
       blockedLocal:
         "Tego adresu lokalnego nie można tu otworzyć. Wpisz go w pasku adresu, aby go otworzyć.",
       studioAddress:
-        "To jest adres samego Unsloth, więc nie można go otworzyć w panelu przeglądarki.",
+        "To jest adres samego Unsloth+, więc nie można go otworzyć w panelu przeglądarki.",
       clearDataSettingDescription:
         "Wyczyść historię przeglądania, historię pobierania, strony w pamięci podręcznej oraz pliki cookie i dane witryn, co wyloguje Cię z witryn.",
       clearDataDescription:
@@ -916,15 +916,15 @@ export const pl = {
       anyApp: "Korzystanie z komputera",
       anyAppDescription: "Pozwól modelom widzieć ekran oraz sterować <b>myszą i klawiaturą</b>. Czaty pytają o zgodę przed rozpoczęciem, przed użyciem nowej aplikacji i przed każdą ryzykowną czynnością. Zrzuty ekranu trafiają do modelu, z którym rozmawiasz.",
       browser: "Przeglądarka",
-      desktopOnlyDescription: "Korzystanie z komputera działa w aplikacji Unsloth na komputer. Otwórz tam te ustawienia, aby je włączyć.",
-      browserDescription: "Pozwól modelom otwierać strony w panelu przeglądarki Unsloth, czytać je oraz klikać i pisać za Ciebie.",
+      desktopOnlyDescription: "Korzystanie z komputera działa w aplikacji Unsloth+ na komputer. Otwórz tam te ustawienia, aby je włączyć.",
+      browserDescription: "Pozwól modelom otwierać strony w panelu przeglądarki Unsloth+, czytać je oraz klikać i pisać za Ciebie.",
       screen: "Widzenie ekranu",
       screenDescription: "macOS prosi o to w sekcji \"Screen & System Audio Recording\".",
       input: "Używanie myszy i klawiatury",
       inputDescription: "macOS prosi o to w sekcji \"Dostępność\".",
       allowed: "Dozwolone",
       allow: "Zezwól",
-      restartNote: "Po zezwoleniu na oba w Ustawieniach systemowych uruchom ponownie Unsloth.",
+      restartNote: "Po zezwoleniu na oba w Ustawieniach systemowych uruchom ponownie Unsloth+.",
       coordinates: "Jak model wskazuje",
       coordinatesDescription: "Automatycznie wybiera według rodziny modelu. Zmień, jeśli kliknięcia trafiają w złe miejsce.",
       coordinatesAuto: "Automatycznie",
@@ -953,8 +953,8 @@ export const pl = {
     },
   },
   managedEngines: {
-    strataFullInstall: "Strata wymaga pełnej instalacji Unsloth.",
-    useLlamaCpp: "Użyj Unsloth optimized llama.cpp",
+    strataFullInstall: "Strata wymaga pełnej instalacji Unsloth+.",
+    useLlamaCpp: "Użyj Unsloth+ optimized llama.cpp",
     gpu: "Procesory GPU",
     gpuHelp: "Wybierz procesory GPU do użycia.",
     parallelism: "Tryb wielu GPU",
@@ -998,7 +998,7 @@ export const pl = {
     strataParallelHelp: "Ile żądań Strata obsługuje jednocześnie. Automatycznie dopasowuje to do GPU. Niektóre modele odpowiadają na jedno żądanie naraz.",
     default: "Domyślny",
     installRequired: "wymaga instalacji",
-    ownerRequired: "Poproś właściciela Unsloth o zainstalowanie tego silnika.",
+    ownerRequired: "Poproś właściciela Unsloth+ o zainstalowanie tego silnika.",
     cancelInstall: "Anuluj instalację",
     installed: "Zainstalowano {version}",
     repair: "Napraw",
@@ -1013,9 +1013,9 @@ export const pl = {
       "Zainstalować {engine} {version}? Może to wymagać pobrania kilku GB.",
     confirmSized: "Zainstalować {engine} {version}? Do pobrania około {size}.",
     wslSetup:
-      "W systemie Windows {engine} działa w prywatnym środowisku WSL2 konfigurowanym przez Unsloth. Pojawi się jeden monit o uprawnienia administratora i może być potrzebne ponowne uruchomienie.",
+      "W systemie Windows {engine} działa w prywatnym środowisku WSL2 konfigurowanym przez Unsloth+. Pojawi się jeden monit o uprawnienia administratora i może być potrzebne ponowne uruchomienie.",
     wslReady:
-      "W systemie Windows {engine} działa w prywatnym środowisku WSL2 Unsloth.",
+      "W systemie Windows {engine} działa w prywatnym środowisku WSL2 Unsloth+.",
     wslRestart:
       "Uruchom ponownie system Windows, aby dokończyć włączanie WSL2, a następnie ponownie kliknij Zainstaluj.",
     background: "Instaluje się w tle.",
@@ -1039,11 +1039,11 @@ export const pl = {
     copied: "Skopiowano polecenie",
     copyFailed: "Nie udało się skopiować polecenia",
     copiedRunIt:
-      "Skopiowano polecenie. Uruchom je w terminalu na komputerze, na którym działa Unsloth, a następnie przełącz na poziom Wysoki.",
+      "Skopiowano polecenie. Uruchom je w terminalu na komputerze, na którym działa Unsloth+, a następnie przełącz na poziom Wysoki.",
     ownerOnly:
-      "Tylko właściciel może ją zainstalować na komputerze, na którym działa Unsloth.",
+      "Tylko właściciel może ją zainstalować na komputerze, na którym działa Unsloth+.",
     running:
-      "Konfigurowanie. Zatwierdź prośbę o hasło lub uprawnienia administratora na komputerze, na którym działa Unsloth…",
+      "Konfigurowanie. Zatwierdź prośbę o hasło lub uprawnienia administratora na komputerze, na którym działa Unsloth+…",
     succeeded:
       "Piaskownica systemu operacyjnego jest gotowa. Włączono piaskownicę Wysoki.",
     stillUnavailable:
@@ -1298,7 +1298,7 @@ export const pl = {
     hideFromSidebar: "Ukryj na pasku bocznym",
     christmasTitle: "Wesołych świąt",
     winterTitle: "Niech pada śnieg",
-    christmasDescription: "Unsloth jest udekorowane na święta.",
+    christmasDescription: "Unsloth+ jest udekorowane na święta.",
     winterDescription: "Spokojny zimowy wygląd na chłodne miesiące.",
     globeHint: "Kliknij śnieżną kulę, aby nią potrząsnąć",
     chooseTheme: "Wybierz motyw świąteczny",
@@ -1444,7 +1444,7 @@ export const pl = {
       troubleshooting: "Rozwiązywanie problemów",
       systemStatus: "Stan systemu",
       sendFeedback: "Wyślij opinię",
-      about: "Unsloth – informacje",
+      about: "Unsloth+ – informacje",
     },
     find: {
       label: "Znajdź na stronie",
@@ -1474,7 +1474,7 @@ export const pl = {
       drag: "Przeciągnij, aby zmienić rozmiar",
     },
     aria: {
-      home: "Strona główna Unsloth",
+      home: "Strona główna Unsloth+",
       closeSidebar: "Zamknij pasek boczny",
       openSidebar: "Otwórz pasek boczny",
       resizeSidebar: "Zmień rozmiar lub zwiń pasek boczny",
@@ -1768,7 +1768,7 @@ export const pl = {
   settings: {
     connectors: {
       trustProject: "Ufam {project}",
-      guideHint: "Unsloth tego nie sprawdził. Połącz tylko, jeśli ufasz temu projektowi.",
+      guideHint: "Unsloth+ tego nie sprawdził. Połącz tylko, jeśli ufasz temu projektowi.",
       reviewServer: "Sprawdź serwer",
       reviewHint: "Pokazuje, co ten serwer uruchamia lub z czym się łączy. Nic się nie uruchomi, dopóki nie naciśniesz {connect}.",
       skillMenuHint: "Naucz model, jak lubisz pracować",
@@ -1808,7 +1808,7 @@ export const pl = {
       aboutSkills: "Umiejętności to instrukcje, których model przestrzega, gdy pasują do zadania.",
       developers: "Dla programistów",
       design: "Projektowanie, 3D i gry",
-      runsLocalHint: "Unsloth uruchamia go, gdy czat go potrzebuje.",
+      runsLocalHint: "Unsloth+ uruchamia go, gdy czat go potrzebuje.",
       connectsToHint: "Dostaje tylko to, co wyśle mu model.",
       asks: "Pyta, zanim coś zmieni",
       asksHint: "Chyba że czat jest ustawiony na „{mode}”.",
@@ -1825,10 +1825,10 @@ export const pl = {
       runsLocal: "Uruchamia program na tym komputerze",
       downloads: "Pobiera z {registry}",
       connectsTo: "Łączy się z {host}",
-      inApps: "{name} jest wbudowana w Unsloth, więc konfiguracja tam jest prostsza i bezpieczniejsza.",
+      inApps: "{name} jest wbudowana w Unsloth+, więc konfiguracja tam jest prostsza i bezpieczniejsza.",
       stepStart: "Uruchamianie {name}",
       stepReach: "Łączenie z {name}",
-      stepAdd: "Dodawanie do Unsloth",
+      stepAdd: "Dodawanie do Unsloth+",
       stepTools: "Odczytywanie możliwości",
       firstTime: "Za pierwszym razem pobiera pakiet. Może to potrwać minutę.",
       nothingAdded: "Nic nie dodano.",
@@ -1972,7 +1972,7 @@ export const pl = {
       signInNameSave: "Zapisz nazwę",
       title: "Konta",
       description:
-        "Twórz prywatne konta Unsloth. Nowi użytkownicy logują się jednorazowym kodem konfiguracji i wybierają hasło.",
+        "Twórz prywatne konta Unsloth+. Nowi użytkownicy logują się jednorazowym kodem konfiguracji i wybierają hasło.",
       username: "Nazwa użytkownika",
       create: "Utwórz konto",
       createDescription:
@@ -2043,7 +2043,7 @@ export const pl = {
     title: "Ustawienia",
     dialog: {
       title: "Ustawienia",
-      description: "Zarządzaj preferencjami Unsloth.",
+      description: "Zarządzaj preferencjami Unsloth+.",
       closeAriaLabel: "Zamknij ustawienia",
       searchPlaceholder: "Szukaj ustawień…",
       searchNoResults: "Nie znaleziono ustawień.",
@@ -2165,7 +2165,7 @@ export const pl = {
       showGeneratedMediaDescription:
         "Obrazy, filmy i audio ze stron Obrazy, Wideo i Audio.",
       showFineTunesDescription:
-        "Modele wytrenowane lub wyeksportowane w Unsloth.",
+        "Modele wytrenowane lub wyeksportowane w Unsloth+.",
       deletingSection: "Usuwanie",
       confirmDelete: "Potwierdzaj przed usunięciem",
       confirmDeleteDescription:
@@ -2193,14 +2193,14 @@ export const pl = {
         "Nie udało się odczytać miejsca zajmowanego przez Bibliotekę.",
       locationsSection: "Pliki na dysku",
       locationsDescription:
-        "Gdzie Unsloth przechowuje poszczególne rodzaje plików. Foldery Biblioteki to etykiety w Unsloth, a nie foldery na dysku. Dostrojone modele i eksporty pozostają na miejscu, ponieważ trenowanie i czaty odwołują się do nich przez ścieżkę.",
+        "Gdzie Unsloth+ przechowuje poszczególne rodzaje plików. Foldery Biblioteki to etykiety w Unsloth+, a nie foldery na dysku. Dostrojone modele i eksporty pozostają na miejscu, ponieważ trenowanie i czaty odwołują się do nich przez ścieżkę.",
       locationUploads: "Pliki przesłane do Biblioteki",
       locationExports: "Eksporty",
       revealFailed: "Nie udało się otworzyć menedżera plików",
       locationReset: "Resetuj",
       locationMoveTitle: "Przenieś {name} do nowego folderu",
       locationMoveDescription:
-        "Wybierz dowolny folder. Jeśli zawiera już pliki, Unsloth utworzy w nim własny folder. Wszystko, co się tu znajduje, również zostanie przeniesione.",
+        "Wybierz dowolny folder. Jeśli zawiera już pliki, Unsloth+ utworzy w nim własny folder. Wszystko, co się tu znajduje, również zostanie przeniesione.",
       locationMoveAction: "Przenieś tutaj",
       locationMoving: "Przenoszenie: {name}…",
       locationMoved: "Przeniesiono: {name}",
@@ -2233,10 +2233,10 @@ export const pl = {
     importExport: {
       title: "Import i eksport",
       description:
-        "Importuj czaty i projekty z innych aplikacji do Unsloth i eksportuj własne, aby korzystać z nich gdziekolwiek.",
+        "Importuj czaty i projekty z innych aplikacji do Unsloth+ i eksportuj własne, aby korzystać z nich gdziekolwiek.",
       syncSection: "Automatyczna synchronizacja",
       keepInSync: "Synchronizuj zaimportowaną zawartość",
-      syncOn: "Sprawdza aplikacje źródłowe co {minutes} min oraz przy uruchomieniu Unsloth.",
+      syncOn: "Sprawdza aplikacje źródłowe co {minutes} min oraz przy uruchomieniu Unsloth+.",
       syncPaused: "Synchronizacja wstrzymana. Wybrana zawartość została zapisana.",
       syncSaveFailed: "Nie udało się zmienić ustawienia automatycznej synchronizacji.",
       contentToSync: "Zawartość do synchronizacji",
@@ -2255,7 +2255,7 @@ export const pl = {
       chatCountOne: "1 czat",
       nothingFound: "Nie znaleziono rozmów z aplikacji {source}.",
       saveSelection: "Zapisz",
-      unslothRow: "Inna instalacja Unsloth",
+      unslothRow: "Inna instalacja Unsloth+",
       otherApps: "Inne aplikacje",
       selectTitle: "Wybierz elementy do importowania",
       selectDescription:
@@ -2263,24 +2263,24 @@ export const pl = {
       toolsSetup: "Narzędzia i konfiguracja",
       mcpServersShort: "Serwery MCP",
       instructions: "Instrukcje",
-      instructionsDetail: "Dodaj {path} do pamięci Unsloth",
-      instructionsAlready: "Już w pamięci Unsloth",
+      instructionsDetail: "Dodaj {path} do pamięci Unsloth+",
+      instructionsAlready: "Już w pamięci Unsloth+",
       instructionsInfo:
-        "Instrukcje trafią do pamięci w sekcji Ustawienia > Personalizacja. Unsloth odczytuje je w każdym czacie. Możesz je tam edytować lub usunąć.",
+        "Instrukcje trafią do pamięci w sekcji Ustawienia > Personalizacja. Unsloth+ odczytuje je w każdym czacie. Możesz je tam edytować lub usunąć.",
       mcpServers: "Serwery MCP ({count})",
       mcpServersInfo:
-        "Serwery trafiają na listę serwerów MCP w Unsloth jako wyłączone. Każdy z nich uruchomi się dopiero po włączeniu.",
+        "Serwery trafiają na listę serwerów MCP w Unsloth+ jako wyłączone. Każdy z nich uruchomi się dopiero po włączeniu.",
       mcpAlready: "Już dodano",
       projects: "Projekty ({count})",
       projectsDetail: "Użyj istniejących folderów projektów",
       projectsInfo:
-        "Z każdego folderu używanego w czatach powstanie projekt Unsloth. Niezaznaczone projekty nie będą też synchronizowane automatycznie.",
+        "Z każdego folderu używanego w czatach powstanie projekt Unsloth+. Niezaznaczone projekty nie będą też synchronizowane automatycznie.",
       chatSessions: "Sesje czatu ({count})",
       chatSessionsDetail: "Rozmowy w wybranych projektach",
       chatSessionsRecents: "Niedawne czaty trafiają do sekcji „Ostatnie”",
       chatSessionsInfo:
         "Import obejmuje wiadomości, wywołania narzędzi i ich wyniki oraz wklejone obrazy. Przy kolejnym imporcie dodawane są tylko nowe elementy.",
-      importToUnsloth: "Importuj do Unsloth",
+      importToUnsloth: "Importuj do Unsloth+",
       setupImported: "Zaimportowano konfigurację z aplikacji {source}.",
       addedInstructions: "Dodano instrukcje do pamięci.",
       addedMcpServer: "Dodano 1 serwer MCP w stanie wyłączonym.",
@@ -2300,11 +2300,11 @@ export const pl = {
       llamaCppChoose:
         "Wybierz tutaj pobrany plik. Gdy powtórzysz to później, dodane zostaną tylko nowości.",
       chooseFile: "Wybierz plik…",
-      importAlreadyHere: "Już w Unsloth, bez nowości: {count}.",
+      importAlreadyHere: "Już w Unsloth+, bez nowości: {count}.",
       importKnown:
-        "Już w Unsloth: z nowymi wiadomościami {updated}, bez zmian {unchanged}.",
+        "Już w Unsloth+: z nowymi wiadomościami {updated}, bez zmian {unchanged}.",
       skippedChats:
-        "Pominięto: {count} bez wiadomości lub wcześniej usuniętych z Unsloth.",
+        "Pominięto: {count} bez wiadomości lub wcześniej usuniętych z Unsloth+.",
       fromFileSection: "Importuj z plików",
       importFiles: "Pliki…",
       importFolder: "Folder…",
@@ -2329,7 +2329,7 @@ export const pl = {
       exportChooseDescription: "Wybierz projekty, zarchiwizowane czaty, zakres czasu i format.",
       exportTitle: "Wybierz elementy do eksportowania",
       exportDescription:
-        "Wybierz, co chcesz uwzględnić w pobieranym pliku. Dane w Unsloth pozostaną bez zmian.",
+        "Wybierz, co chcesz uwzględnić w pobieranym pliku. Dane w Unsloth+ pozostaną bez zmian.",
       exportProjectsDetail: "Projekty i czaty poza projektami",
       exportArchived: "Zarchiwizowane czaty ({count})",
       exportArchivedDetail: "Uwzględnij zarchiwizowane czaty",
@@ -2472,7 +2472,7 @@ export const pl = {
         },
         logOut: {
           label: "Wyloguj się",
-          description: "Wyloguj się z Unsloth",
+          description: "Wyloguj się z Unsloth+",
         },
         approveToolRequest: {
           label: "Zatwierdź żądanie",
@@ -2703,14 +2703,14 @@ export const pl = {
       osIsolation: "Piaskownica systemu ({backend})",
       softwareSafeguards: "Zabezpieczenia programowe",
       noReason:
-        "Żadna piaskownica systemu operacyjnego jeszcze tu nie działa, więc Unsloth sprawdza każde wywołanie.",
+        "Żadna piaskownica systemu operacyjnego jeszcze tu nie działa, więc Unsloth+ sprawdza każde wywołanie.",
       runsInCmd:
         "Działa w cmd.exe, ponieważ Git Bash nie może uruchomić się w piaskownicy Windows.",
       loadError: "Nie udało się wczytać stanu piaskownicy",
       saveError: "Nie udało się zapisać ustawienia piaskownicy",
       prepareError: "Nie udało się przygotować tego komputera",
       unsupported:
-        "Ten serwer Unsloth nie zgłasza jeszcze stanu piaskownicy. Zaktualizuj Unsloth, aby zarządzać nią tutaj.",
+        "Ten serwer Unsloth+ nie zgłasza jeszcze stanu piaskownicy. Zaktualizuj Unsloth+, aby zarządzać nią tutaj.",
       windowsSection: "Piaskownica Windows (wersja zapoznawcza)",
       windowsDescription:
         "Piaskownica MXC firmy Microsoft. Używa kontenera wbudowanego w system Windows lub rozwiązania zastępczego w wersjach Windows, które go nie mają.",
@@ -2724,11 +2724,11 @@ export const pl = {
       optInNotNeeded:
         "Niepotrzebne na tym komputerze, ponieważ wbudowany kontener działa.",
       disclosure:
-        "Rozwiązanie zastępcze wymaga jednorazowego kroku administratora, Przygotuj ten komputer, który trzeba powtarzać po każdym ponownym uruchomieniu. Gdy narzędzie działa, Unsloth daje mu tymczasowy dostęp do potrzebnych folderów. MXC jest nadal wersją zapoznawczą, a nie granicą bezpieczeństwa.",
+        "Rozwiązanie zastępcze wymaga jednorazowego kroku administratora, Przygotuj ten komputer, który trzeba powtarzać po każdym ponownym uruchomieniu. Gdy narzędzie działa, Unsloth+ daje mu tymczasowy dostęp do potrzebnych folderów. MXC jest nadal wersją zapoznawczą, a nie granicą bezpieczeństwa.",
       lockedDacl: "Ustawione przez UNSLOTH_MXC_ALLOW_DACL_FALLBACK",
       grantsLabel: "Szybsze uruchamianie narzędzi",
       grantsDescription:
-        "Zachowuje dostęp tylko do odczytu do własnych folderów środowiska uruchomieniowego Unsloth między wywołaniami. Po wyłączeniu każde wywołanie uruchamia się o kilka sekund wolniej.",
+        "Zachowuje dostęp tylko do odczytu do własnych folderów środowiska uruchomieniowego Unsloth+ między wywołaniami. Po wyłączeniu każde wywołanie uruchamia się o kilka sekund wolniej.",
       lockedGrants: "Ustawione przez UNSLOTH_MXC_PERSISTENT_READ_GRANTS",
       memoryLabel: "Limit pamięci",
       memoryDescription:
@@ -2751,7 +2751,7 @@ export const pl = {
       prepDeclined: "Odrzucono monit o uprawnienia administratora.",
       prepFailed: "Przygotowanie nie powiodło się.",
       setupLabel: "Piaskownica systemu",
-      setupCommandHint: "Uruchom to na komputerze, na którym działa Unsloth:",
+      setupCommandHint: "Uruchom to na komputerze, na którym działa Unsloth+:",
       macosBuiltIn:
         "System macOS ma wbudowaną piaskownicę, więc nie trzeba niczego instalować.",
       setupKeywords:
@@ -2786,13 +2786,13 @@ export const pl = {
       levelLow: "Niski",
       levelHighShort: "Dodaje izolację systemową do Python i Terminal",
       levelHighFolderShort: "Wyłączone w folderze tego projektu. Włącz w ustawieniach projektu",
-      editorMcpWarning: "{name} MCP uruchamia kod z uprawnieniami tej aplikacji poza piaskownicą Unsloth, nawet przy wysokim poziomie izolacji. Kod może uzyskać dostęp do plików spoza projektu.",
+      editorMcpWarning: "{name} MCP uruchamia kod z uprawnieniami tej aplikacji poza piaskownicą Unsloth+, nawet przy wysokim poziomie izolacji. Kod może uzyskać dostęp do plików spoza projektu.",
       levelLowShort: "Tylko programowa. Ryzykowny kod najpierw pyta o zgodę",
       levelFullAccessNote:
         "Pełny dostęp wyłącza piaskownicę. To ustawienie zacznie znów obowiązywać po wybraniu innego poziomu.",
       learnMore: "Więcej informacji",
       managedNote:
-        "Piaskownicę systemu operacyjnego konfiguruje właściciel tego serwera Unsloth.",
+        "Piaskownicę systemu operacyjnego konfiguruje właściciel tego serwera Unsloth+.",
       trustedFoldersTitle: "Zaufane foldery",
       trustedFoldersLabel: "Uruchamiaj bez pytania",
       trustedFoldersDescription: "Python i Terminal mogą odczytywać i uruchamiać pliki z tych folderów bez prośby o zgodę, tylko w Twoich własnych czatach. Zapis do nich nadal wymaga zgody. Jeden folder w wierszu.",
@@ -2824,7 +2824,7 @@ export const pl = {
         loadError: "Nie udało się wczytać ustawień sieci.",
         saveError: "Nie udało się zapisać ustawień sieci.",
         recentLabel: "Ostatnie połączenia",
-        recentDescription: "Witryny, z którymi Python i Terminal próbowały się połączyć od uruchomienia Unsloth, w trybach Pytaj i Tylko dozwolone.",
+        recentDescription: "Witryny, z którymi Python i Terminal próbowały się połączyć od uruchomienia Unsloth+, w trybach Pytaj i Tylko dozwolone.",
         recentRefused: "Odrzucono",
         recentSent: "Wysłano {size}",
         recentAllow: "Zezwól",
@@ -2833,7 +2833,7 @@ export const pl = {
       },
     },
     debugging: {
-      description: "Czytaj dzienniki Unsloth bez opuszczania aplikacji.",
+      description: "Czytaj dzienniki Unsloth+ bez opuszczania aplikacji.",
       logSection: "Plik dziennika",
       source: "Plik dziennika",
       sourceHint:
@@ -2884,9 +2884,9 @@ export const pl = {
       openLogsFolderFailed: "Nie udało się otworzyć folderu dzienników.",
       exportFailed: "Nie udało się pobrać dzienników.",
       exportTooOld:
-        "Uruchomiony backend Unsloth jest zbyt stary, aby eksportować dzienniki. Zaktualizuj ten backend i uruchom go ponownie.",
+        "Uruchomiony backend Unsloth+ jest zbyt stary, aby eksportować dzienniki. Zaktualizuj ten backend i uruchom go ponownie.",
       exportForbidden:
-        "Pobranie wszystkich dzienników wymaga zalogowanej sesji Unsloth. Klucz API nie wystarczy.",
+        "Pobranie wszystkich dzienników wymaga zalogowanej sesji Unsloth+. Klucz API nie wystarczy.",
       keywords:
         "debug debugging log logs error errors crash traceback stack trace troubleshoot diagnostics failed debugowanie dziennik dzienniki logi błąd błędy awaria diagnostyka",
     },
@@ -2897,15 +2897,15 @@ export const pl = {
       dictation: {
         audioUploadTitle: "Dyktuj za pomocą nagrania",
         audioUploadDescription:
-          "Przeglądarka wymaga bezpiecznego połączenia (HTTPS), aby nagrywać bezpośrednio w Unsloth. W tym połączeniu HTTP użyj dyktafonu w telefonie lub wybierz zapisane nagranie. Serwer Unsloth przetranskrybuje dźwięk i doda tekst do wiadomości.",
+          "Przeglądarka wymaga bezpiecznego połączenia (HTTPS), aby nagrywać bezpośrednio w Unsloth+. W tym połączeniu HTTP użyj dyktafonu w telefonie lub wybierz zapisane nagranie. Serwer Unsloth+ przetranskrybuje dźwięk i doda tekst do wiadomości.",
         audioUploadChooseFile: "Wybierz nagranie",
         audioUploadRecord: "Nagraj dźwięk",
         audioUploadIphoneHint:
           "Na iPhonie zapisz nagranie z aplikacji Dyktafon lub innej aplikacji do nagrywania, a następnie wybierz je tutaj.",
         audioUploadServerModelNote:
-          "To nagranie korzysta z lokalnego modelu pokazanego powyżej na serwerze Unsloth, nawet jeśli zwykłe dyktowanie używa innego silnika.",
+          "To nagranie korzysta z lokalnego modelu pokazanego powyżej na serwerze Unsloth+, nawet jeśli zwykłe dyktowanie używa innego silnika.",
         audioUploadAutomatic: "Automatycznie",
-        audioUploadModelReady: "Gotowy na tym serwerze Unsloth",
+        audioUploadModelReady: "Gotowy na tym serwerze Unsloth+",
         audioUploadRetryTitle: "Nie udało się przetranskrybować: {file}",
         audioUploadRetry: "Ponów transkrypcję",
         audioUploadChooseModel:
@@ -2922,7 +2922,7 @@ export const pl = {
         audioUploadCancel: "Anuluj transkrypcję",
         audioUploadTranscribing: "Transkrybowanie dźwięku…",
         recordingTranscribe: "Transkrybuj nagranie",
-        recordingDescription: "{file} zostanie zamieniony na tekst na Twoim serwerze Unsloth i dołączony do wiadomości. Długie nagrania mogą zająć kilka minut. Transkrypcja zostanie też zapisana na stronie Audio.",
+        recordingDescription: "{file} zostanie zamieniony na tekst na Twoim serwerze Unsloth+ i dołączony do wiadomości. Długie nagrania mogą zająć kilka minut. Transkrypcja zostanie też zapisana na stronie Audio.",
         recordingPercent: "Transkrypcja {percent}%",
         recordingPercentLeft: "Transkrypcja {percent}%, pozostało około {minutes} min",
         recordingStopped: "Transkrypcja została zatrzymana, ponieważ zmieniono czat.",
@@ -3028,7 +3028,7 @@ export const pl = {
           "Zezwól na dostęp do mikrofonu, aby wyświetlić nazwy urządzeń",
         allowMicrophone: "Zezwól na mikrofon",
         micAccessBlocked:
-          "Zablokowano dostęp do mikrofonu. Zezwól na dostęp do mikrofonu dla tej strony Unsloth i spróbuj ponownie.",
+          "Zablokowano dostęp do mikrofonu. Zezwól na dostęp do mikrofonu dla tej strony Unsloth+ i spróbuj ponownie.",
         micAccessBlockedDesktop:
           "Zablokowano dostęp do mikrofonu. Spróbuj ponownie i wybierz Zezwól lub włącz mikrofon w systemowych ustawieniach prywatności.",
         micAccessUnsupported:
@@ -3105,7 +3105,7 @@ export const pl = {
         engineStudioDescription:
           "Mówi za pomocą modelu wczytanego w Audio",
         engineSystem: "Głosy systemowe",
-        engineStudio: "Model Unsloth",
+        engineStudio: "Model Unsloth+",
         engineCustom: "Niestandardowy punkt końcowy",
         engineCustomDescription:
           "Serwer TTS zgodny z OpenAI z sekcji Dostawcy modeli (np. Kokoro)",
@@ -3145,7 +3145,7 @@ export const pl = {
     },
     general: {
       title: "Ogólne",
-      description: "Globalne preferencje Unsloth.",
+      description: "Globalne preferencje Unsloth+.",
       account: "Konto",
       huggingFaceToken: "Token Hugging Face",
       huggingFaceTokenDescription:
@@ -3156,7 +3156,7 @@ export const pl = {
       checkingToken: "Sprawdzanie tokenu...",
       tokenValidated: "Token zweryfikowany",
       password: "Hasło",
-      passwordDescription: "Zmień hasło do tego konta Unsloth.",
+      passwordDescription: "Zmień hasło do tego konta Unsloth+.",
       passwordDialog: {
         trigger: "Zmień hasło",
         title: "Zmień hasło",
@@ -3165,7 +3165,7 @@ export const pl = {
         setTrigger: "Ustaw hasło zdalne",
         setTitle: "Ustaw hasło zdalne",
         setDescription:
-          "Wybierz hasło, którym zdalne przeglądarki logują się jako unsloth (minimalna liczba znaków: {minLength}). Aplikacja Unsloth Desktop nadal loguje się automatycznie.",
+          "Wybierz hasło, którym zdalne przeglądarki logują się jako unsloth (minimalna liczba znaków: {minLength}). Aplikacja Unsloth+ Desktop nadal loguje się automatycznie.",
         setSubmit: "Ustaw hasło",
         setting: "Ustawianie...",
         setDone: "Ustawiono hasło.",
@@ -3191,7 +3191,7 @@ export const pl = {
       mlWarmup: {
         sectionTitle: "Wydajność przy uruchamianiu",
         description: "Przygotuj wybrane funkcje, aby przyspieszyć ich pierwsze użycie. Wszystkie opcje są domyślnie wyłączone. Mogą one wczytywać współdzielone zależności i zwiększać zużycie RAM w stanie bezczynności.",
-        restartRequired: "Zmiany zostaną zastosowane po ponownym uruchomieniu Unsloth.",
+        restartRequired: "Zmiany zostaną zastosowane po ponownym uruchomieniu Unsloth+.",
         hardwareLabel: "Wykrywanie sprzętu",
         hardwareDescription: "Wykryj GPU i przygotuj PyTorch.",
         textLabel: "Modele tekstowe",
@@ -3288,7 +3288,7 @@ export const pl = {
           "kv cache context swap resume image video pamięć podręczna kontekst wznów obraz wideo",
         apiOnly: "Zwalniaj tylko modele wczytane przez API",
         apiOnlyDescription:
-          "Zwalnianie przy bezczynności pozostawia w pamięci model wczytany przez Ciebie w Unsloth i zwalnia tylko modele wczytane przez żądanie API.",
+          "Zwalnianie przy bezczynności pozostawia w pamięci model wczytany przez Ciebie w Unsloth+ i zwalnia tylko modele wczytane przez żądanie API.",
       },
       modelAliases: {
         sectionTitle: "Aliasy modeli (OpenAI API)",
@@ -3306,11 +3306,11 @@ export const pl = {
         loadError: "Nie udało się wczytać aliasów modeli.",
         saveError: "Nie udało się zapisać aliasów modeli.",
         contextLength: "Długość kontekstu",
-        contextLengthHint: "Ile tokenów model może pomieścić. Tryb automatyczny używa zapisanych ustawień uruchamiania tego modelu, jeśli je masz; w przeciwnym razie Unsloth dopasowuje kontekst do pamięci.",
+        contextLengthHint: "Ile tokenów model może pomieścić. Tryb automatyczny używa zapisanych ustawień uruchamiania tego modelu, jeśli je masz; w przeciwnym razie Unsloth+ dopasowuje kontekst do pamięci.",
         kvCacheType: "Typ pamięci podręcznej KV",
-        kvCacheTypeHint: "Jak dokładnie przechowywana jest pamięć podręczna uwagi. q8_0 lub q4_0 mieszczą więcej kontekstu kosztem niewielkiej utraty jakości. Tryb automatyczny używa zapisanych ustawień tego modelu, jeśli je masz; w przeciwnym razie Unsloth wybiera wartość domyślną.",
+        kvCacheTypeHint: "Jak dokładnie przechowywana jest pamięć podręczna uwagi. q8_0 lub q4_0 mieszczą więcej kontekstu kosztem niewielkiej utraty jakości. Tryb automatyczny używa zapisanych ustawień tego modelu, jeśli je masz; w przeciwnym razie Unsloth+ wybiera wartość domyślną.",
         speculativeDecoding: "Dekodowanie spekulatywne",
-        speculativeDecodingHint: "Szkicuje tokeny z wyprzedzeniem, by przyspieszyć generowanie. Tryb automatyczny używa zapisanych ustawień tego modelu, jeśli je masz; w przeciwnym razie Unsloth wybiera wartość domyślną.",
+        speculativeDecodingHint: "Szkicuje tokeny z wyprzedzeniem, by przyspieszyć generowanie. Tryb automatyczny używa zapisanych ustawień tego modelu, jeśli je masz; w przeciwnym razie Unsloth+ wybiera wartość domyślną.",
         savedSetting: "Automatycznie",
         loadSettings: "Ustawienia wczytywania",
         fillFromSaved: "Wypełnij z zapisanego ustawienia",
@@ -3372,7 +3372,7 @@ export const pl = {
         fahrenheit: "Temperatury w stopniach Fahrenheita",
         fahrenheitDescription: "Pokazuj temperatury CPU i GPU w °F zamiast °C.",
         time: "Czas",
-        timeDescription: "Format zegara i strefa czasowa dla wszystkich godzin wyświetlanych w Unsloth.",
+        timeDescription: "Format zegara i strefa czasowa dla wszystkich godzin wyświetlanych w Unsloth+.",
         timeZoneSystem: "Domyślna systemowa",
         timeZoneSearch: "Szukaj stref czasowych",
         timeZoneNoResults: "Brak pasujących stref czasowych",
@@ -3400,24 +3400,24 @@ export const pl = {
       },
       startup: {
         sectionTitle: "Uruchamianie",
-        launchAtLogin: "Uruchamiaj Unsloth po zalogowaniu",
+        launchAtLogin: "Uruchamiaj Unsloth+ po zalogowaniu",
         launchAtLoginDescription:
-          "Uruchamiaj Unsloth w tle po zalogowaniu. Pozostaje na pasku menu lub w zasobniku systemowym, dopóki go nie otworzysz.",
+          "Uruchamiaj Unsloth+ w tle po zalogowaniu. Pozostaje na pasku menu lub w zasobniku systemowym, dopóki go nie otworzysz.",
         closeToTray: "Zamykaj do zasobnika systemowego",
         closeToTrayDescription:
-          "Utrzymuj Unsloth i jego serwer uruchomione w tle po zamknięciu okna głównego.",
+          "Utrzymuj Unsloth+ i jego serwer uruchomione w tle po zamknięciu okna głównego.",
         closeToTraySaveError:
           "Nie udało się zaktualizować ustawienia zamykania do zasobnika systemowego.",
         menuBarIcon: "Pokazuj na pasku menu",
         menuBarIconDescription:
-          "Pokazuj ikonę Unsloth na pasku menu macOS. Gdy jest ukryta, Unsloth pozostaje w Docku, także przy uruchamianiu po zalogowaniu.",
+          "Pokazuj ikonę Unsloth+ na pasku menu macOS. Gdy jest ukryta, Unsloth+ pozostaje w Docku, także przy uruchamianiu po zalogowaniu.",
         menuBarIconSaveError:
           "Nie udało się zaktualizować ustawienia ikony na pasku menu.",
         hideFromDock: "Ukryj w Docku",
         hideFromDockDescription:
-          "Usuwa ikonę z Docka i pozycję z Cmd-Tab, gdy okno Unsloth jest zamknięte, aby Unsloth działał z paska menu. Wracają, gdy okno jest otwarte.",
+          "Usuwa ikonę z Docka i pozycję z Cmd-Tab, gdy okno Unsloth+ jest zamknięte, aby Unsloth+ działał z paska menu. Wracają, gdy okno jest otwarte.",
         hideFromDockNeedsMenuBar:
-          "Najpierw włącz Pokazuj na pasku menu: bez ikony na pasku menu ikona w Docku jest jedyną drogą powrotu do Unsloth.",
+          "Najpierw włącz Pokazuj na pasku menu: bez ikony na pasku menu ikona w Docku jest jedyną drogą powrotu do Unsloth+.",
         hideFromDockSaveError:
           "Nie udało się zaktualizować ustawienia ukrywania w Docku.",
         loadError:
@@ -3439,7 +3439,7 @@ export const pl = {
         sectionTitle: "Zasilanie",
         keepAwake: "Nie usypiaj komputera",
         keepAwakeDescription:
-          "Zapobiega samoczynnemu przejściu komputera w tryb uśpienia, gdy Unsloth działa. Ekran nadal może się wyłączyć.",
+          "Zapobiega samoczynnemu przejściu komputera w tryb uśpienia, gdy Unsloth+ działa. Ekran nadal może się wyłączyć.",
         keepAwakeKeywords: "uśpienie hibernacja wstrzymanie zasilanie sleep caffeinate",
         loadError: "Nie udało się wczytać ustawienia nieusypiania komputera.",
         saveError: "Nie udało się zaktualizować ustawienia nieusypiania komputera.",
@@ -3449,10 +3449,10 @@ export const pl = {
         sourceDescription:
           "Gdzie centrum modeli wyszukuje i pobiera. Wybierz ModelScope, jeśli Hugging Face jest zablokowany lub działa wolno w Twojej sieci.",
         sourceFallback:
-          "Nie udało się uruchomić ModelScope, więc używany jest Hugging Face. Sprawdź dzienniki Unsloth.",
+          "Nie udało się uruchomić ModelScope, więc używany jest Hugging Face. Sprawdź dzienniki Unsloth+.",
         autoSourceTitle: "Źródło modeli przełączono na ModelScope",
         autoSourceDescription:
-          "Hugging Face często działa wolno lub jest zablokowany w Twoim regionie, więc Unsloth pobiera teraz modele z ModelScope.",
+          "Hugging Face często działa wolno lub jest zablokowany w Twoim regionie, więc Unsloth+ pobiera teraz modele z ModelScope.",
         autoSourceAction: "Otwórz ustawienia źródła modeli",
         sectionTitle: "Centrum modeli",
         endpoint: "Punkt końcowy Hugging Face",
@@ -3584,7 +3584,7 @@ export const pl = {
         menuSubtitle: "Obsługuje wyszukiwanie plików",
         device: "Urządzenie osadzeń",
         deviceDescription:
-          "Gdzie działa model osadzeń, dla wszystkich modeli. GPU szybciej indeksuje duże zbiory dokumentów, ale utrzymuje zajętą część VRAM do ponownego uruchomienia Unsloth.",
+          "Gdzie działa model osadzeń, dla wszystkich modeli. GPU szybciej indeksuje duże zbiory dokumentów, ale utrzymuje zajętą część VRAM do ponownego uruchomienia Unsloth+.",
         deviceAuto: "Automatycznie",
         deviceCpu: "CPU",
         deviceGpu: "GPU",
@@ -3658,14 +3658,14 @@ export const pl = {
         action: "Resetuj preferencje",
         confirmTitle: "Zresetować wszystkie preferencje lokalne?",
         confirmDescription:
-          "Czyści preferencje przechowywane tylko lokalnie i ponownie wczytuje Unsloth. Czaty, dostęp do API i ustawienia zapisane w bazie danych zostaną zachowane.",
+          "Czyści preferencje przechowywane tylko lokalnie i ponownie wczytuje Unsloth+. Czaty, dostęp do API i ustawienia zapisane w bazie danych zostaną zachowane.",
         confirmAction: "Resetuj i wczytaj ponownie",
       },
       devices: {
         label: "Zalogowane urządzenia",
         description: "Przeglądarki i aplikacje zalogowane na to konto.",
         current: "To urządzenie",
-        desktopApp: "Unsloth Desktop",
+        desktopApp: "Unsloth+ Desktop",
         browserOn: "{browser} w systemie {system}",
         unknown: "Nieznane urządzenie",
         lastUsed: "Ostatnia aktywność: {when}",
@@ -3678,11 +3678,11 @@ export const pl = {
       network: {
         sectionTitle: "Sieć",
         proxy: "Proxy",
-        proxyDescription: "Sposób, w jaki Unsloth łączy się z internetem przy pobieraniu plików, wyszukiwaniu w sieci i korzystaniu z modeli w chmurze.",
+        proxyDescription: "Sposób, w jaki Unsloth+ łączy się z internetem przy pobieraniu plików, wyszukiwaniu w sieci i korzystaniu z modeli w chmurze.",
         system: "Systemowe",
         custom: "Własne",
         none: "Bez proxy",
-        overridesInherited: "Używane zamiast proxy, z którym uruchomiono Unsloth.",
+        overridesInherited: "Używane zamiast proxy, z którym uruchomiono Unsloth+.",
         address: "Adres proxy",
         bypass: "Pomijaj proxy dla",
         bypassDescription: "Rozdziel witryny przecinkami. Ten komputer jest zawsze pomijany.",
@@ -3690,20 +3690,20 @@ export const pl = {
         testing: "Testowanie…",
         okProxy: "Połączono przez proxy w {ms} ms",
         okDirect: "Połączono bezpośrednio w {ms} ms",
-        restart: "Uruchom ponownie Unsloth, aby zastosować to wszędzie.",
+        restart: "Uruchom ponownie Unsloth+, aby zastosować to wszędzie.",
         saveError: "Nie udało się zapisać ustawień sieci",
         keywords: "http_proxy https_proxy proxy vpn firewall corporate",
       },
     },
     profile: {
       title: "Konto",
-      description: "Jak Twój profil wygląda w Unsloth.",
+      description: "Jak Twój profil wygląda w Unsloth+.",
       changePicture: "Zmień zdjęcie profilowe",
       uploadPhoto: "Prześlij zdjęcie",
       removePhoto: "Usuń",
       pictureOptions: "Opcje zdjęcia profilowego",
       displayName: "Nazwa wyświetlana",
-      nickname: "Jak Unsloth ma się do Ciebie zwracać?",
+      nickname: "Jak Unsloth+ ma się do Ciebie zwracać?",
       nicknamePlaceholder: "Pseudonim",
       nicknameSaved: "Zapisano preferowaną nazwę",
       avatarShape: "Kształt awatara",
@@ -3736,12 +3736,12 @@ export const pl = {
       stats: {
         title: "Twoje statystyki",
         subtitle:
-          "Wszystko poniżej jest liczone na podstawie Twojej własnej historii. Nic nie jest zbierane ani wysyłane do Unsloth.",
+          "Wszystko poniżej jest liczone na podstawie Twojej własnej historii. Nic nie jest zbierane ani wysyłane do Unsloth+.",
         retry: "Spróbuj ponownie",
         exportCsv: "Eksportuj CSV",
         exportError: "Nie udało się wyeksportować użycia tokenów",
         privacyNote:
-          "Statystyki są obliczane na podstawie lokalnej historii czatów, użycia API i trenowania przechowywanej przez Twoją instalację Unsloth. Prompty, odpowiedzi i klucze API nigdy nie są zapisywane na potrzeby statystyk. Nic nie jest wysyłane do Unsloth ani do żadnych podmiotów trzecich.",
+          "Statystyki są obliczane na podstawie lokalnej historii czatów, użycia API i trenowania przechowywanej przez Twoją instalację Unsloth+. Prompty, odpowiedzi i klucze API nigdy nie są zapisywane na potrzeby statystyk. Nic nie jest wysyłane do Unsloth+ ani do żadnych podmiotów trzecich.",
         emptyChats:
           "Nie ma jeszcze użycia czatu ani API. Rozpocznij rozmowę lub wyślij uwierzytelnione lokalne żądanie API, a statystyki pojawią się tutaj.",
         lifetimeTokens: "Tokeny łącznie",
@@ -3773,7 +3773,7 @@ export const pl = {
         tokensIn: "Wysłane tokeny",
         tokensOut: "Wygenerowane tokeny",
         totalTokens: "Tokeny łącznie",
-        studioChatTokens: "Tokeny czatu Unsloth",
+        studioChatTokens: "Tokeny czatu Unsloth+",
         apiTokens: "Tokeny API",
         cachedTokens: "Tokeny z pamięci podręcznej",
         cachedValue: "{tokens} ({percent}% wejścia)",
@@ -3808,7 +3808,7 @@ export const pl = {
         description: "Pokazuje w tym sezonie świąteczny wiersz na pasku bocznym.",
       },
       title: "Wygląd",
-      description: "Jak Unsloth wygląda na tym urządzeniu.",
+      description: "Jak Unsloth+ wygląda na tym urządzeniu.",
       themeFile: {
         title: "Plik motywu",
         importLabel: "Zaimportuj motyw",
@@ -3836,7 +3836,7 @@ export const pl = {
         undone: "Przywrócono poprzedni wygląd",
         undoneWithoutBackground: "Przywrócono poprzedni wygląd, ale nie udało się przywrócić obrazu tła.",
         fileTooLarge: "Ten plik jest zbyt duży, aby był motywem.",
-        fileInvalid: "Ten plik nie jest prawidłowym motywem Unsloth.",
+        fileInvalid: "Ten plik nie jest prawidłowym motywem Unsloth+.",
         copyCode: "Skopiuj lub wyeksportuj własny motyw",
         copyAction: "Kopiuj",
         copyNeedsFile: "Czcionki i obraz tła mieszczą się tylko w wyeksportowanym pliku.",
@@ -3844,10 +3844,10 @@ export const pl = {
         copied: "Motyw skopiowany. Wklej go w Importuj motyw, aby go przywrócić.",
         copyFailed: "Nie udało się skopiować motywu.",
         importCode: "Importuj motyw",
-        pasteDescription: "Wklej motyw skopiowany z Unsloth lub wybierz plik motywu.",
+        pasteDescription: "Wklej motyw skopiowany z Unsloth+ lub wybierz plik motywu.",
         pastePlaceholder: "unsloth-theme-v1:{...}",
         pasteContinue: "Dalej",
-        codeInvalid: "To nie jest motyw skopiowany z Unsloth.",
+        codeInvalid: "To nie jest motyw skopiowany z Unsloth+.",
         change: {
           palette: "Motyw kolorystyczny",
           colors: "Kolory i kontrast",
@@ -3860,7 +3860,7 @@ export const pl = {
           background: "Obraz tła",
         },
         warning: {
-          newerVersion: "Utworzono w nowszej wersji Unsloth. Ustawienia, których ta wersja nie zna, zostały pominięte.",
+          newerVersion: "Utworzono w nowszej wersji Unsloth+. Ustawienia, których ta wersja nie zna, zostały pominięte.",
           unknownPalette: "Nieznany motyw kolorystyczny „{palette}”, zamiast niego zastosowano Standardowy.",
           unknown: "Pominięto nieznane ustawienie: {path}",
           invalid: "Zastąpiono nieprawidłową wartość: {path}",
@@ -3872,28 +3872,28 @@ export const pl = {
         sectionTitle: "Renderowanie",
         label: "Renderowanie na GPU",
         description:
-          "Rysuj Unsloth za pomocą karty graficznej. Opcja Automatycznie używa jej tam, gdzie wiadomo, że działa. Zmiany zaczną obowiązywać po ponownym uruchomieniu Unsloth.",
+          "Rysuj Unsloth+ za pomocą karty graficznej. Opcja Automatycznie używa jej tam, gdzie wiadomo, że działa. Zmiany zaczną obowiązywać po ponownym uruchomieniu Unsloth+.",
         auto: "Automatycznie",
         on: "Włączone",
         off: "Wyłączone",
         oldWebkitWarning:
-          "WebKitGTK {version} w Wayland: renderowanie na GPU może powodować awarię przy uruchamianiu na kartach NVIDIA ze skalowaniem ułamkowym (błąd WebKit 280210). W takim przypadku Unsloth samoczynnie wróci do renderowania na CPU. Na WebKitGTK 2.50.4 nie dało zmierzalnego przyspieszenia (8 fps w obu przypadkach), więc opcja Włączone nie jest tu zalecana.",
+          "WebKitGTK {version} w Wayland: renderowanie na GPU może powodować awarię przy uruchamianiu na kartach NVIDIA ze skalowaniem ułamkowym (błąd WebKit 280210). W takim przypadku Unsloth+ samoczynnie wróci do renderowania na CPU. Na WebKitGTK 2.50.4 nie dało zmierzalnego przyspieszenia (8 fps w obu przypadkach), więc opcja Włączone nie jest tu zalecana.",
         oldDriverWarning:
-          "Sterownik NVIDIA {version} w X11: Unsloth utrzymuje renderowanie na GPU wyłączone, dopóki sterownik nie będzie w wersji 590 lub nowszej. Starsze sterowniki tracą deskryptor pliku na każdą klatkę, a okno przestaje się rysować w ciągu kilku minut.",
+          "Sterownik NVIDIA {version} w X11: Unsloth+ utrzymuje renderowanie na GPU wyłączone, dopóki sterownik nie będzie w wersji 590 lub nowszej. Starsze sterowniki tracą deskryptor pliku na każdą klatkę, a okno przestaje się rysować w ciągu kilku minut.",
         fallbackNote:
-          "Renderowanie na GPU spowodowało awarię przy uruchamianiu w tym systemie, więc Unsloth używa renderowania na CPU.",
+          "Renderowanie na GPU spowodowało awarię przy uruchamianiu w tym systemie, więc Unsloth+ używa renderowania na CPU.",
         tryAgain: "Spróbuj ponownie z GPU",
         envOverride:
           "Ustawione przez zmienną środowiskową {name}. To ustawienie nie działa, dopóki zmienna nie zostanie usunięta.",
         macNote:
           "System macOS zawsze renderuje na GPU. WebKit nie ma obsługiwanego przełącznika, aby to wyłączyć.",
-        restartPending: "Uruchom ponownie Unsloth, aby zastosować.",
+        restartPending: "Uruchom ponownie Unsloth+, aby zastosować.",
         restartNow: "Uruchom ponownie teraz",
         loadError: "Nie udało się wczytać ustawienia renderowania na GPU.",
         saveError: "Nie udało się zapisać ustawienia renderowania na GPU.",
-        restartError: "Nie udało się ponownie uruchomić Unsloth.",
+        restartError: "Nie udało się ponownie uruchomić Unsloth+.",
         releaseMemory: "Zwalniaj nieużywaną pamięć VRAM",
-        releaseMemoryDescription: "Sterownik NVIDIA zatrzymuje pamięć VRAM, której Unsloth już nie używa. Ta opcja ją oddaje, więc więcej zostaje dla modeli. Dodaje w ~/.nv regułę sterownika, która obejmuje też inne aplikacje WebKitGTK.",
+        releaseMemoryDescription: "Sterownik NVIDIA zatrzymuje pamięć VRAM, której Unsloth+ już nie używa. Ta opcja ją oddaje, więc więcej zostaje dla modeli. Dodaje w ~/.nv regułę sterownika, która obejmuje też inne aplikacje WebKitGTK.",
       },
       theme: {
         title: "Styl wizualny",
@@ -3906,8 +3906,9 @@ export const pl = {
       palette: {
         label: "Motyw",
         description:
-          "Kolory używane w całym Unsloth, w trybie jasnym i ciemnym.",
-        standard: "Standardowy",
+          "Kolory używane w całym Unsloth+, w trybie jasnym i ciemnym.",
+        		"unsloth-plus": "Unsloth+",
+		standard: "Standardowy",
         moreThemes: "Więcej motywów",
         christmas: "Wesołych świąt",
         winter: "Motywy zimowe",
@@ -4003,7 +4004,7 @@ export const pl = {
         uiFontSize: {
           label: "Rozmiar czcionki interfejsu",
           description:
-            "Dostosuj podstawowy rozmiar używany w interfejsie Unsloth.",
+            "Dostosuj podstawowy rozmiar używany w interfejsie Unsloth+.",
         },
         codeFontSize: {
           label: "Rozmiar czcionki kodu",
@@ -4036,7 +4037,7 @@ export const pl = {
       language: {
         title: "Język",
         label: "Język wyświetlania",
-        description: "Język używany przez Unsloth.",
+        description: "Język używany przez Unsloth+.",
         autoDetect: "Wykryj automatycznie",
         search: "Szukaj języków",
         noResults: "Brak pasujących języków",
@@ -4069,7 +4070,7 @@ export const pl = {
     },
     resources: {
       title: "System i silnik",
-      description: "Monitoruj sprzęt i miejsce na dysku tego serwera Unsloth.",
+      description: "Monitoruj sprzęt i miejsce na dysku tego serwera Unsloth+.",
       liveUpdates: "Aktualizacje na żywo",
       floatingWindow: "Okno pływające",
       monitorPage: "Strona Monitor",
@@ -4081,7 +4082,7 @@ export const pl = {
       monitorWindowUnit: "min",
       showFloatingWindow: "Pokazuj okno pływające",
       showFloatingWindowDescription:
-        "Wyświetlaj użycie CPU, RAM i GPU na ekranie nad Unsloth.",
+        "Wyświetlaj użycie CPU, RAM i GPU na ekranie nad Unsloth+.",
       liveMonitor: {
         title: "Monitor na żywo",
         apiTitle: "Monitor API",
@@ -4100,11 +4101,11 @@ export const pl = {
         otherApps: "Inne aplikacje",
         otherInUse: "Inne użycie",
         freeLabel: "Wolne",
-        unslothApp: "Aplikacja Unsloth",
-        unslothShare: "Pokaż udział Unsloth",
-        unslothShareDescription: "Podziel pamięć na to, czego używa Unsloth, czego używają inne aplikacje i co jest wolne.",
+        unslothApp: "Aplikacja Unsloth+",
+        unslothShare: "Pokaż udział Unsloth+",
+        unslothShareDescription: "Podziel pamięć na to, czego używa Unsloth+, czego używają inne aplikacje i co jest wolne.",
         modelBreakdown: "Podział według modelu",
-        modelBreakdownDescription: "Podziel część paska pamięci należącą do Unsloth na każdy załadowany model i resztę aplikacji.",
+        modelBreakdownDescription: "Podziel część paska pamięci należącą do Unsloth+ na każdy załadowany model i resztę aplikacji.",
         autoOpen: "Monitor pływający otwiera się automatycznie",
         autoOpenDescription: "Otwiera mały panel, gdy pojawia się ruch API.",
         cpu: "CPU",
@@ -4144,7 +4145,7 @@ export const pl = {
         sharedWithSystemRam: "Współdzielona z systemową pamięcią RAM",
         estimatedAvailable: "Szacunkowo dostępne: {value}",
         alsoSystemRam: "Może dodatkowo pożyczyć do {value} systemowej pamięci RAM",
-        llamaCppBuild: "Unsloth optimized llama.cpp, kompilacja {backend}",
+        llamaCppBuild: "Unsloth+ optimized llama.cpp, kompilacja {backend}",
         ggufInference: "Pamięć modeli GGUF",
         unavailable: "niedostępne",
         detecting: "Wyszukiwanie procesorów GPU...",
@@ -4184,27 +4185,27 @@ export const pl = {
         title: "Silnik wnioskowania GGUF",
         label: "Backend obliczeniowy",
         description:
-          "Backend używany przez Unsloth optimized llama.cpp do uruchamiania modeli GGUF.",
-        runningOn: "Unsloth optimized llama.cpp działa obecnie na: {backend}.",
-        hint: "Instaluje kompilację Unsloth optimized llama.cpp dla tego backendu i zachowuje ją przy aktualizacjach. Przydatne, gdy automatyczny wybór powoduje awarie lub sterownik GPU go nie obsługuje. Wyświetlane są tylko backendy z kompilacją dla tego komputera; nie wpływa to na trenowanie.",
+          "Backend używany przez Unsloth+ optimized llama.cpp do uruchamiania modeli GGUF.",
+        runningOn: "Unsloth+ optimized llama.cpp działa obecnie na: {backend}.",
+        hint: "Instaluje kompilację Unsloth+ optimized llama.cpp dla tego backendu i zachowuje ją przy aktualizacjach. Przydatne, gdy automatyczny wybór powoduje awarie lub sterownik GPU go nie obsługuje. Wyświetlane są tylko backendy z kompilacją dla tego komputera; nie wpływa to na trenowanie.",
         autoWith: "Automatycznie ({backend})",
         unavailableOption: "{backend} ({reason})",
         unavailableHint: "{backend}: {hint}",
         unavailable: {
           rocmNotInstalled: "ROCm nie jest zainstalowany",
           rocmNoAccess: "brak dostępu do GPU",
-          otherRelease: "wymaga aktualizacji Unsloth optimized llama.cpp",
+          otherRelease: "wymaga aktualizacji Unsloth+ optimized llama.cpp",
           checkFailed: "nie udało się sprawdzić",
           noBuild: "brak kompilacji dla tego komputera",
         },
         apply: "Zastosuj",
         applying: "Instalowanie...",
         applyHint:
-          "Pobiera nową kompilację i uruchamia ponownie Unsloth optimized llama.cpp. Wczytany model zostanie zwolniony.",
+          "Pobiera nową kompilację i uruchamia ponownie Unsloth+ optimized llama.cpp. Wczytany model zostanie zwolniony.",
         applyHintWithSize:
-          "Pobiera {size} i uruchamia ponownie Unsloth optimized llama.cpp. Wczytany model zostanie zwolniony.",
-        switchedTo: "Unsloth optimized llama.cpp działa teraz na: {backend}.",
-        switchFailed: "Nie udało się zmienić backendu Unsloth optimized llama.cpp.",
+          "Pobiera {size} i uruchamia ponownie Unsloth+ optimized llama.cpp. Wczytany model zostanie zwolniony.",
+        switchedTo: "Unsloth+ optimized llama.cpp działa teraz na: {backend}.",
+        switchFailed: "Nie udało się zmienić backendu Unsloth+ optimized llama.cpp.",
         switchInterrupted: "Przełączanie zostało przerwane przed zakończeniem.",
         envLocked:
           "Ustawiono na {backend} przez zmienną środowiskową UNSLOTH_LLAMA_CPP_BACKEND, która zastępuje to ustawienie.",
@@ -4214,7 +4215,7 @@ export const pl = {
           hint: "Wybierz folder llama.cpp zawierający llama-server lub kompilację, w której znajduje się on w build/bin. Własne środowisko uruchomieniowe jest używane do czatu GGUF, osadzeń i obsługiwanych modeli głosowych. Zmienne środowiskowe nadal mają pierwszeństwo.",
           automatic: "Automatycznie (dołączone)",
           bundled:
-            "Używa środowiska uruchomieniowego Unsloth optimized llama.cpp zainstalowanego przez Unsloth.",
+            "Używa środowiska uruchomieniowego Unsloth+ optimized llama.cpp zainstalowanego przez Unsloth+.",
           active:
             "Twój własny llama-server zostanie użyty przy następnym wczytaniu modelu.",
           environmentManaged:
@@ -4241,9 +4242,9 @@ export const pl = {
         },
         unsupported: {
           notInstalled:
-            "Nie znaleziono zarządzanej instalacji Unsloth optimized llama.cpp, więc nie ma backendu do przełączenia.",
+            "Nie znaleziono zarządzanej instalacji Unsloth+ optimized llama.cpp, więc nie ma backendu do przełączenia.",
           localLink:
-            "llama.cpp to lokalny katalog połączony przez Ciebie, więc Unsloth go nie zastąpi.",
+            "llama.cpp to lokalny katalog połączony przez Ciebie, więc Unsloth+ go nie zastąpi.",
           sourceBuild:
             "Ta wersja llama.cpp została skompilowana ze źródeł, więc jej backendu nie można tu przełączyć.",
           customPath:
@@ -4254,7 +4255,7 @@ export const pl = {
             "Sprawdzanie aktualizacji jest wyłączone (UNSLOTH_DISABLE_UPDATE_CHECK=1), więc dostępne backendy nie są wyszukiwane.",
         },
         llamaBackendKeywords:
-          "Unsloth optimized llama.cpp backend gguf inference cuda rocm hip vulkan metal cpu gpu accelerator prebuilt switch engine custom path folder directory llama-server executable binary wnioskowanie akcelerator przełącz silnik ścieżka katalog plik wykonywalny",
+          "Unsloth+ optimized llama.cpp backend gguf inference cuda rocm hip vulkan metal cpu gpu accelerator prebuilt switch engine custom path folder directory llama-server executable binary wnioskowanie akcelerator przełącz silnik ścieżka katalog plik wykonywalny",
       },
       modelMemory: {
         title: "Ładowanie modelu",
@@ -4279,12 +4280,12 @@ export const pl = {
         multiModelDescriptionAlways:
           "Wczytanie modelu nigdy nie zwalnia innego. Model, który się nie mieści, nie zostanie wczytany. Automatyczne zwalnianie przy bezczynności i trenowanie nadal zwalniają pamięć.",
         multiModelHint:
-          "Dotyczy modeli czatu, mowy, obrazów i wideo. Każdy wczytany model czatu odpowiada na żądania, które go wskazują. Przy kilku procesorach GPU Unsloth próbuje umieścić nowy model na GPU nieużywanym przez inne modele. Opcja „Gdy się mieszczą” pozostawia około 1 GB zapasu. Model wczytany obok innych dostaje pamięć, którą one zostawiają wolną, więc może zacząć z krótszym kontekstem. Opcje „Gdy się mieszczą” i „Zawsze” nigdy nie zwalniają modelu na innym GPU.",
+          "Dotyczy modeli czatu, mowy, obrazów i wideo. Każdy wczytany model czatu odpowiada na żądania, które go wskazują. Przy kilku procesorach GPU Unsloth+ próbuje umieścić nowy model na GPU nieużywanym przez inne modele. Opcja „Gdy się mieszczą” pozostawia około 1 GB zapasu. Model wczytany obok innych dostaje pamięć, którą one zostawiają wolną, więc może zacząć z krótszym kontekstem. Opcje „Gdy się mieszczą” i „Zawsze” nigdy nie zwalniają modelu na innym GPU.",
         allowOversizedLoad: "Zezwalaj na wczytywanie zbyt dużych modeli",
         allowOversizedLoadDescription:
           "Wczytuj modele obrazów i wideo nawet wtedy, gdy kontrola pamięci wskazuje, że się nie zmieszczą.",
         allowOversizedLoadHint:
-          "Dotyczy systemów, w których CPU i GPU współdzielą jedną pulę pamięci (Apple Silicon, zintegrowane GPU). Unsloth odmawia wczytania, gdy szacowany rozmiar wag modelu przekracza pamięć pozostałą po zarezerwowaniu miejsca dla systemu operacyjnego. Gdy ta opcja jest włączona, takie wczytania są mimo to podejmowane. Szacunek może być błędny w obie strony: zbyt duże wczytanie może się nie powieść, zużyć całą pamięć, spowodować intensywne użycie pliku wymiany lub zawieszenie komputera albo zatrzymać Unsloth. Domyślnie wyłączone.",
+          "Dotyczy systemów, w których CPU i GPU współdzielą jedną pulę pamięci (Apple Silicon, zintegrowane GPU). Unsloth+ odmawia wczytania, gdy szacowany rozmiar wag modelu przekracza pamięć pozostałą po zarezerwowaniu miejsca dla systemu operacyjnego. Gdy ta opcja jest włączona, takie wczytania są mimo to podejmowane. Szacunek może być błędny w obie strony: zbyt duże wczytanie może się nie powieść, zużyć całą pamięć, spowodować intensywne użycie pliku wymiany lub zawieszenie komputera albo zatrzymać Unsloth+. Domyślnie wyłączone.",
         mediaIdleUnloadDescription:
           "Zwalniaj VRAM, zwalniając modele obrazów i wideo po podanej liczbie sekund bezczynności. 0 utrzymuje je wczytane, minimum 60.",
         mlockVetoed:
@@ -4354,7 +4355,7 @@ export const pl = {
           label: "Pliki pamięci podręcznej",
           description:
             "W pamięciach podręcznych: {size}, z czego teraz można wyczyścić: {reclaimable}.",
-          hint: "Pobrane pakiety, skompilowane jądra i pamięci podręczne transferu, które Unsloth odtwarza w razie potrzeby. Pobrane modele, projekty, czaty, ustawienia i token Hugging Face nigdy nie są tutaj czyszczone.",
+          hint: "Pobrane pakiety, skompilowane jądra i pamięci podręczne transferu, które Unsloth+ odtwarza w razie potrzeby. Pobrane modele, projekty, czaty, ustawienia i token Hugging Face nigdy nie są tutaj czyszczone.",
           keywords:
             "cache caches purge prune clear clean free space disk uv pip npm bun triton inductor cuda numba matplotlib vllm compiled xet temporary pamięć podręczna wyczyść zwolnij miejsce dysk skompilowane tymczasowe",
           measuring: "Mierzenie rozmiarów pamięci podręcznych...",
@@ -4376,7 +4377,7 @@ export const pl = {
           confirmDescription: "Zwolni to około {size}.",
           confirmOneTitle: "Wyczyścić: {name}?",
           safety:
-            "Unsloth odtworzy pamięć podręczną, gdy następnym razem będzie jej potrzebować. Pobrane modele, projekty, czaty, ustawienia i token Hugging Face nie zostaną naruszone.",
+            "Unsloth+ odtworzy pamięć podręczną, gdy następnym razem będzie jej potrzebować. Pobrane modele, projekty, czaty, ustawienia i token Hugging Face nie zostaną naruszone.",
           hubCost:
             "To pamięć podręczna modeli. Jej wyczyszczenie spowoduje ponowne pobranie tych modeli przy następnym użyciu.",
           datasetsCost:
@@ -4399,7 +4400,7 @@ export const pl = {
             numba: "Pamięć podręczna kompilacji Numba",
             matplotlib: "Pamięć podręczna czcionek Matplotlib",
             vllm: "Pamięć podręczna vLLM",
-            unslothCompiled: "Skompilowane moduły Unsloth",
+            unslothCompiled: "Skompilowane moduły Unsloth+",
             mlxDiffusion: "Modele obrazów przekonwertowane dla komputerów Mac",
             unslothFp8: "Modele przekonwertowane do FP8",
             hfXet: "Pamięć podręczna transferu Hugging Face",
@@ -4441,7 +4442,7 @@ export const pl = {
       vscodeNote:
         "Wyjątkiem jest VS Code: to polecenie dodaje udostępniany model do listy modeli Copilot Chat w VS Code (chatLanguageModels.json).",
       intro:
-        "łączy Claude Code, Codex, DeepSeek Harness, Hermes, OpenClaw, OpenCode i innych agentów z modelem udostępnianym lokalnie przez Unsloth, całkowicie offline. Uruchamia serwer zgodny z OpenAI i nigdy nie modyfikuje plików konfiguracyjnych agenta.",
+        "łączy Claude Code, Codex, DeepSeek Harness, Hermes, OpenClaw, OpenCode i innych agentów z modelem udostępnianym lokalnie przez Unsloth+, całkowicie offline. Uruchamia serwer zgodny z OpenAI i nigdy nie modyfikuje plików konfiguracyjnych agenta.",
       readDocs: "Przeczytaj dokumentację",
       copy: "Kopiuj",
       copied: "Skopiowano",
@@ -4466,13 +4467,13 @@ export const pl = {
       agentDocs: "Otwórz dokumentację konfiguracji: {agent}",
       copyGeneratedCommand: "Kopiuj wygenerowane polecenie",
       automaticSettingsNote:
-        "Jeśli nie ustawiono żadnych flag, Unsloth automatycznie stosuje zalecane ustawienia modelu.",
+        "Jeśli nie ustawiono żadnych flag, Unsloth+ automatycznie stosuje zalecane ustawienia modelu.",
       configurationNote:
         "Możesz też dostosować dowolną konfigurację. Zobacz poniżej lub",
       configurationDocs: "dokumentację",
       configurationFlagsSuffix: "na temat flag.",
       modelNote:
-        "Claude Code i Codex wymagają modelu GGUF udostępnianego przez llama-server lub modelu MLX. Inni agenci mogą też używać modeli opartych na transformers; usuń --model, aby użyć modelu już wczytanego w Unsloth.",
+        "Claude Code i Codex wymagają modelu GGUF udostępnianego przez llama-server lub modelu MLX. Inni agenci mogą też używać modeli opartych na transformers; usuń --model, aby użyć modelu już wczytanego w Unsloth+.",
       health: {
         notDetected: "Nie wykryto",
         terminal: "Sprawdź konfigurację {agent} w terminalu.",
@@ -4480,7 +4481,7 @@ export const pl = {
       subagent: {
         title: "Użyj modelu lokalnego jako podagenta",
         description:
-          "Pozostaw {agent} przy bieżącym modelu i deleguj wybrane zadania do tego lokalnego modelu Unsloth.",
+          "Pozostaw {agent} przy bieżącym modelu i deleguj wybrane zadania do tego lokalnego modelu Unsloth+.",
         setupCommand: "Polecenie konfiguracji",
         copySetupCommand: "Kopiuj polecenie konfiguracji podagenta",
         usagePrompt: "Następnie w {agent} wpisz:",
@@ -4492,7 +4493,7 @@ export const pl = {
       quickstart: {
         title: "Utwórz polecenie",
         description:
-          "Uruchom agenta z modelem obecnie wczytanym w Unsloth. Najpierw wczytaj model, a następnie zamień claude na dowolnego obsługiwanego agenta poniżej.",
+          "Uruchom agenta z modelem obecnie wczytanym w Unsloth+. Najpierw wczytaj model, a następnie zamień claude na dowolnego obsługiwanego agenta poniżej.",
         noneDetected:
           "Nie znaleziono w PATH żadnych obsługiwanych narzędzi CLI agentów.",
         installed: "Zainstalowany",
@@ -4512,9 +4513,9 @@ export const pl = {
       options: {
         title: "Typowe opcje",
         description:
-          "Flagi Unsloth są analizowane najpierw; wszystko, czego nie rozpozna, jest przekazywane bezpośrednio do agenta.",
+          "Flagi Unsloth+ są analizowane najpierw; wszystko, czego nie rozpozna, jest przekazywane bezpośrednio do agenta.",
         model:
-          "Wybierz model. Bez --model polecenie unsloth start używa modelu obecnie wczytanego w Unsloth i zgłasza błąd, jeśli żaden nie jest wczytany.",
+          "Wybierz model. Bez --model polecenie unsloth start używa modelu obecnie wczytanego w Unsloth+ i zgłasza błąd, jeśli żaden nie jest wczytany.",
         contextLength:
           "Ustaw żądaną długość kontekstu (alias: --max-seq-length).",
         ggufVariant: "Wybierz wariant kwantyzacji GGUF.",
@@ -4524,10 +4525,10 @@ export const pl = {
         serve: "Włącz lub wyłącz automatyczny serwer lokalny.",
         launch: "Uruchom agenta lub tylko wyświetl polecenie i środowisko.",
         persist:
-          "Zachowuj magazyn agenta zarządzany przez Unsloth między uruchomieniami.",
+          "Zachowuj magazyn agenta zarządzany przez Unsloth+ między uruchomieniami.",
         asSubagent:
-          "Pozostaw agenta nadrzędnego przy bieżącym modelu i zarejestruj Unsloth jako lokalnego podagenta (Claude Code, Codex, OpenClaw, Hermes, DeepSeek Harness, Mistral Vibe, OpenCode i Pi).",
-        apiKey: "Podaj klucz API Unsloth (lub ustaw UNSLOTH_API_KEY).",
+          "Pozostaw agenta nadrzędnego przy bieżącym modelu i zarejestruj Unsloth+ jako lokalnego podagenta (Claude Code, Codex, OpenClaw, Hermes, DeepSeek Harness, Mistral Vibe, OpenCode i Pi).",
+        apiKey: "Podaj klucz API Unsloth+ (lub ustaw UNSLOTH_API_KEY).",
         reasoning:
           "Używaj rozumowania w czacie: on, off lub auto. Auto stosuje szablon czatu modelu, co zwykle oznacza on.",
         reasoningEffort:
@@ -4535,14 +4536,14 @@ export const pl = {
         yolo: "Pomijaj prośby o zatwierdzenie. Używaj tylko w zaufanych środowiskach.",
       },
       remote: {
-        title: "Połącz ze zdalnym Unsloth",
+        title: "Połącz ze zdalnym Unsloth+",
         description:
-          "Skieruj unsloth start na instancję Unsloth działającą gdzie indziej, ustawiając te zmienne przed uruchomieniem (lub przekaż bezpośrednio --api-key):",
+          "Skieruj unsloth start na instancję Unsloth+ działającą gdzie indziej, ustawiając te zmienne przed uruchomieniem (lub przekaż bezpośrednio --api-key):",
       },
       passthrough: {
         title: "Przekazywanie argumentów agenta",
         description:
-          "Argumenty po flagach Unsloth są przekazywane do samego agenta, więc natywne polecenia, takie jak resume, nadal działają:",
+          "Argumenty po flagach Unsloth+ są przekazywane do samego agenta, więc natywne polecenia, takie jak resume, nadal działają:",
       },
       claudeDesktop: {
         description:
@@ -4692,9 +4693,9 @@ export const pl = {
         "scroll autoscroll auto-scroll follow stick bottom jump streaming generating viewport lock hold auto manual przewijanie automatyczne ręczne dół generowanie",
       replyNotification: "Powiadamiaj o zakończeniu odpowiedzi",
       replyNotificationDescription:
-        "Pokazuj powiadomienie systemowe, gdy odpowiedź zakończy się, a Unsloth jest zminimalizowany lub w tle.",
+        "Pokazuj powiadomienie systemowe, gdy odpowiedź zakończy się, a Unsloth+ jest zminimalizowany lub w tle.",
       replyNotificationBlocked:
-        "Powiadomienia są zablokowane. Zezwól na nie dla Unsloth w ustawieniach przeglądarki lub systemu i spróbuj ponownie.",
+        "Powiadomienia są zablokowane. Zezwól na nie dla Unsloth+ w ustawieniach przeglądarki lub systemu i spróbuj ponownie.",
       replyNotificationKeywords:
         "notify notification alert done finished complete ready response reply background minimized desktop sound powiadomienie alert gotowe zakończone odpowiedź tło zminimalizowany dźwięk",
       showLinkPreviews: "Podglądy linków",
@@ -4731,7 +4732,7 @@ export const pl = {
       temporaryByDefault: "Rozpoczynaj nowe czaty jako tymczasowe",
       temporaryByDefaultDescription: "Nowe czaty nie trafiają do historii, dopóki ich nie zapiszesz.",
       temporaryByDefaultHint:
-        "Dotyczy opcji Nowy czat i otwarcia Unsloth. Czaty w projekcie lub sekcji paska bocznego oraz czaty z postacią nadal są zapisywane. Dla jednego czatu wyłączysz to przyciskiem czatu tymczasowego u góry.",
+        "Dotyczy opcji Nowy czat i otwarcia Unsloth+. Czaty w projekcie lub sekcji paska bocznego oraz czaty z postacią nadal są zapisywane. Dla jednego czatu wyłączysz to przyciskiem czatu tymczasowego u góry.",
       projectAttachments: "Udostępniaj pliki w całym projekcie",
       projectAttachmentsDescription:
         "Udostępniaj nowe załączniki czatu wszystkim czatom w projekcie.",
@@ -4773,7 +4774,7 @@ export const pl = {
       toolResultLimitDescription:
         "Liczba znaków jednego wyniku narzędzia Python, Terminal lub MCP odczytywana przez model. Domyślnie {count}.",
       toolResultLimitHint:
-        "Dłuższe wyniki Python i Terminal są zapisywane w pliku, który model może czytać częściami. Wyższy limit dotyczy modeli działających w Unsloth, a małe okna kontekstu nadal dostają mniej. Modele API zachowują wartość domyślną, chyba że ją obniżysz.",
+        "Dłuższe wyniki Python i Terminal są zapisywane w pliku, który model może czytać częściami. Wyższy limit dotyczy modeli działających w Unsloth+, a małe okna kontekstu nadal dostają mniej. Modele API zachowują wartość domyślną, chyba że ją obniżysz.",
       toolResultLimitDefault: "{count} (domyślnie)",
       toolResultLimitLocked: "Ustawione przez UNSLOTH_TOOL_RESULT_MAX_CHARS",
       toolResultLimitLoadError:
@@ -4915,7 +4916,7 @@ export const pl = {
       importFailed: "Import nie powiódł się.",
       importFromSource: "Importuj z: {source}",
       importFromSourceDescription:
-        "Skopiuj rozmowy z {source} do Unsloth, pogrupowane według projektów, do których należą.",
+        "Skopiuj rozmowy z {source} do Unsloth+, pogrupowane według projektów, do których należą.",
       importingAction: "Importowanie...",
       importedSourceOneChat: "Zaimportowano 1 rozmowę z {source}.",
       importedSourceChatCount: "Rozmowy zaimportowane z {source}: {count}.",
@@ -4924,12 +4925,12 @@ export const pl = {
       importedSourcePartial:
         "Nie udało się zaimportować niektórych rozmów z {source}.",
       documentsNotImported: "Nie udało się zaimportować niektórych dokumentów.",
-      importFromUnsloth: "Importuj z innej instalacji Unsloth",
+      importFromUnsloth: "Importuj z innej instalacji Unsloth+",
       importFromUnslothDescription:
-        "Scal czaty i projekty z innej instalacji Unsloth, na przykład starszej lub kopii z innego komputera.",
+        "Scal czaty i projekty z innej instalacji Unsloth+, na przykład starszej lub kopii z innego komputera.",
       importFromUnslothDialogDescription:
         "Czaty i projekty są kopiowane obok Twoich. Ponowny import tego samego folderu dodaje tylko to, co nowe.",
-      importFromUnslothFolder: "Folder Unsloth",
+      importFromUnslothFolder: "Folder Unsloth+",
       importFromUnslothFolderHint:
         "Folder zawierający studio.db, zwykle .unsloth/studio w folderze domowym drugiej instalacji.",
       importFromUnslothFound: "Znaleziono na tym komputerze",
@@ -5140,7 +5141,7 @@ export const pl = {
         running: "Tworzenie kopii… {percent}%",
         checking: "Sprawdzanie… {percent}%",
         schedule: "Automatyczne kopie zapasowe",
-        scheduleDescription: "Tworzone, gdy Unsloth jest uruchomiony.",
+        scheduleDescription: "Tworzone, gdy Unsloth+ jest uruchomiony.",
         off: "Wyłączone",
         daily: "Codziennie",
         every3Days: "Co 3 dni",
@@ -5148,7 +5149,7 @@ export const pl = {
         keep: "Liczba automatycznych kopii do zachowania",
         keepDescription: "Starsze są usuwane. Kopie utworzone przez Ciebie zawsze zostają.",
         media: "Dołącz obrazy, wideo i dźwięk",
-        mediaDescription: "Multimedia utworzone w Unsloth. Kopie zapasowe stają się znacznie większe.",
+        mediaDescription: "Multimedia utworzone w Unsloth+. Kopie zapasowe stają się znacznie większe.",
         folder: "Folder kopii zapasowych",
         chooseFolder: "Wybierz folder kopii zapasowych",
         list: "Twoje kopie zapasowe",
@@ -5157,8 +5158,8 @@ export const pl = {
         automatic: "Automatyczna",
         restore: "Przywróć",
         restoreTitle: "Przywrócić tę kopię?",
-        restoreDescription: "Zastąpi Twoje czaty, pliki i ustawienia przy następnym uruchomieniu Unsloth. Pliki zostaną przywrócone do domyślnych folderów. Pliki w niestandardowych folderach pozostaną na swoim miejscu.",
-        pending: "Uruchom ponownie Unsloth, aby przywrócić {name}.",
+        restoreDescription: "Zastąpi Twoje czaty, pliki i ustawienia przy następnym uruchomieniu Unsloth+. Pliki zostaną przywrócone do domyślnych folderów. Pliki w niestandardowych folderach pozostaną na swoim miejscu.",
+        pending: "Uruchom ponownie Unsloth+, aby przywrócić {name}.",
         cancelRestore: "Anuluj przywracanie",
         restored: "Przywrócono {name}. Twoje wcześniejsze dane są w {folder}. Pliki z niestandardowych folderów nadal się w nich znajdują.",
         deleteTitle: "Usunąć tę kopię zapasową?",
@@ -5190,12 +5191,12 @@ export const pl = {
       description: "Zarządzaj dostawcami i połączeniami zewnętrznymi.",
     },
     remoteLan: {
-      toolsPaused: "Narzędzia Unsloth i połączone aplikacje są wstrzymane dla tego linku do zdalnego dostępu.",
+      toolsPaused: "Narzędzia Unsloth+ i połączone aplikacje są wstrzymane dla tego linku do zdalnego dostępu.",
       imagePaused: "Utwórz obraz też jest wstrzymane.",
       allowToolCalls: "Zezwól na wywołania narzędzi",
       title: "Zdalnie i LAN",
       description:
-        "Uzyskaj dostęp do tego Unsloth z innych urządzeń przez sieć lokalną lub tymczasowy publiczny adres URL.",
+        "Uzyskaj dostęp do tego Unsloth+ z innych urządzeń przez sieć lokalną lub tymczasowy publiczny adres URL.",
     },
     apiKeys: {
       requestUsage: {
@@ -5205,7 +5206,7 @@ export const pl = {
       remoteToolsOnly: {
         label: "Nigdy nie uruchamiaj narzędzi na tym komputerze",
         description:
-          "Jeśli zdalny Unsloth nie może uruchomić narzędzia, wiadomość nie zostanie wysłana.",
+          "Jeśli zdalny Unsloth+ nie może uruchomić narzędzia, wiadomość nie zostanie wysłana.",
       },
       firstTokenWait: {
         useSettings: "Limit z ustawień",
@@ -5213,7 +5214,7 @@ export const pl = {
       },
       title: "API",
       description:
-        "Uzyskaj dostęp do Unsloth przez API zgodne z OpenAI i Anthropic.",
+        "Uzyskaj dostęp do Unsloth+ przez API zgodne z OpenAI i Anthropic.",
       readDocs: "Przeczytaj dokumentację API",
       noAccess: "Brak jeszcze dostępu do API.",
       accessTokens: "Tokeny dostępu",
@@ -5234,7 +5235,7 @@ export const pl = {
       expiresInDaysHint: "Wygasa za {n} dni",
       accessFull: "Pełny dostęp",
       accessInference: "Tylko inferencja",
-      accessFullHint: "Może korzystać z całego API Unsloth, w tym wczytywać, pobierać i usuwać modele",
+      accessFullHint: "Może korzystać z całego API Unsloth+, w tym wczytywać, pobierać i usuwać modele",
       accessInferenceHint: "Może rozmawiać z wczytanymi modelami i je wyświetlać, ale nie może wczytywać, zwalniać ani pobierać modeli ani zmieniać ustawień",
       accessInferenceBadge: "Inferencja",
       accessSwitchAllow: "Zezwól na przełączanie modeli",
@@ -5264,7 +5265,7 @@ export const pl = {
       osWindows: "Windows",
       secureHttps: "Bezpieczny HTTPS",
       secureHttpsHint:
-        "Port 0.0.0.0 jest nadal dostępny globalnie. Aby uzyskać pełne bezpieczeństwo, uruchom Unsloth z --secure, aby udostępnić tylko ten link HTTPS.",
+        "Port 0.0.0.0 jest nadal dostępny globalnie. Aby uzyskać pełne bezpieczeństwo, uruchom Unsloth+ z --secure, aby udostępnić tylko ten link HTTPS.",
       copyTunnelUrl: "Kopiuj adres URL tunelu",
       copySnippet: "Kopiuj fragment kodu",
       copy: "Kopiuj",
@@ -5409,36 +5410,36 @@ export const pl = {
       mcp: {
         title: "Dostęp agentów (MCP)",
         description:
-          "Pozwól agentom programistycznym, takim jak Claude Code i Codex, korzystać z Unsloth przez MCP.",
+          "Pozwól agentom programistycznym, takim jak Claude Code i Codex, korzystać z Unsloth+ przez MCP.",
         enable: "Zezwalaj na połączenia agentów",
         enableDescription:
-          "Udostępnia /mcp/ dla żądań zawierających klucz API Unsloth.",
+          "Udostępnia /mcp/ dla żądań zawierających klucz API Unsloth+.",
         lockedByEnv: "Ustawione przez {name}.",
         loadError: "Nie udało się wczytać ustawień dostępu agentów.",
         saveError: "Nie udało się zapisać ustawienia dostępu agentów.",
         agent: "Agent",
         exportKeyHint:
-          "Przed uruchomieniem agenta ustaw {name} na klucz API Unsloth.",
+          "Przed uruchomieniem agenta ustaw {name} na klucz API Unsloth+.",
         configFileHint: "Dodaj to do {path}.",
         keywords:
           "mcp model context protocol agents claude codex tools agenci narzędzia",
       },
     },
     mcp: {
-      title: "Unsloth MCP",
-      keyHint: "Agenci logują się kluczem API Unsloth.",
+      title: "Unsloth+ MCP",
+      keyHint: "Agenci logują się kluczem API Unsloth+.",
       createKey: "Utwórz klucz API",
       tools: {
         title: "Narzędzia",
         count: "Włączone: {on} z {total}",
         choose: "Wybierz narzędzia",
-        dialogTitle: "Narzędzia Unsloth MCP",
+        dialogTitle: "Narzędzia Unsloth+ MCP",
         allTools: "Wszystkie narzędzia",
         selectAll: "Zaznacz wszystko",
         selectNone: "Nie zaznaczaj nic",
         description:
           "Każde włączone narzędzie dokłada się do tego, co agenci czytają przed startem, więc wyłącz te, których nie potrzebujesz. Agenci nigdy nie widzą wyłączonego narzędzia, a jego wywołania są odrzucane. Już połączeni agenci zobaczą zmianę po ponownym połączeniu.",
-        saveError: "Nie udało się zapisać ustawienia narzędzi Unsloth MCP.",
+        saveError: "Nie udało się zapisać ustawienia narzędzi Unsloth+ MCP.",
         chatNote: "Czat nigdy nie dostaje {tools}.",
         groups: {
           models: "Modele",
@@ -5515,11 +5516,11 @@ export const pl = {
       title: "Informacje",
       description:
         "Dokumentacja, informacje o wersji, opinie i informacje o kompilacji.",
-      studioVersion: "Wersja Unsloth",
+      studioVersion: "Wersja Unsloth+",
       packageVersion: "Wersja pakietu",
       backendVersion: "Wersja backendu",
       desktopAppVersionUnavailable: "Niedostępna",
-      llamaCppVersion: "Wersja Unsloth optimized llama.cpp",
+      llamaCppVersion: "Wersja Unsloth+ optimized llama.cpp",
       audioCppVersion: "Wersja audio.cpp",
       mlxVersion: "Wersja MLX",
       fastflowlmVersion: "Wersja FastFlowLM",
@@ -5528,7 +5529,7 @@ export const pl = {
       engines: {
         title: "Silniki",
         description:
-          "Środowiska uruchomieniowe, których Unsloth używa do uruchamiania modeli. Aktualizacje instalują się w tle, bez ponownego uruchamiania.",
+          "Środowiska uruchomieniowe, których Unsloth+ używa do uruchamiania modeli. Aktualizacje instalują się w tle, bez ponownego uruchamiania.",
         updatesLabel: "Aktualizacje silników",
         notInstalled: "Nie zainstalowano",
         available: "Dostępna wersja {version}",
@@ -5537,7 +5538,7 @@ export const pl = {
         checking: "Sprawdzanie aktualizacji...",
         checkFailed:
           "Nie udało się sprawdzić aktualizacji. Spróbuj ponownie później.",
-        unsupported: "Silniki tej instalacji są zarządzane poza Unsloth.",
+        unsupported: "Silniki tej instalacji są zarządzane poza Unsloth+.",
         checkForUpdates: "Sprawdź aktualizacje",
         update: "Aktualizuj",
         updating: "Aktualizowanie...",
@@ -5563,23 +5564,23 @@ export const pl = {
         studioLicense: "AGPL-3.0",
         studioDescription:
           "Oprogramowanie open source na licencji GNU AGPL v3.0.",
-        libraryLabel: "Unsloth Core",
+        libraryLabel: "Unsloth+ Core",
         libraryLicense: "Apache-2.0",
         libraryDescription: "Na licencji Apache 2.0.",
       },
       dangerZone: "Strefa zagrożenia",
-      shutDownStudio: "Zamknij Unsloth",
-      shutDownStudioDescription: "Zatrzymuje serwer Unsloth i kończy sesję.",
+      shutDownStudio: "Zamknij Unsloth+",
+      shutDownStudioDescription: "Zatrzymuje serwer Unsloth+ i kończy sesję.",
       shutDown: "Zamknij",
       update: {
-        title: "Aktualizuj Unsloth",
+        title: "Aktualizuj Unsloth+",
         commandText: "Tekst: {label}",
         copied: "Skopiowano",
         copyCommand: "Kopiuj polecenie",
         commandCopied: "Skopiowano: {label}",
         copyNamedCommand: "Kopiuj: {label}",
-        checkingInstall: "Sprawdzanie sposobu instalacji Unsloth...",
-        installIntro: "Aby zainstalować lub zaktualizować Unsloth:",
+        checkingInstall: "Sprawdzanie sposobu instalacji Unsloth+...",
+        installIntro: "Aby zainstalować lub zaktualizować Unsloth+:",
         localUpdateHeading: "Aktualizacja lokalna",
         installCommandUnix: "Polecenie instalacji dla macOS/Linux",
         installCommandWindows: "Polecenie instalacji dla Windows",
@@ -5593,14 +5594,14 @@ export const pl = {
           "Wykryto instalację ze źródeł lub z pakietu VCS. Zainstaluj ponownie z pierwotnej ścieżki lokalnej lub adresu URL Git.",
         repoCheckoutFallback:
           "Jeśli nadal masz kopię repozytorium, uruchom z niej lokalny instalator:",
-        restartAfterUpdate: "Po aktualizacji uruchom ponownie Unsloth.",
+        restartAfterUpdate: "Po aktualizacji uruchom ponownie Unsloth+.",
         dockerInstallDetected: "Wykryto instalację w Dockerze. Uruchom te polecenia na hoście, nie wewnątrz kontenera.",
-        dockerUpdateInPlace: "Aktualizacja w miejscu, z <container> zastąpionym nazwą lub ID kontenera. Unsloth uruchomi się ponownie sam, a aktualizacja pozostanie do usunięcia kontenera:",
+        dockerUpdateInPlace: "Aktualizacja w miejscu, z <container> zastąpionym nazwą lub ID kontenera. Unsloth+ uruchomi się ponownie sam, a aktualizacja pozostanie do usunięcia kontenera:",
         dockerUpdateCommand: "Polecenie aktualizacji w Dockerze",
-        dockerPullThenRecreate: "Aby przejść na najnowszy obraz, pobierz go, a następnie usuń kontener i uruchom go ponownie tym samym poleceniem docker run z tymi samymi wolumenami. Wolumeny zachowują dane Unsloth:",
+        dockerPullThenRecreate: "Aby przejść na najnowszy obraz, pobierz go, a następnie usuń kontener i uruchom go ponownie tym samym poleceniem docker run z tymi samymi wolumenami. Wolumeny zachowują dane Unsloth+:",
         dockerPullCommand: "Polecenie docker pull",
-        dockerDataNotKept: "Dane Unsloth nie znajdują się na nazwanym wolumenie ani w folderze hosta, więc po usunięciu tego kontenera stracisz konto, czaty, projekty i wytrenowane modele.",
-        dockerCopyData: "Aby je zachować, skopiuj je do nowego wolumenu przed przejściem na najnowszy obraz. Polecenie najpierw zatrzymuje Unsloth. Pliki zapisane w innych folderach kontenera nie są kopiowane. W systemie Windows uruchom je w Wierszu polecenia (cmd), ponieważ PowerShell może uszkodzić kopię:",
+        dockerDataNotKept: "Dane Unsloth+ nie znajdują się na nazwanym wolumenie ani w folderze hosta, więc po usunięciu tego kontenera stracisz konto, czaty, projekty i wytrenowane modele.",
+        dockerCopyData: "Aby je zachować, skopiuj je do nowego wolumenu przed przejściem na najnowszy obraz. Polecenie najpierw zatrzymuje Unsloth+. Pliki zapisane w innych folderach kontenera nie są kopiowane. W systemie Windows uruchom je w Wierszu polecenia (cmd), ponieważ PowerShell może uszkodzić kopię:",
         dockerCopyDataCommand: "Polecenie kopiowania Dockera",
         dockerPullThenAddVolume: "Następnie pobierz najnowszy obraz, usuń kontener i uruchom go ponownie tym samym poleceniem docker run, dodając poniższą opcję wolumenu:",
         dockerModelsNotKept: "Pobrane modele nie znajdują się na nazwanym wolumenie ani w folderze hosta, więc znikną po usunięciu tego kontenera. Poniższa opcja wolumenu zachowuje modele pobrane od tego momentu. Wolumen jest na początku pusty i nie przywraca modeli, które masz teraz.",
@@ -5616,14 +5617,14 @@ export const pl = {
         desktopAvailableDescription:
           "Zaktualizuj teraz, a aplikacja komputerowa uruchomi się ponownie po zakończeniu.",
         desktopExternalServer:
-          "Połączono z serwerem Unsloth na porcie {port}, którego ta aplikacja nie uruchomiła, na przykład `unsloth studio` w terminalu. Aktualizacja najpierw zatrzyma ten serwer.",
+          "Połączono z serwerem Unsloth+ na porcie {port}, którego ta aplikacja nie uruchomiła, na przykład `unsloth studio` w terminalu. Aktualizacja najpierw zatrzyma ten serwer.",
         desktopManualInstall:
           "Otwórz stronę wydania, aby zainstalować najnowszy pakiet dla systemu Linux.",
         desktopCheckFailed: "Nie udało się sprawdzić aktualizacji",
         desktopCheckFailedDescription: "Sprawdź połączenie i spróbuj ponownie.",
         desktopCurrent: "Aplikacja komputerowa jest aktualna",
         desktopCurrentDescription:
-          "Unsloth będzie nadal sprawdzać automatycznie.",
+          "Unsloth+ będzie nadal sprawdzać automatycznie.",
         checkForUpdates: "Sprawdź aktualizacje",
         checkAgain: "Sprawdź ponownie",
         retryCheck: "Spróbuj ponownie",
@@ -5632,7 +5633,7 @@ export const pl = {
         stopServerAndUpdate: "Zatrzymaj serwer i zaktualizuj",
         openReleasePage: "Otwórz stronę wydania",
         unknownInstall:
-          "Nie udało się wykryć sposobu instalacji Unsloth. W przypadku instalacji instalatorem lub z PyPI użyj powyższych poleceń.",
+          "Nie udało się wykryć sposobu instalacji Unsloth+. W przypadku instalacji instalatorem lub z PyPI użyj powyższych poleceń.",
         localCheckout:
           "W przypadku instalacji z lokalnej kopii repozytorium uruchom z niej lokalny instalator:",
         docs: "Dokumentacja instalacji:",
@@ -6168,7 +6169,7 @@ export const pl = {
       grpoTemperature: "Temperatura",
       grpoBeta: "Współczynnik KL (beta)",
       grpoLossType: "Typ funkcji straty",
-      grpoUnslothDefault: "Domyślne Unsloth",
+      grpoUnslothDefault: "Domyślne Unsloth+",
       grpoUseVllm: "Generuj za pomocą vLLM",
       grpoUseVllmTooltip: "Szybsze generowanie, gdy vLLM jest zainstalowany. Wyłączone używa Hugging Face generate.",
       grpoVllmMemory: "Udział pamięci GPU dla vLLM",
@@ -6275,7 +6276,7 @@ export const pl = {
         adamwTorch: "AdamW (PyTorch)",
         adamwTorchFused: "AdamW (PyTorch Fused)",
         adamwTorch8bit: "AdamW 8-bit (torchao)",
-        adamw4bitUnsloth: "AdamW 4-bit (Unsloth)",
+        adamw4bitUnsloth: "AdamW 4-bit (Unsloth+)",
         lion8bit: "Lion 8-bit",
         pagedLion8bit: "Paged Lion 8-bit",
         ademamix8bit: "AdEMAMix 8-bit",
@@ -6410,7 +6411,7 @@ export const pl = {
         decisionColumnsMissing:
           "Modele decyzyjne wymagają kolumn state, questions i gold (lub answers). Brakuje: {columns}.",
         decisionOwnerOnly:
-          "Tylko właściciel Unsloth może dostrajać modele decyzyjne.",
+          "Tylko właściciel Unsloth+ może dostrajać modele decyzyjne.",
         hfDatasetRequired: "Najpierw wybierz zbiór danych Hugging Face.",
         hfDatasetSplitRequired:
           "Najpierw wybierz lub wpisz podział treningowy.",
@@ -6419,7 +6420,7 @@ export const pl = {
       },
       startFailed: "Nie udało się rozpocząć trenowania",
       startUnconfirmed:
-        "Unsloth nie może potwierdzić, czy trenowanie się rozpoczęło. Sprawdzanie stanu w tle.",
+        "Unsloth+ nie może potwierdzić, czy trenowanie się rozpoczęło. Sprawdzanie stanu w tle.",
       stopFailed: "Nie udało się zatrzymać trenowania",
       trainingStillActiveTitle: "Trenowanie nadal trwa",
       stopBeforeConfig:
@@ -6734,7 +6735,7 @@ export const pl = {
     clearSearch: "Wyczyść wyszukiwanie",
     readOnlyClaude:
       "Tylko do odczytu: znaleziona w ~/.claude/skills. Edytuj tam plik.",
-    readOnlyBundled: "Tylko do odczytu: dołączona do Unsloth.",
+    readOnlyBundled: "Tylko do odczytu: dołączona do Unsloth+.",
     readOnlyLinked:
       "Tylko do odczytu: ten wpis jest linkiem. Edytuj pliki w ich lokalizacji.",
     characters: "Znaki: {count}",
@@ -6746,7 +6747,7 @@ export const pl = {
       "Zapisane w ~/.agents/skills. Twórz, edytuj i usuwaj je tutaj.",
     sectionClaudeHint:
       "Znalezione w ~/.claude/skills. Tutaj tylko do odczytu; edytuj pliki w tamtej lokalizacji.",
-    sectionBundledHint: "Dostarczane z Unsloth. Tylko do odczytu.",
+    sectionBundledHint: "Dostarczane z Unsloth+. Tylko do odczytu.",
     linked: "Link",
     agentOnly: "Tylko dla agenta",
     agentOnlyHint: "user-invocable: false. Model może wczytać tę umiejętność, ale nie jest ona dostępna w menu @.",
@@ -7120,7 +7121,7 @@ export const pl = {
       examplesHint: "Przykładowe wymiany zdań pokazujące sposób mówienia postaci. Zacznij każdy przykład od <START>.",
       promptSection: "Zastąpienia promptu",
       systemPrompt: "Instrukcje",
-      systemPromptHint: "Zastępuje instrukcje odgrywania ról Unsloth dla tej postaci. Wpisz {{original}}, aby je zachować i uzupełnić. Nie jest używane w czatach grupowych.",
+      systemPromptHint: "Zastępuje instrukcje odgrywania ról Unsloth+ dla tej postaci. Wpisz {{original}}, aby je zachować i uzupełnić. Nie jest używane w czatach grupowych.",
       postHistory: "Instrukcje końcowe",
       postHistoryHint: "Wysyłane po czacie, tuż przed każdą odpowiedzią postaci.",
       characterNote: "Notatka postaci",
@@ -7147,7 +7148,7 @@ export const pl = {
       discard: "Odrzuć",
       keepEditing: "Edytuj dalej",
       macrosHint: "{{char}} i {{user}} zamieniają się w imię postaci i Twoje.",
-      importedNote: "Zaimportowano z karty {spec}. Pola, których Unsloth nie edytuje, są zachowywane do eksportu.",
+      importedNote: "Zaimportowano z karty {spec}. Pola, których Unsloth+ nie edytuje, są zachowywane do eksportu.",
     },
     lorebook: {
       hint: "Fakty dołączane do promptu tylko wtedy, gdy ich słowa kluczowe pojawią się w ostatnich wiadomościach.",
@@ -7263,7 +7264,7 @@ export const pl = {
       viewPrompt: "Pokaż prompt",
       promptTitle: "Co otrzymuje model",
       promptHint: "Wysyłane przed czatem dla następnej odpowiedzi {name}. Pod każdą częścią podano, gdzie się ją ustawia.",
-      sourceBuiltIn: "Wbudowane w Unsloth",
+      sourceBuiltIn: "Wbudowane w Unsloth+",
       sourceCard: "Karta postaci",
       sourceChat: "Ten czat",
       lorebookInUse: "Używane lore",
@@ -7488,15 +7489,15 @@ export const pl = {
       model: "Model",
       modelLoaded: "Dowolny wczytany model",
       modelNote:
-        "Jeśli ten model nie jest wczytany w chwili uruchomienia zadania, Unsloth najpierw zapyta.",
+        "Jeśli ten model nie jest wczytany w chwili uruchomienia zadania, Unsloth+ najpierw zapyta.",
       modelNoteAllowed:
-        "Wczytuje ten model tylko wtedy, gdy nie korzystasz z Unsloth, a potem przywraca poprzedni stan.",
+        "Wczytuje ten model tylko wtedy, gdy nie korzystasz z Unsloth+, a potem przywraca poprzedni stan.",
       modelMissing: "{model} (brak na tym urządzeniu)",
       modelIncompatible: "{model} (nie obsługuje wyjścia tekstowego)",
       modelAdapter: "{model} to adapter. Wybierz model, z którym go scalono lub do którego go wyeksportowano.",
       allowLoad: "Przełączaj automatycznie podczas mojej nieobecności",
       allowLoadHint:
-        "Gdy nadejdzie termin zadania, a Unsloth nie był używany przez 5 minut, zadanie wczytuje ten model bez pytania, wykonuje się, a następnie przełącza z powrotem na poprzedni model. Jeśli w tym czasie korzystasz z Unsloth lub trwa trenowanie, uruchomienie jest pomijane, a Twój model pozostaje nietknięty. Po wyłączeniu Unsloth pyta przed wczytaniem.",
+        "Gdy nadejdzie termin zadania, a Unsloth+ nie był używany przez 5 minut, zadanie wczytuje ten model bez pytania, wykonuje się, a następnie przełącza z powrotem na poprzedni model. Jeśli w tym czasie korzystasz z Unsloth+ lub trwa trenowanie, uruchomienie jest pomijane, a Twój model pozostaje nietknięty. Po wyłączeniu Unsloth+ pyta przed wczytaniem.",
       reasoning: "Wysiłek myślenia",
       reasoningDefault: "Domyślny",
       reasoningLowest: "Najniższy",
@@ -7516,11 +7517,11 @@ export const pl = {
       modelLoadFailed:
         "Nie udało się wczytać modelu zadania. Upewnij się, że jest nadal pobrany w Centrum modeli.",
       modelBusy:
-        "Pominięto, ponieważ korzystano z Unsloth, więc Twój model pozostał nietknięty.",
+        "Pominięto, ponieważ korzystano z Unsloth+, więc Twój model pozostał nietknięty.",
       connectionUnavailable: "Połączenie zadania nie istnieje lub jest wyłączone. Sprawdź je w sekcji Dostawcy modeli.",
       timeout: "Model zbyt długo nie odpowiadał.",
       cancelled: "Uruchomienie zostało zatrzymane przed zakończeniem.",
-      interrupted: "Unsloth został zamknięty przed zakończeniem uruchomienia.",
+      interrupted: "Unsloth+ został zamknięty przed zakończeniem uruchomienia.",
       empty: "Model zwrócił pustą odpowiedź.",
       timeLimit: "Uruchomienie osiągnęło limit czasu.",
       toolsDisabled: "Narzędzia są wyłączone na tym serwerze, więc zadanie nie mogło się uruchomić.",
@@ -7537,7 +7538,7 @@ export const pl = {
       description:
         "Zadanie „{title}” działa na modelu {model}, który nie jest wczytany. Uruchomienie wczyta model {model} do czasu zakończenia, a potem przywróci poprzedni stan.",
       always:
-        "Nie pytaj ponownie. Przełączaj tylko podczas mojej nieobecności w Unsloth.",
+        "Nie pytaj ponownie. Przełączaj tylko podczas mojej nieobecności w Unsloth+.",
       notNow: "Nie teraz",
       load: "Wczytaj i uruchom",
     },
@@ -7549,7 +7550,7 @@ export const pl = {
       view: "Wyświetl",
     },
     notificationBody:
-      "Zaplanowane zadanie zostało zakończone. Otwórz Unsloth, aby przeczytać odpowiedź.",
+      "Zaplanowane zadanie zostało zakończone. Otwórz Unsloth+, aby przeczytać odpowiedź.",
   },
   library: {
     tabs: {
@@ -7715,7 +7716,7 @@ export const pl = {
         "Tutaj pojawiają się mowa, muzyka i ścieżki utworzone na stronie Audio.",
       modelsTitle: "Nie ma jeszcze dostrojonych modeli",
       modelsDescription:
-        "Tutaj pojawiają się modele wytrenowane lub wyeksportowane w Unsloth.",
+        "Tutaj pojawiają się modele wytrenowane lub wyeksportowane w Unsloth+.",
       createFolder: "Utwórz folder",
       generateImage: "Wygeneruj obraz",
       generateVideo: "Wygeneruj wideo",
@@ -8240,7 +8241,7 @@ export const pl = {
     signInToChange:
       "Zaloguj się raz domyślnymi danymi logowania, aby zmienić hasło.",
     alreadyUpdated: "Hasło zostało już zaktualizowane. Użyj ekranu logowania.",
-    busy: "Unsloth jest zajęty. Spróbuj ponownie za chwilę.",
+    busy: "Unsloth+ jest zajęty. Spróbuj ponownie za chwilę.",
     updateFailed: "Aktualizacja hasła nie powiodła się.",
     loadFailed: "Nie udało się wczytać.",
     failed: "Uwierzytelnianie nie powiodło się.",
@@ -8313,7 +8314,7 @@ export const pl = {
     noItemisedNotes:
       "Ta kompilacja jest starsza niż szczegółowe informacje o wersji, więc nie można porównać jej zmian.",
     compareFailed: "Nie udało się porównać tych wydań.",
-    llamaChangesLabel: "Nowe zmiany Unsloth optimized llama.cpp od {from} do {to}",
+    llamaChangesLabel: "Nowe zmiany Unsloth+ optimized llama.cpp od {from} do {to}",
     showingChanges: "Wyświetlane zmiany: {shown} z {total}",
     noCarriedChanges:
       "Dla tej kompilacji nie wymieniono nowych przeniesionych zmian.",
@@ -8329,7 +8330,7 @@ export const pl = {
   },
   desktopStartup: {
     checking: "Sprawdzanie...",
-    installPrompt: "Aby zainstalować Unsloth, kliknij Rozpocznij.",
+    installPrompt: "Aby zainstalować Unsloth+, kliknij Rozpocznij.",
     getStarted: "Rozpocznij",
     chatOnly: "Tylko czat: mniejsza instalacja, bez trenowania",
     installLocation: "Lokalizacja instalacji:",
@@ -8348,7 +8349,7 @@ export const pl = {
       preparingDetail: "Sprawdzanie, czego potrzebuje ten komputer.",
       downloading: "Pobieranie wymaganych składników...",
       downloadingDetail: "Tworzenie środowiska lokalnego.",
-      installing: "Instalowanie Unsloth...",
+      installing: "Instalowanie Unsloth+...",
       installingDetail: "Konfigurowanie lokalnych narzędzi AI...",
       finishing: "Kończenie konfiguracji...",
       finishingDetail: "Przygotowywanie wszystkiego.",
@@ -8373,7 +8374,7 @@ export const pl = {
       upgradeFailed: "Nie udało się uaktualnić do pełnej instalacji",
       updateFailed: "Aktualizacja nie powiodła się",
     },
-    closing: "Zamykanie Unsloth Desktop...",
+    closing: "Zamykanie Unsloth+ Desktop...",
     closingDetail: "Zamykanie backendu.",
     diskFull: "Za mało miejsca na dysku",
     setupFailed: "Podczas konfiguracji wystąpił problem",
@@ -8384,7 +8385,7 @@ export const pl = {
       packages: "Należy zainstalować następujące pakiety systemowe:",
       allow: "Zezwól",
     },
-    starting: "Uruchamianie Unsloth...",
+    starting: "Uruchamianie Unsloth+...",
     loadingProjects: "Wczytywanie projektów...",
     loadingModels: "Wczytywanie modeli...",
     nearlyDone: "Prawie gotowe...",
@@ -8401,16 +8402,16 @@ export const pl = {
     },
   },
   desktopUpdate: {
-    updatingUnslothAndBackend: "Aktualizowanie Unsloth i backendu",
+    updatingUnslothAndBackend: "Aktualizowanie Unsloth+ i backendu",
     installing: "Instalowanie aktualizacji",
-    restartWhenDone: "Unsloth uruchomi się ponownie po zakończeniu instalacji.",
+    restartWhenDone: "Unsloth+ uruchomi się ponownie po zakończeniu instalacji.",
     failed: "Aktualizacja nie powiodła się",
     failedDetail: "Podczas aktualizacji coś poszło nie tak.",
     skipRestart: "Pomiń i uruchom ponownie",
     banner: {
       dismiss: "Odrzuć powiadomienie o aktualizacji aplikacji",
       failedTitle: "Aktualizacja aplikacji nie powiodła się",
-      newVersion: "Nowa wersja Unsloth",
+      newVersion: "Nowa wersja Unsloth+",
       backendRecovered:
         "Backend został przywrócony. Diagnostyka jest nadal dostępna.",
       linuxManual:
@@ -8469,9 +8470,9 @@ export const pl = {
     bundleTitle: "Aktualizacje środowiska uruchomieniowego: {count}",
     newBackend: "Nowy backend środowiska uruchomieniowego",
     newUpdate: "Nowa aktualizacja środowiska uruchomieniowego",
-    hideUpdate: "Ukryj aktualizację {component} do ponownego otwarcia Unsloth",
+    hideUpdate: "Ukryj aktualizację {component} do ponownego otwarcia Unsloth+",
     hideUpdates:
-      "Ukryj aktualizacje {components} do ponownego otwarcia Unsloth",
+      "Ukryj aktualizacje {components} do ponownego otwarcia Unsloth+",
     whatsNew: "Co nowego",
     hideWhatsNew: "Ukryj nowości",
     later: "Później",
@@ -8576,7 +8577,7 @@ export const pl = {
     },
   },
   onboarding: {
-    dialogTitle: "Skonfiguruj Unsloth",
+    dialogTitle: "Skonfiguruj Unsloth+",
     close: "Zamknij",
     back: "Wstecz",
     continue: "Dalej",
@@ -8584,7 +8585,7 @@ export const pl = {
     getStarted: "Zaczynajmy",
     progress: "Krok {current} z {total}",
     welcome: {
-      title: "Witaj w Unsloth",
+      title: "Witaj w Unsloth+",
       titleName: "Witaj, {name}",
       body: "Uruchamiaj i trenuj otwarte modele na własnym komputerze.",
     },
@@ -8663,8 +8664,8 @@ export const pl = {
   chatComposer: {
     workspace: {
       label: "Obszar roboczy",
-      host: "Host Unsloth",
-      hostTitle: "Komputer, na którym działa Unsloth i na którym pracują narzędzia tego czatu",
+      host: "Host Unsloth+",
+      hostTitle: "Komputer, na którym działa Unsloth+ i na którym pracują narzędzia tego czatu",
       noProject: "Nie pracuj w projekcie",
       openFolder: "Otwórz folder…",
       browse: "Przeglądaj pliki w {name}",
@@ -8934,9 +8935,9 @@ export const pl = {
       information: "Informacje",
     },
     llama: {
-      update: "Zaktualizuj Unsloth optimized llama.cpp",
+      update: "Zaktualizuj Unsloth+ optimized llama.cpp",
       updating: "Aktualizowanie...",
-      updated: "Zaktualizowano Unsloth optimized llama.cpp: {tag}.",
+      updated: "Zaktualizowano Unsloth+ optimized llama.cpp: {tag}.",
       latestBuild: "najnowsza kompilacja",
       modelReloaded: "Model został wczytany ponownie.",
       reloadToEnable: "Wczytaj model ponownie, aby włączyć {drafter}.",
@@ -8971,14 +8972,14 @@ export const pl = {
       mtpNotFoundLocal:
         "Ten lokalny model obsługuje MTP, ale nie znaleziono pasującego pliku modelu szkicującego. Umieść plik mtp-*.gguf obok modelu lub w jego folderze MTP, a potem wczytaj model ponownie.",
       mtpNotFoundRemote:
-        "Ten model obsługuje MTP, ale nie udało się pobrać pliku jego modelu szkicującego, więc MTP jest wyłączone, a model przechodzi na dekodowanie spekulatywne n-gram, jeśli obsługuje je kompilacja Unsloth optimized llama.cpp. Sprawdź połączenie sieciowe lub dostęp do Hugging Face, a potem wczytaj model ponownie, aby jeszcze raz spróbować pobrać model szkicujący.",
+        "Ten model obsługuje MTP, ale nie udało się pobrać pliku jego modelu szkicującego, więc MTP jest wyłączone, a model przechodzi na dekodowanie spekulatywne n-gram, jeśli obsługuje je kompilacja Unsloth+ optimized llama.cpp. Sprawdź połączenie sieciowe lub dostęp do Hugging Face, a potem wczytaj model ponownie, aby jeszcze raz spróbować pobrać model szkicujący.",
       notInBuild:
-        "Zainstalowana kompilacja Unsloth optimized llama.cpp nie zawiera {drafter}, więc ten model działa bez tej funkcji.",
-      updateToEnable: "Zaktualizuj Unsloth optimized llama.cpp, aby ją włączyć.",
+        "Zainstalowana kompilacja Unsloth+ optimized llama.cpp nie zawiera {drafter}, więc ten model działa bez tej funkcji.",
+      updateToEnable: "Zaktualizuj Unsloth+ optimized llama.cpp, aby ją włączyć.",
     },
     context: {
       aboveFreeMemory:
-        "Okno kontekstu przekracza szacowaną przez Unsloth ilość wolnej pamięci (liczba tokenów: {count}). Model może się wczytać, ale macOS być może będzie musiał kompresować pamięć innych aplikacji lub przenosić ją do pliku wymiany, a generowanie może zwolnić. Zmniejsz kontekst, pozostaw opcję Automatycznie albo ustaw pamięć podręczną KV na q8_0.",
+        "Okno kontekstu przekracza szacowaną przez Unsloth+ ilość wolnej pamięci (liczba tokenów: {count}). Model może się wczytać, ale macOS być może będzie musiał kompresować pamięć innych aplikacji lub przenosić ją do pliku wymiany, a generowanie może zwolnić. Zmniejsz kontekst, pozostaw opcję Automatycznie albo ustaw pamięć podręczną KV na q8_0.",
       aboveVram:
         "Okno kontekstu przekracza szacowaną pojemność VRAM (liczba tokenów: {count}). Model może używać systemowej pamięci RAM.",
     },
@@ -9073,7 +9074,7 @@ export const pl = {
       minutes: "{count} min",
       autoHeal: "Automatyczna naprawa wywołań narzędzi",
       autoHealInfo:
-        "Unsloth automatycznie naprawia błędne wywołania narzędzi, aby wynik wnioskowania nigdy nie był uszkodzony.",
+        "Unsloth+ automatycznie naprawia błędne wywołania narzędzi, aby wynik wnioskowania nigdy nie był uszkodzony.",
       nudge: "Ponawianie prośby o wywołanie narzędzia",
       nudgeInfo:
         "Gdy wywołania narzędzia nie da się naprawić, model jest pytany jeszcze raz, aby zamierzone narzędzie mimo to zostało uruchomione. W żądaniach API trzeba to włączyć osobno.",
@@ -9082,11 +9083,11 @@ export const pl = {
         "Pomija wywołanie narzędzia identyczne z takim, które już się powiodło w tej odpowiedzi, i informuje model, że to duplikat. Wyłącz, aby powtórzone wywołanie było wykonywane ponownie.",
       confirm: "Potwierdzaj wywołania narzędzi",
       confirmInfo:
-        "Gdy włączone, każde wywołanie lokalnego narzędzia Unsloth czeka na Twoje zatwierdzenie przed uruchomieniem (poziom „Pytaj o zatwierdzenie”). Gdy wyłączone, wywołania narzędzi działają bez pytań wewnątrz piaskownicy (poziom „Uruchamiaj automatycznie”); na komputerze bez działającej piaskownicy systemu ryzykowne wywołania Python i Terminal nadal pytają o zgodę. To ustawienie nie obejmuje narzędzi hostowanych przez dostawcę.",
+        "Gdy włączone, każde wywołanie lokalnego narzędzia Unsloth+ czeka na Twoje zatwierdzenie przed uruchomieniem (poziom „Pytaj o zatwierdzenie”). Gdy wyłączone, wywołania narzędzi działają bez pytań wewnątrz piaskownicy (poziom „Uruchamiaj automatycznie”); na komputerze bez działającej piaskownicy systemu ryzykowne wywołania Python i Terminal nadal pytają o zgodę. To ustawienie nie obejmuje narzędzi hostowanych przez dostawcę.",
       overriddenByFullAccess: "Zastąpione przez pełny dostęp",
       permissions: "Uprawnienia narzędzi",
       permissionsInfo:
-        "Wybierz, jak Unsloth zatwierdza wywołania narzędzi przed ich uruchomieniem. Pełny dostęp wyłącza potwierdzenia i piaskownicę kodu.",
+        "Wybierz, jak Unsloth+ zatwierdza wywołania narzędzi przed ich uruchomieniem. Pełny dostęp wyłącza potwierdzenia i piaskownicę kodu.",
       fullAccessNote: "Wywołania narzędzi działają bez potwierdzenia i bez piaskownicy.",
     },
   },
@@ -9212,7 +9213,7 @@ export const pl = {
   },
   notifications: {
     replyFinished: "Odpowiedź gotowa",
-    replyFinishedBody: "Twoja odpowiedź w Unsloth jest gotowa.",
+    replyFinishedBody: "Twoja odpowiedź w Unsloth+ jest gotowa.",
     trainingFinished: "Trenowanie zakończone",
     trainingFinishedBody: "{model}: zakończono.",
     trainingFailed: "Trenowanie nie powiodło się",
@@ -9329,7 +9330,7 @@ export const pl = {
       saveFailed: "Nie udało się zapisać budżetu VRAM",
       resetFailed: "Nie udało się zresetować budżetu VRAM",
       infoShared: "Wspólny dla wszystkich modeli. Zmiany obowiązują od następnego wczytania modelu. Domyślnie {percent}%.",
-      infoGpu: "Określa, ile pamięci GPU może używać Unsloth. Każdy silnik rezerwuje też pamięć na uruchomienie modelu, więc 100% nie gwarantuje, że cały model pozostanie na GPU.",
+      infoGpu: "Określa, ile pamięci GPU może używać Unsloth+. Każdy silnik rezerwuje też pamięć na uruchomienie modelu, więc 100% nie gwarantuje, że cały model pozostanie na GPU.",
       infoWindowsMoe: "W systemie Windows modele MoE, które nie mieszczą się w całości na GPU, zostawiają co najmniej {size} GB wolnego na karcie z 16 GB lub więcej, nawet przy 100%.",
       imageNote: "Wspólny dla wszystkich modeli. Obowiązuje od następnego wczytania lub po Zastosuj ponownie. Modele obrazów zachowują dodatkowy zapas pamięci.",
       above: "Powyżej domyślnego: może zabraknąć pamięci.",
@@ -9354,7 +9355,7 @@ export const pl = {
       loadingClears: "Wczytanie wyczyści zapisane ustawienia tego modelu. Zamknij bez wczytywania, aby je zachować.",
       tickRemember: "Aby zachować te ustawienia na następny raz, zaznacz „Zapamiętaj dla tego modelu”.",
       requested: "Żądano {value}, dostosowano do tego urządzenia lub modelu.",
-      summaryFailed: "Nie udało się wczytać podsumowania ustawień z linku. Wczytaj ponownie Unsloth i otwórz link jeszcze raz, aby je przejrzeć.",
+      summaryFailed: "Nie udało się wczytać podsumowania ustawień z linku. Wczytaj ponownie Unsloth+ i otwórz link jeszcze raz, aby je przejrzeć.",
       variantUnresolved: "Nie udało się ustalić wariantu GGUF. Możesz edytować i udostępniać te ustawienia offline. Przed wczytaniem otwórz link ponownie, gdy model z Hugging Face będzie dostępny. Aby zachować zmiany, najpierw skopiuj nowy link za pomocą Udostępnij.",
       importCancelled: "Anulowano import ustawień uruchamiania",
       importCancelledDescription: "Edytor został zamknięty przed zaimportowaniem ustawień. Otwórz link ponownie, aby spróbować jeszcze raz.",
@@ -9408,7 +9409,7 @@ export const pl = {
       replacedByKeepResident: "Zostanie zastąpione przez mmap+mlock: opcja Utrzymuj model w pamięci GPU w Ustawieniach decyduje o tym, jak przechowywane są wagi.",
       removedByNoRamReserve: "Zostanie usunięte: opcja Nie rezerwuj systemowej pamięci RAM w Ustawieniach wybiera zasady wczytywania. Obsługiwane kompilacje Windows pomijają mapowanie przy pełnym odciążeniu na GPU; inne rozmieszczenia używają domyślnej ścieżki mmap.",
       label: "Mmap/Mlock",
-      hint: "Sposób odczytu wag z dysku (--load-mode). Automatycznie to ustawienie domyślne, w którym wybiera Unsloth. mmap mapuje plik, mlock utrzymuje model w RAM, DirectIO go strumieniuje, a Brak nie żąda żadnego specjalnego trybu. Ładowanie modelu w Ustawieniach zastępuje to ustawienie, gdy jest włączone.",
+      hint: "Sposób odczytu wag z dysku (--load-mode). Automatycznie to ustawienie domyślne, w którym wybiera Unsloth+. mmap mapuje plik, mlock utrzymuje model w RAM, DirectIO go strumieniuje, a Brak nie żąda żadnego specjalnego trybu. Ładowanie modelu w Ustawieniach zastępuje to ustawienie, gdy jest włączone.",
     },
     chatTemplate: {
       label: "Szablon czatu",
@@ -9433,14 +9434,14 @@ export const pl = {
       tokens: "{tokens} tokenów",
       autoCurrently: "Automatycznie, obecnie {tokens} tokenów",
       diffusionNotApplied: "DiffusionGemma nie zastosował tej wartości. Dopasował kontekst do pamięci i działa z {tokens} tokenów.",
-      aboveUnifiedEstimate: "Powyżej szacunku wolnej pamięci Unsloth ({tokens} tokenów). Model może się wczytać, ale macOS może musieć kompresować lub przenosić do pliku wymiany inne aplikacje, a generowanie może zwolnić.",
+      aboveUnifiedEstimate: "Powyżej szacunku wolnej pamięci Unsloth+ ({tokens} tokenów). Model może się wczytać, ale macOS może musieć kompresować lub przenosić do pliku wymiany inne aplikacje, a generowanie może zwolnić.",
       exceedsVram: "Przekracza szacowaną pojemność VRAM ({tokens} tokenów). Model może używać systemowej pamięci RAM.",
       npuHint: "Kontekst, z jakim NPU wczytuje model. Tryb automatyczny dopasowuje go do wolnej pamięci RAM w chwili wczytania, do 65 536 tokenów lub limitu modelu.",
       npuExceedsEstimate: "To okno przekracza szacunek wolnej pamięci w chwili wczytania ({tokens} tokenów).",
     },
     gpuMemory: {
       label: "Pamięć GPU",
-      defaultHint: "Unsloth dopasowuje model i kontekst do Twoich GPU.",
+      defaultHint: "Unsloth+ dopasowuje model i kontekst do Twoich GPU.",
       manualHint: "ustaw warstwy GPU samodzielnie.",
       gpuLayers: "Warstwy GPU",
       gpuLayersHint: "Warstwy przechowywane na GPU (--gpu-layers); reszta działa na CPU. Tryb automatyczny dobiera podział tak, aby zmieścił się w VRAM.",
@@ -9449,7 +9450,7 @@ export const pl = {
     },
     gpus: {
       label: "GPU",
-      hint: "Unsloth wybiera GPU automatycznie. Zaznaczenie ich tutaj ogranicza wybór do nich.",
+      hint: "Unsloth+ wybiera GPU automatycznie. Zaznaczenie ich tutaj ogranicza wybór do nich.",
       orderHint: "Kolejność tutaj to kolejność, w jakiej otrzymuje je model.",
       keepOne: "Pozostaw zaznaczony co najmniej jeden.",
       splitPercentHint: "Liczba obok każdego to jego udział w każdej warstwie, w procentach (--tensor-split).",
@@ -9465,16 +9466,16 @@ export const pl = {
     },
     diskOffload: {
       experts: "Eksperci na dysku",
-      expertsHint: "Część ekspertów MoE odczytywana z dysku w miarę potrzeby zamiast przechowywania w pamięci. Oszczędza pamięć, ale znacznie spowalnia generowanie. 0% utrzymuje wszystkich ekspertów w pamięci; Automatycznie pozostawia wybór Unsloth.",
+      expertsHint: "Część ekspertów MoE odczytywana z dysku w miarę potrzeby zamiast przechowywania w pamięci. Oszczędza pamięć, ale znacznie spowalnia generowanie. 0% utrzymuje wszystkich ekspertów w pamięci; Automatycznie pozostawia wybór Unsloth+.",
       ple: "PLE na dysku",
-      pleHint: "Część tabel osadzeń dla poszczególnych warstw odczytywana z dysku zamiast przechowywania w pamięci. Oszczędza pamięć kosztem niewielkiego spadku szybkości generowania. 0% utrzymuje wszystkie w pamięci; Automatycznie pozostawia wybór Unsloth.",
+      pleHint: "Część tabel osadzeń dla poszczególnych warstw odczytywana z dysku zamiast przechowywania w pamięci. Oszczędza pamięć kosztem niewielkiego spadku szybkości generowania. 0% utrzymuje wszystkie w pamięci; Automatycznie pozostawia wybór Unsloth+.",
       label: "Odciążanie na dysk",
-      defaultHint: "Unsloth odczytuje części modelu z dysku tylko wtedy, gdy inaczej nie zmieściłby się w pamięci.",
+      defaultHint: "Unsloth+ odczytuje części modelu z dysku tylko wtedy, gdy inaczej nie zmieściłby się w pamięci.",
       manualHint: "ustaw, jaka część każdego elementu pozostaje na dysku.",
     },
     advanced: {
       label: "Ustawienia zaawansowane",
-      hint: "Dodatkowe opcje wczytywania modelu. Unsloth już wybiera najlepsze ustawienia dla Twojego urządzenia, więc w większości przypadków nie są potrzebne.",
+      hint: "Dodatkowe opcje wczytywania modelu. Unsloth+ już wybiera najlepsze ustawienia dla Twojego urządzenia, więc w większości przypadków nie są potrzebne.",
       showAria: "Pokaż ustawienia zaawansowane",
     },
     vision: {
@@ -9494,7 +9495,7 @@ export const pl = {
     batch: {
       mlxBatchHint: "Maksymalna liczba tokenów promptu, które jeden krok prefill odczytuje dla odpowiedzi rozpoczętych razem. Pozostaw puste, aby odczytać wszystkie oczekujące odpowiedzi naraz. Niższe wartości zajmują naraz mniej pamięci; poniżej rozmiaru mikropartii odpowiedzi są odczytywane pojedynczo.",
       mlxCacheRamHint: "Pamięć w MiB przeznaczona na ponowne użycie wcześniejszych promptów, aby powracająca rozmowa nie była odczytywana ponownie. Pozostaw puste, aby użyć wartości domyślnej (15% pamięci, której może używać GPU); 0 wyłącza tę funkcję. Jest odejmowana od pamięci dostępnej dla modelu i jego kontekstu.",
-      mlxMicroBatchHint: "Tokeny promptu odczytywane w każdym kroku prefill. Pozostaw puste, aby użyć wartości domyślnej (2048). Większe wartości szybciej odczytują długie prompty, ale zużywają więcej pamięci; gdy eksperci są odczytywani z dysku, własny krok Unsloth jest maksimum.",
+      mlxMicroBatchHint: "Tokeny promptu odczytywane w każdym kroku prefill. Pozostaw puste, aby użyć wartości domyślnej (2048). Większe wartości szybciej odczytują długie prompty, ale zużywają więcej pamięci; gdy eksperci są odczytywani z dysku, własny krok Unsloth+ jest maksimum.",
       batchSize: "Rozmiar partii",
       batchSizeAria: "Rozmiar partii promptu",
       microBatchSize: "Rozmiar mikropartii",
@@ -9521,7 +9522,7 @@ export const pl = {
       label: "Dekodowanie spekulatywne",
       mlxHint: "Szybsze generowanie. Tryb automatyczny używa pierwszego modelu szkicującego z pamięci podręcznej (głowicy MTP lub asystenta, potem DFlash2, DFlash, DSpark, EAGLE-3), dostosowuje długość szkicu do tego komputera i szkicuje tylko wtedy, gdy jest to szybsze. Wybierz rodzaj, aby go wymusić. Każdy model szkicujący kopiuje też powtarzany tekst; Ngram kopiuje bez modelu. Modele szkicujące są odczytywane z lokalnej pamięci podręcznej Hugging Face i nigdy nie są pobierane.",
       draftTokens: "Tokeny szkicu",
-      mlxDraftTokensHint: "Tokeny na szkic: do głębokości modelu szkicującego (3 dla głowic MTP) każdy krok szkicuje dokładnie tyle, nawet gdy zwykłe dekodowanie byłoby szybsze (kopia powtarzanego tekstu zastępuje szkic, gdy powinna dać więcej). Powyżej tej głębokości lub dla Ngram jest to górny limit, a Unsloth dekoduje zwykle, gdy szkicowanie byłoby wolniejsze. Pozostaw puste, aby Unsloth dostroił to dla tego komputera.",
+      mlxDraftTokensHint: "Tokeny na szkic: do głębokości modelu szkicującego (3 dla głowic MTP) każdy krok szkicuje dokładnie tyle, nawet gdy zwykłe dekodowanie byłoby szybsze (kopia powtarzanego tekstu zastępuje szkic, gdy powinna dać więcej). Powyżej tej głębokości lub dla Ngram jest to górny limit, a Unsloth+ dekoduje zwykle, gdy szkicowanie byłoby wolniejsze. Pozostaw puste, aby Unsloth+ dostroił to dla tego komputera.",
       draftTokensAria: "Tokeny szkicu dekodowania spekulatywnego",
       drafter: "Model szkicujący",
       drafterHint: "Model szkicujący z lokalnej pamięci podręcznej Hugging Face, który pasuje do tego modelu. Tryb automatyczny używa własnej głowicy modelu lub pierwszego przeznaczonego dla niego modelu szkicującego z pamięci podręcznej.",
@@ -9564,8 +9565,8 @@ export const pl = {
       anePrefillHint: "Szybciej odczytuje długie prompty, uruchamiając część każdej warstwy na Neural Engine obok GPU. Odpowiedzi mogą się nieco zmienić. Pierwsze wczytanie trwa dłużej, bo wykonywane są pomiary tego Maca.",
     },
     engram: {
-      unsupportedSwapped: "Ta kompilacja Unsloth optimized llama.cpp nie może wczytać osobnej tabeli, więc następne wczytanie się nie powiedzie. Zaktualizuj Unsloth optimized llama.cpp lub wybierz wbudowaną tabelę.",
-      unsupported: "Zmiana tabeli wymaga nowszej wersji Unsloth optimized llama.cpp. Zaktualizuj ją, aby wybrać inną precyzję.",
+      unsupportedSwapped: "Ta kompilacja Unsloth+ optimized llama.cpp nie może wczytać osobnej tabeli, więc następne wczytanie się nie powiedzie. Zaktualizuj Unsloth+ optimized llama.cpp lub wybierz wbudowaną tabelę.",
+      unsupported: "Zmiana tabeli wymaga nowszej wersji Unsloth+ optimized llama.cpp. Zaktualizuj ją, aby wybrać inną precyzję.",
       downloadsTable: "Następne wczytanie pobierze tabelę {precision} ({size}).",
       builtInNotNeeded: "Wbudowana tabela {precision} ({size}) nie jest potrzebna.",
       downloadsBuiltIn: "Następne wczytanie pobierze wbudowaną tabelę {precision} ({size}).",
@@ -9609,7 +9610,7 @@ export const pl = {
     extraArgs: {
       label: "Dodatkowe argumenty",
       hint: "Przekazywane bezpośrednio do llama-server po powyższych ustawieniach, więc wszystko, co ustawiono w obu miejscach, jest brane stąd.",
-      quotingHint: "Ujmij w cudzysłów wartości ze spacjami lub ukośnikami odwrotnymi. Nic nie uruchamia powłoki, więc $HOME, ; i | to zwykłe znaki. Flagi zarządzane przez Unsloth, takie jak model i port, są odrzucane.",
+      quotingHint: "Ujmij w cudzysłów wartości ze spacjami lub ukośnikami odwrotnymi. Nic nie uruchamia powłoki, więc $HOME, ; i | to zwykłe znaki. Flagi zarządzane przez Unsloth+, takie jak model i port, są odrzucane.",
       aria: "Dodatkowe argumenty llama-server",
       countOne: "1 argument",
       countOther: "Argumenty: {count}",
@@ -9641,7 +9642,7 @@ export const pl = {
         spacesAround: "Usuń spacje wokół „{token}”. llama-server odczytuje je jako część flagi.",
         equalsForm: "llama-server nie odczytuje „{flag}=wartość”. Wpisz {flag} i jej wartość jako dwa argumenty.",
         setByControl: "{flag} jest ustawiana przez {control} powyżej i nie można jej tu przekazać.",
-        managed: "{flag} jest zarządzana przez Unsloth i nie można jej tu przekazać.",
+        managed: "{flag} jest zarządzana przez Unsloth+ i nie można jej tu przekazać.",
         requestScoped: "{flag} ustawia tu tylko wartość domyślną. Próbkowanie dla rozmowy znajduje się w jej ustawieniach czatu.",
         requestScopedApi: "{flag} to wartość domyślna tego modelu dla żądań API, które jej nie podają. Czaty używają własnych ustawień.",
         strippedGpuSelection: "{flags} zostanie usunięte: wybór GPU powyżej decyduje o rozmieszczeniu. Ustaw Pamięć GPU na Domyślne, aby przekazać to samodzielnie.",
@@ -9925,7 +9926,7 @@ export const pl = {
       inklingTools: "Przy włączonych narzędziach Inkling 2 może nadal krótko myśleć.",
     },
     toasts: {
-      notAudioModel: "{model} nie jest jeszcze modelem audio, który Unsloth potrafi uruchomić. Strona Audio zawiera listę obsługiwanych rodzin.",
+      notAudioModel: "{model} nie jest jeszcze modelem audio, który Unsloth+ potrafi uruchomić. Strona Audio zawiera listę obsługiwanych rodzin.",
       npuLoadFailed: "Nie można wczytać tego modelu na NPU",
       mlxMacOnly: "Modele MLX działają tylko na komputerach Mac z Apple Silicon, więc nie można go wczytać na tym komputerze.",
       alreadyDownloaded: "{model} jest już pobrany",
@@ -10106,9 +10107,9 @@ export const pl = {
     },
     folderStatus: {
       permissionMac: "Przyznaj dostęp w Ustawienia systemowe > Prywatność i ochrona > Pliki i foldery, a następnie odśwież listę.",
-      permissionWindows: "Sprawdź uprawnienia zabezpieczeń folderu lub zezwól na Unsloth w Kontrolowanym dostępie do folderów, a następnie odśwież listę.",
+      permissionWindows: "Sprawdź uprawnienia zabezpieczeń folderu lub zezwól na Unsloth+ w Kontrolowanym dostępie do folderów, a następnie odśwież listę.",
       permission: "Sprawdź uprawnienia folderu, a następnie odśwież listę.",
-      denied: "Unsloth nie ma uprawnień do odczytu tego folderu",
+      denied: "Unsloth+ nie ma uprawnień do odczytu tego folderu",
       partial: "Nie udało się odczytać niektórych modeli w tym folderze",
       missing: "Tego folderu już nie ma",
       missingHint: "Został przeniesiony, zmieniono jego nazwę lub znajduje się na niepodłączonym dysku.",
@@ -10195,7 +10196,7 @@ export const pl = {
       },
       signInNotes: {
         refused: "Zaloguj się ponownie lub użyj innego konta.",
-        install: "Aby się zalogować, zainstaluj bezpłatne GitHub CLI na komputerze, na którym działa Unsloth.",
+        install: "Aby się zalogować, zainstaluj bezpłatne GitHub CLI na komputerze, na którym działa Unsloth+.",
       },
       openWithCode: "Skopiuj kod i otwórz GitHuba",
       getTool: "Pobierz GitHub CLI",
@@ -10579,7 +10580,7 @@ export const pl = {
     downloading: "Pobieranie: {packages}...",
     installing: "Instalowanie...",
     failedTitle: "Nie udało się przygotować Data Recipes",
-    offline: "Unsloth nie mógł połączyć się z serwerem pakietów. Sprawdź połączenie z internetem.",
+    offline: "Unsloth+ nie mógł połączyć się z serwerem pakietów. Sprawdź połączenie z internetem.",
     diskFull: "Na dysku jest za mało wolnego miejsca.",
     failed: "Instalacja nie została ukończona. Szczegóły są w dzienniku serwera.",
     retry: "Spróbuj ponownie",
@@ -10587,7 +10588,7 @@ export const pl = {
   },
   recipeCommand: {
     title: "Uruchomić polecenie z tego przepisu?",
-    body: "Ten przepis został zaimportowany i uruchamia lokalny serwer MCP: poniższe polecenie działa na komputerze, na którym działa Unsloth, poza piaskownicą. Uruchom je tylko wtedy, gdy ufasz źródłu przepisu.",
+    body: "Ten przepis został zaimportowany i uruchamia lokalny serwer MCP: poniższe polecenie działa na komputerze, na którym działa Unsloth+, poza piaskownicą. Uruchom je tylko wtedy, gdy ufasz źródłu przepisu.",
     env: "Zmienne środowiskowe: {names}",
     run: "Uruchom",
     refused: "Polecenie z zaimportowanego przepisu nie zostało zatwierdzone.",
@@ -10609,9 +10610,9 @@ export const pl = {
     workingFolder: {
       title: "Folder roboczy",
       description: "Miejsce, w którym narzędzia do kodu i plików działają dla każdego czatu w tym projekcie.",
-      managedFolder: "Folder zarządzany przez Unsloth",
+      managedFolder: "Folder zarządzany przez Unsloth+",
       chosenHint: "Narzędzia odczytują i zapisują tu pliki.",
-      managedHint: "Unsloth przechowuje pliki tego projektu we własnym folderze.",
+      managedHint: "Unsloth+ przechowuje pliki tego projektu we własnym folderze.",
       branch: "Gałąź {name}",
       copyPath: "Kopiuj ścieżkę folderu",
       pathCopied: "Skopiowano ścieżkę folderu",
@@ -10621,7 +10622,7 @@ export const pl = {
       change: "Zmień folder",
       choose: "Wybierz folder",
       reselect: "Wybierz folder ponownie, aby spróbować jeszcze raz, lub użyj folderu zarządzanego.",
-      remoteHint: "Wybieranie folderu działa tutaj na tym komputerze przy wyłączonym dostępie zdalnym. W przeciwnym razie użyj Unsloth Desktop lub folderu zarządzanego.",
+      remoteHint: "Wybieranie folderu działa tutaj na tym komputerze przy wyłączonym dostępie zdalnym. W przeciwnym razie użyj Unsloth+ Desktop lub folderu zarządzanego.",
       ownerOnly: "Tylko właściciel może wybrać lokalny folder roboczy.",
       unavailable: "Wybór folderu jest niedostępny przy tym połączeniu.",
       changeFailed: "Nie udało się zmienić folderu roboczego",
@@ -10640,7 +10641,7 @@ export const pl = {
       chooseLocal: "Wybierz folder lokalny",
       description: "Synchronizuj obsługiwane dokumenty, aby czaty mogły je przeszukiwać. Połączenie nie daje dostępu do edycji oryginalnych plików.",
       unavailableDesktop: "Wybór folderu jest niedostępny przy tym połączeniu. Nadal możesz przesyłać dokumenty.",
-      unavailableWeb: "Otwórz Unsloth Desktop, aby dodać folder źródłowy. Nadal możesz przesyłać dokumenty.",
+      unavailableWeb: "Otwórz Unsloth+ Desktop, aby dodać folder źródłowy. Nadal możesz przesyłać dokumenty.",
     },
     sources: {
       title: "Źródła",
@@ -10751,7 +10752,7 @@ export const pl = {
     hidePassword: "Ukryj hasło",
     enterPassword: "Podaj hasło limitu tokenów",
     locked: "Ta zmiana wymaga hasła ustawionego dla limitu.",
-    forgot: "Nie pamiętasz? Uruchom to na komputerze, na którym działa Unsloth:",
+    forgot: "Nie pamiętasz? Uruchom to na komputerze, na którym działa Unsloth+:",
     change: "Zmień limit",
   },
 } satisfies DeepPartialMessageTree<typeof en>;

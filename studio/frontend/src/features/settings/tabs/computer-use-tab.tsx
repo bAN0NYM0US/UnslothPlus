@@ -296,7 +296,7 @@ export function ComputerUseTab() {
           </AppList>
         </SettingsSection>
       ) : null}
-      {/* Its own section: it works inside Unsloth's browser panel and needs none of the above. */}
+      {/* Its own section: it works inside Unsloth+'s browser panel and needs none of the above. */}
       <SettingsSection title={t("browser.agentSettings.title")}>
         <SettingsRow
           icon={<HugeiconsIcon icon={CursorInWindowIcon} strokeWidth={1.75} className={ROW_ICON_CLASS} />}

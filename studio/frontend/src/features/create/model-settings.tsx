@@ -136,7 +136,7 @@ const HINT: Record<Recipe["source"], string> = {
   family:
     "The usual settings for this type of model. They apply every time you pick it.",
   guess:
-    "Unsloth does not know this model, so these are typical values. If results look wrong, try more steps or a higher guidance.",
+    "Unsloth+ does not know this model, so these are typical values. If results look wrong, try more steps or a higher guidance.",
 };
 
 export function ModelSettingsBar({

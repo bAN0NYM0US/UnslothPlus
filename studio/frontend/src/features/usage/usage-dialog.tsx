@@ -55,7 +55,7 @@ const RANGES: { days: UsageRangeDays; label: string }[] = [
 ];
 
 const CHART_CONFIG = {
-  // Local/saved uses the stock Unsloth teal (--primary #17b88b); cloud/spent
+  // Local/saved uses the stock Unsloth+ teal (--primary #17b88b); cloud/spent
   // uses a darker shade of the same teal so the pair stays in the app palette.
   saved_usd: { label: "Saved (local)", color: "#17b88b" },
   spent_usd: { label: "Spent (cloud)", color: "#0e6b52" },

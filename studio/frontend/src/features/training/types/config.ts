@@ -195,7 +195,7 @@ export interface TrainingConfigState {
   targetModules: string[];
   maxPositionEmbeddings: number | null;
   trainingGguf: { model: string; file: string; quant: string | null } | null;
-  // Repos Unsloth loads in place of the picked one; null = the picked one.
+  // Repos Unsloth+ loads in place of the picked one; null = the picked one.
   modelLoadRepos: {
     model: string;
     in4Bit: string | null;

@@ -744,10 +744,10 @@ export function ModelSearchFiltersControl({
           {modelSections && (
             <SegmentedRow
               label="Uploader"
-              about="Unsloth lists Unsloth's own uploads. All uploaders searches every account on the Hub; a search starts there."
+              about="Unsloth+ lists Unsloth+'s own uploads. All uploaders searches every account on the Hub; a search starts there."
               value={unslothOnly ? "unsloth" : "all"}
               options={[
-                ["unsloth", "Unsloth"],
+                ["unsloth", "Unsloth+"],
                 ["all", "All uploaders"],
               ]}
               onChange={(next) =>

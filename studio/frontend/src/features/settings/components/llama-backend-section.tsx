@@ -232,7 +232,7 @@ export function LlamaBackendSection() {
 
   const job = status?.job;
   const envLocked = status?.envBackend != null;
-  // Null means a newer Unsloth wrote the choice; show it as unknown, not Automatic.
+  // Null means a newer Unsloth+ wrote the choice; show it as unknown, not Automatic.
   const unknownRecorded = status?.backendRequest === null;
   // A value with no item renders a blank Select that reads as "no backends at all".
   const statusPending = !status && !loadError;

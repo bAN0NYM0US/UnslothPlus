@@ -386,7 +386,7 @@ export function useMcpMenu({
         ...MCP_PRESETS,
         {
           id: "unsloth-decisions",
-          displayName: "Unsloth Decisions",
+          displayName: "Unsloth+ Decisions",
           url: decisionsUrl,
         },
       ]
@@ -603,7 +603,7 @@ export function useMcpMenu({
     servers.some((server) => server.builtin_id === id && checked(server));
   const localServers = customServers.filter((server) => !isRemoteServer(server));
   const presetOn = (preset: McpPreset) => enabledUrls.has(normalizeMcpUrl(preset.url));
-  // Unsloth always stays; the suggestions give way to More once another server is on.
+  // Unsloth+ always stays; the suggestions give way to More once another server is on.
   const otherServersOn =
     presets.filter((preset) => preset.id !== MCP_PINNED_PRESET && presetOn(preset)).length +
     (blenderEnabled ? 1 : 0) +
@@ -847,7 +847,7 @@ export function useMcpMenu({
     const addLabel = t("chatComposer.addConnectors");
     const add = matchesPlusQuery("addConnectors", query, addLabel);
     const unsloth = presets.find((preset) => preset.id === MCP_PINNED_PRESET);
-    // Listed with the apps too: few people know chat can drive Unsloth itself.
+    // Listed with the apps too: few people know chat can drive Unsloth+ itself.
     const unslothRow =
       unsloth && matchesPlusQuery("unslothApp", query, `${unsloth.label ?? unsloth.displayName} ${UNSLOTH_APP_DESCRIPTION}`)
         ? renderPresetRow(unsloth, { key: "apps-unsloth-studio", description: UNSLOTH_APP_DESCRIPTION })

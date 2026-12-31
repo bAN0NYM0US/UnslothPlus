@@ -27,7 +27,7 @@ export const API_EXAMPLE_LANGUAGES: {
 export const API_EXAMPLE_KEY = "sk-unsloth-YOUR_KEY";
 const PROMPT = "Hello!";
 
-// Unsloth extensions only go through the OpenAI client's extra_body.
+// Unsloth+ extensions only go through the OpenAI client's extra_body.
 const CLIENT_FIELDS = ["temperature", "top_p", "presence_penalty"] as const;
 const EXTRA_FIELDS = ["top_k", "min_p", "repetition_penalty"] as const;
 const ALL_FIELDS = [...CLIENT_FIELDS, ...EXTRA_FIELDS];

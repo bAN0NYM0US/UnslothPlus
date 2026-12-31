@@ -46,7 +46,7 @@ export function monitorSummary({
   at: Date;
 }): string {
   const lines = [
-    `Unsloth Monitor, ${at.toISOString().replace("T", " ").slice(0, 19)} UTC`,
+    `Unsloth+ Monitor, ${at.toISOString().replace("T", " ").slice(0, 19)} UTC`,
   ];
   if (api?.active_model) {
     lines.push(

@@ -52,7 +52,7 @@ async function ensureOnce(api: CreateImageMcpApi): Promise<string> {
   const existing = findUnslothToolsServer(await api.list());
   if (!existing) {
     const created = await api.create({
-      displayName: "Unsloth",
+      displayName: "Unsloth+",
       url: UNSLOTH_STUDIO_TOOLS_MCP_URL,
       isEnabled: true,
     });

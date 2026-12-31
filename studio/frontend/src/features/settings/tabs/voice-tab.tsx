@@ -166,7 +166,7 @@ const DICTATION_LANGUAGES: { value: string; label: string }[] = [
 
 // Independent of UI locale: the voice or model may not support that language.
 const TTS_PREVIEW_TEXT =
-  "Hello from Unsloth! This is a preview of the selected voice.";
+  "Hello from Unsloth+! This is a preview of the selected voice.";
 
 function sttModelSource(model: SttModel): string {
   if (AUDIO_CPP_STT_MODELS.has(model) || isAudioCppFolderId(model)) {

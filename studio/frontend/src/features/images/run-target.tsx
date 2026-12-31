@@ -72,7 +72,7 @@ export function RunTarget({
     <div data-testid="images-run-target" className="grid gap-1.5">
       <PanelRow
         label="Run on"
-        hint="This computer uses the model you load above. Or pick an image model of a provider you added, such as OpenAI or Google Gemini, or the one loaded on another computer running Unsloth."
+        hint="This computer uses the model you load above. Or pick an image model of a provider you added, such as OpenAI or Google Gemini, or the one loaded on another computer running Unsloth+."
       >
         <Select
           value={checking ? "" : lost ? offKey(lost) : (value ?? LOCAL)}

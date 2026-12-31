@@ -461,7 +461,7 @@ export function slackAppSetup(
 ) {
   const user = [...groups.public, ...selected.flatMap((group) => groups[group])];
   const manifest = {
-    display_information: { name: "Unsloth", description: "Search and read Slack channels in Unsloth" },
+    display_information: { name: "Unsloth+", description: "Search and read Slack channels in Unsloth+" },
     oauth_config: { redirect_urls: [callback], scopes: { user } },
     settings: { is_mcp_enabled: true },
   };

@@ -861,7 +861,7 @@ const OPTICAL_SCALE: Readonly<Record<string, number>> = {
   anthropic: 1.06,
 };
 
-// ~IQ1_M, the smallest quant Unsloth uploads.
+// ~IQ1_M, the smallest quant Unsloth+ uploads.
 const SMALLEST_QUANT_BYTES_PER_PARAM = 0.3;
 
 function opticalStyle(id: string | undefined): CSSProperties | undefined {

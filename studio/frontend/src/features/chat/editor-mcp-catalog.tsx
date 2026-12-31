@@ -10,7 +10,7 @@ type EditorCopy = {
   name: string;
   duplicate: RegExp;
   consent: string;
-  // Runs arbitrary code in the app, outside Unsloth's sandbox.
+  // Runs arbitrary code in the app, outside Unsloth+'s sandbox.
   sandboxWarning?: boolean;
   link: { label: string; url: string };
   guide: string;
@@ -18,7 +18,7 @@ type EditorCopy = {
   portHint: string;
   // Unreal: optional EngineWire project folder, read for its capability token.
   projectField?: boolean;
-  // Unreal: Unsloth's level-save toolset, installed into the project.
+  // Unreal: Unsloth+'s level-save toolset, installed into the project.
   installTools?: boolean;
   noPort?: boolean;
   more?: boolean;
@@ -92,7 +92,7 @@ export const EDITOR_MCP: Record<EditorMcpId, EditorCopy> = {
       <>Open Roblox Studio on Windows or macOS.</>,
       <>Open {strong("Assistant → … → Manage MCP Servers")} and turn on {strong("Enable Studio as MCP server")}.</>,
     ],
-    portHint: "Unsloth starts Roblox Studio's own MCP launcher; there is no port.",
+    portHint: "Unsloth+ starts Roblox Studio's own MCP launcher; there is no port.",
     noPort: true,
     more: true,
   },

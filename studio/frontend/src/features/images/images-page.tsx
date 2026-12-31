@@ -3222,7 +3222,7 @@ export function ImagesPage({
     return true;
   }, [connectedImageModels, externalModelId, handleInitChange, restoreInputs, showSnapback, setSupported, setExternalModelId, loadedConditioning, changeSamplerChoice, chooseSize, samplerOptions.length, sdCaps, setEnhanceOverride, setPromptFor, setShiftValue, showFastCfg, setWorkflow, sizeLimits, status, supported, detailerReady, cfgIntervalSupported, showPrecisionOf]);
 
-  // Like dropping an image on ComfyUI: Unsloth's recipe first, else AUTOMATIC1111 / ComfyUI metadata.
+  // Like dropping an image on ComfyUI: Unsloth+'s recipe first, else AUTOMATIC1111 / ComfyUI metadata.
   const importFileRef = useRef<HTMLInputElement>(null);
   const onlyMaskedNotified = useRef<string | null>(null);
   useEffect(() => {
@@ -3399,7 +3399,7 @@ export function ImagesPage({
           description:
             (notApplied.length > 0 ? `Not applied: ${notApplied.join(", ")}. ` : "") +
             (newerRecipeSchema(recipe)
-              ? "It was made with a newer Unsloth; update to use every setting."
+              ? "It was made with a newer Unsloth+; update to use every setting."
               : "This model or build does not support them."),
         });
       }
@@ -3418,7 +3418,7 @@ export function ImagesPage({
       }
       if (!recipe) {
         toast.error("No generation settings found in this image", {
-          description: "Images saved by Unsloth, ComfyUI, or tools that write a parameters block can be loaded.",
+          description: "Images saved by Unsloth+, ComfyUI, or tools that write a parameters block can be loaded.",
         });
         return;
       }

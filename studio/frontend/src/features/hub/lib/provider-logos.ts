@@ -24,6 +24,22 @@ export interface ProviderLogo {
 }
 
 export const PROVIDER_LOGOS: readonly ProviderLogo[] = [
+	// UnslothPlus: our own unNyx builds lead the default Hub browse.
+	{
+		id: "unnyx",
+		name: "unNyx",
+		logoPath: "/hub/profile/logo/unnyx.svg",
+		treatment: "original",
+		background: "transparent",
+		prefixes: [
+			"minimax_h3_",
+			"MiniMax-H3-",
+			"Qwen4-56B",
+			"Qwen4-35B",
+			"Qwen3.8-",
+		],
+		owners: ["unNyx"],
+	},
 	// First so Llama-Nemotron and Mistral-NeMo beat meta-llama and mistralai.
 	{
 		id: "nvidia",

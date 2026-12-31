@@ -153,16 +153,16 @@ export async function fetchBrowserPage(request: BrowserRequest, signal: AbortSig
     const message = formatApiErrorBody(payload) ?? `HTTP ${response.status}`;
     throw new BrowserFetchError(message.replace(/^Failed to fetch URL:\s*/, ""), botCheck === true, typeof sizeLimit === "number" ? sizeLimit : null);
   }
-  if (response.headers.get("X-Unsloth-Browser-Kind") === "html") {
+  if (response.headers.get("X-Unsloth+-Browser-Kind") === "html") {
     const page = (await response.json()) as Omit<Extract<BrowserPage, { kind: "html" }>, "kind">;
     if (clears === cookieClears) mirrorSiteCookies(page.url, page.cookies, asked, page.cookiesVersion);
     return { kind: "html", ...page };
   }
-  const finalUrl = response.headers.get("X-Unsloth-Browser-Url");
+  const finalUrl = response.headers.get("X-Unsloth+-Browser-Url");
   const blob = await response.blob();
   let fileName: string | undefined;
   try {
-    fileName = decodeURIComponent(response.headers.get("X-Unsloth-Browser-Filename") ?? "") || undefined;
+    fileName = decodeURIComponent(response.headers.get("X-Unsloth+-Browser-Filename") ?? "") || undefined;
   } catch {
     fileName = undefined;
   }
@@ -172,7 +172,7 @@ export async function fetchBrowserPage(request: BrowserRequest, signal: AbortSig
     blob,
     contentType: response.headers.get("Content-Type") ?? blob.type,
     fileName,
-    ...(response.headers.get("X-Unsloth-Browser-Attachment") === "1" && { attachment: true }),
+    ...(response.headers.get("X-Unsloth+-Browser-Attachment") === "1" && { attachment: true }),
   };
 }
 

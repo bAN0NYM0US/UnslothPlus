@@ -162,7 +162,7 @@ export function testEditorMcp(
   return mcpRequest(`/builtins/${id}/test`, { method: "POST", body: payload });
 }
 
-/** Copies Unsloth's level-save toolset into an Unreal project; loads on the next editor start. */
+/** Copies Unsloth+'s level-save toolset into an Unreal project; loads on the next editor start. */
 export function installUnrealTools(
   projectPath: string,
 ): Promise<{ files: string[]; restart_required: boolean }> {

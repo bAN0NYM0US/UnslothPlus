@@ -387,7 +387,7 @@ export async function createChatGenerationRun(
           headers: {
             "Content-Type": "application/json",
             ...(!provider_id && !provider_type && !external_model
-              ? { "X-Unsloth-Chat-Model": "1" }
+              ? { "X-Unsloth+-Chat-Model": "1" }
               : {}),
           },
           body: JSON.stringify(input),

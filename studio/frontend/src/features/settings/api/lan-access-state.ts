@@ -172,7 +172,7 @@ export function lanUnreachable(status: LanAccessStatus | null): boolean {
 
 export function silentLanUrlMessage(status: LanAccessStatus): string {
   const program = status.firewallProgram ?? "python";
-  return `This address takes connections but never replies, so other devices can't use it. The macOS firewall is probably blocking Unsloth. If macOS asks about “${program}”, choose Allow. Otherwise, in System Settings > Network > Firewall > Options, turn off “Block all incoming connections” and allow incoming connections for “${program}”.`;
+  return `This address takes connections but never replies, so other devices can't use it. The macOS firewall is probably blocking Unsloth+. If macOS asks about “${program}”, choose Allow. Otherwise, in System Settings > Network > Firewall > Options, turn off “Block all incoming connections” and allow incoming connections for “${program}”.`;
 }
 
 export function keylessLanAccessDescription(
@@ -296,12 +296,12 @@ export function lanAccessStopDisconnectsOrigin(
 function launchManagedMessage(status: LanAccessStatus): string {
   if (status.wildcardBind) {
     const option = status.bindHost ? ` (--host ${status.bindHost})` : "";
-    return `This launch binds every network interface${option}, so Unsloth is on the network already.`;
+    return `This launch binds every network interface${option}, so Unsloth+ is on the network already.`;
   }
   if (!status.bindHost) {
-    return "This launch already puts Unsloth on the network.";
+    return "This launch already puts Unsloth+ on the network.";
   }
-  return `This launch binds ${status.bindHost} (--host ${status.bindHost}), so Unsloth is on the network already.`;
+  return `This launch binds ${status.bindHost} (--host ${status.bindHost}), so Unsloth+ is on the network already.`;
 }
 
 export function lanAccessBlockMessage(
@@ -310,7 +310,7 @@ export function lanAccessBlockMessage(
 ): string | null {
   switch (status?.blockReason) {
     case "server_starting":
-      return "Unsloth is still starting.";
+      return "Unsloth+ is still starting.";
     case "admin_password_change_required":
       return isDesktop
         ? "Set a remote password before putting this server on the network."

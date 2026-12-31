@@ -32,7 +32,7 @@ export function PortraitPicker({
   const choose = (file: File | undefined) => {
     if (file && avatarFits(file, t)) onChange(file);
   };
-  // useNativeFileDrop also catches drops in Unsloth Desktop.
+  // useNativeFileDrop also catches drops in Unsloth+ Desktop.
   const drop = useNativeFileDrop({
     onFiles: (files) => choose(files[0]),
     accept: AVATAR_EXTENSIONS,

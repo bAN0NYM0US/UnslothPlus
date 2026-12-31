@@ -313,12 +313,12 @@ function readAloudError(
 ): Error {
   if (/no model loaded|not an audio model/i.test(detail)) {
     return new Error(
-      "No Unsloth speech model is loaded. Open Audio and load one, then try again.",
+      "No Unsloth+ speech model is loaded. Open Audio and load one, then try again.",
     );
   }
   if (model && /downloaded but not loaded|is not loaded/i.test(detail)) {
     return new Error(
-      "The Unsloth speech model for read aloud is no longer loaded. Load it again in Audio.",
+      "The Unsloth+ speech model for read aloud is no longer loaded. Load it again in Audio.",
     );
   }
   // Only this 404 is about the voice; another one must not drop the user's choice.
@@ -787,7 +787,7 @@ export class StudioSpeechSynthesisAdapter implements SpeechSynthesisAdapter {
     const trySystemVoice = (spoken: string, unavailable: () => void, fallback = false) => {
       const play = (native: boolean) => {
         if (fallback) {
-          toast.info("No Unsloth speech model is loaded, so this device's voice is reading.");
+          toast.info("No Unsloth+ speech model is loaded, so this device's voice is reading.");
         }
         speakWithSystemVoice(spoken, native);
         for (const handler of subscribers) handler();

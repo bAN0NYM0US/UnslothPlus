@@ -20,7 +20,7 @@ export const DESKTOP_RUN_CONFIG_URL_WARNING_LENGTH = 2_083;
 export type SharedRunConfig = {
   model?: string;
   ggufVariant?: string;
-  /** Absent for GGUF, so GGUF links read the same in older Unsloth builds. */
+  /** Absent for GGUF, so GGUF links read the same in older Unsloth+ builds. */
   format?: "mlx";
   config: Partial<PerModelConfig>;
 };
@@ -241,7 +241,7 @@ function browserLink(params: URLSearchParams, address: string): string {
     url.username ||
     url.password
   ) {
-    throw new Error("Use an HTTP or HTTPS Unsloth Web address.");
+    throw new Error("Use an HTTP or HTTPS Unsloth+ Web address.");
   }
   url.pathname = "/chat";
   // Force document navigation: link intake ignores same-document hash changes.

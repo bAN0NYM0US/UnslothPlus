@@ -134,7 +134,7 @@ export function offloadWarning(counts: OffloadCounts): OffloadWarning | null {
             ? `Reason: ${counts.gpuBackendError}`
             : "The llama-server log in Settings > Logs may have the reason. To " +
               "reinstall the engine, use Repair installation in Settings in the " +
-              "desktop app, or re-run the Unsloth installer."),
+              "desktop app, or re-run the Unsloth+ installer."),
       };
     case "noneFit":
       return {

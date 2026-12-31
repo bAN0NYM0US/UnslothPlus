@@ -23,8 +23,8 @@ const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const TEXT_CHUNKS = new Set(["tEXt", "iTXt", "zTXt"]);
 const RECIPE_KEY = "unsloth";
 const PARAMETERS_KEY = "parameters";
-const MAKER_NOTE_PREFIX = "Unsloth\0";
-const SOFTWARE = "Unsloth";
+const MAKER_NOTE_PREFIX = "Unsloth+\0";
+const SOFTWARE = "Unsloth+";
 const COMFY_EXIF_PREFIX = "prompt:";
 
 interface Chunk {

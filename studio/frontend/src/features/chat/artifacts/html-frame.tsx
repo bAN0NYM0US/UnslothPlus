@@ -113,7 +113,7 @@ export function buildArtifactSrcDoc(code: string): string {
   return `${code}\n${resizeScript}`;
 }
 
-// No allow-downloads: downloads go through Unsloth's controls outside the sandbox.
+// No allow-downloads: downloads go through Unsloth+'s controls outside the sandbox.
 export function ArtifactHtmlFrame({
   code,
   title = "HTML preview",

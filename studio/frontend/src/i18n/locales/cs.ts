@@ -73,7 +73,7 @@ export const cs = {
     materialLiquid3d: "Liquid Glass 3D",
     materialMacos: "Systémové sklo macOS",
     materialMacosNote: "Používá průsvitný materiál oken macOS, takže je vidět vaše plocha.",
-    materialNativeFailed: "Tato verze Unsloth Desktop nemůže použít materiál macOS. Pro zapnutí aplikaci aktualizujte.",
+    materialNativeFailed: "Tato verze Unsloth+ Desktop nemůže použít materiál macOS. Pro zapnutí aplikaci aktualizujte.",
     glassTheme: "Skleněný motiv",
     materialStyle: "Styl",
     materialMenus: "Skleněné nabídky",
@@ -86,18 +86,18 @@ export const cs = {
     lensShrink: "Zmenšit",
   },
   linkMenu: {
-    openInBrowser: "Otevřít v prohlížeči Unsloth",
+    openInBrowser: "Otevřít v prohlížeči Unsloth+",
     openExternal: "Otevřít v externím prohlížeči",
     copyLink: "Kopírovat odkaz",
     saveLinkAs: "Uložit odkaz jako…",
-    alwaysInBrowser: "Vždy otevírat odkazy v prohlížeči Unsloth",
+    alwaysInBrowser: "Vždy otevírat odkazy v prohlížeči Unsloth+",
     linkCopied: "Odkaz byl zkopírován",
     copyFailed: "Kopírování se nezdařilo.",
     saveFailed: "Soubor se nepodařilo uložit.",
     openFile: "Otevřít soubor",
     openDefaultApp: "Otevřít ve výchozí aplikaci",
     openWith: "Otevřít v aplikaci",
-    unslothBrowser: "Prohlížeč Unsloth",
+    unslothBrowser: "Prohlížeč Unsloth+",
     newChat: "Nový chat",
     browserTab: "Nová karta prohlížeče",
     saveAs: "Uložit jako…",
@@ -290,22 +290,22 @@ export const cs = {
       siteInvalid: "Zadejte web, například example.com nebo *.example.com.",
     },
     agent: {
-      working: "Unsloth v této kartě prohlíží web",
-      waiting: "Unsloth potřebuje vaši odpověď v prohlížeči (chat: {chat})",
+      working: "Unsloth+ v této kartě prohlíží web",
+      waiting: "Unsloth+ potřebuje vaši odpověď v prohlížeči (chat: {chat})",
       otherChat: "jiný chat",
       show: "Zobrazit",
       stop: "Zastavit",
       allow: "Povolit",
       deny: "Zamítnout",
       ask: {
-        open: "Povolit Unsloth otevřít {host}?",
-        signIn: "Povolit Unsloth přihlásit se na webu {host}?",
-        submit: "Povolit Unsloth odeslat tento formulář na webu {host}?",
-        click: "Povolit Unsloth kliknout na „{name}“ na webu {host}?",
-        history: "Povolit Unsloth číst vaši historii prohlížení?",
-        script: "Povolit Unsloth spustit tento skript na webu {host}?",
+        open: "Povolit Unsloth+ otevřít {host}?",
+        signIn: "Povolit Unsloth+ přihlásit se na webu {host}?",
+        submit: "Povolit Unsloth+ odeslat tento formulář na webu {host}?",
+        click: "Povolit Unsloth+ kliknout na „{name}“ na webu {host}?",
+        history: "Povolit Unsloth+ číst vaši historii prohlížení?",
+        script: "Povolit Unsloth+ spustit tento skript na webu {host}?",
         pointer:
-          "Povolit Unsloth klikat na části webu {host} bez popisku, například na plátno?",
+          "Povolit Unsloth+ klikat na části webu {host} bez popisku, například na plátno?",
       },
       step: {
         open: "Otevírání: {detail}",
@@ -467,7 +467,7 @@ export const cs = {
     openLinksSettingDescription:
       "Kde se otevírají odkazy z chatu: ve výchozím prohlížeči, nebo na kartě prohlížeče vedle konverzace. Odkazy na místní adresy se vždy otevírají ve výchozím prohlížeči.",
     linkDestinationDefault: "Výchozí prohlížeč",
-    linkDestinationPanel: "Prohlížeč Unsloth",
+    linkDestinationPanel: "Prohlížeč Unsloth+",
     openFilesSetting: "Otevírat soubory v prohlížeči",
     openFilesSettingDescription:
       "Připojené dokumenty, například PDF, soubory Office, HTML a text, se otevírají na kartě prohlížeče vedle konverzace místo v okně náhledu.",
@@ -527,7 +527,7 @@ export const cs = {
     importBookmarksDoneMany: "Importované záložky: {count}.",
     importBookmarksNone: "V tomto souboru nejsou žádné nové záložky.",
     importBookmarksPartial:
-      "Importováno: {count}. Dalších {leftOut} se nevešlo: Unsloth uchovává nejvýše {max} záložek.",
+      "Importováno: {count}. Dalších {leftOut} se nevešlo: Unsloth+ uchovává nejvýše {max} záložek.",
     importBookmarksFailed:
       "Tento soubor se nepodařilo přečíst. Vyberte soubor HTML se záložkami exportovaný z prohlížeče.",
     downloadsTitle: "Stahování",
@@ -576,7 +576,7 @@ export const cs = {
     importHistoryDoneOne: "Importována {count} návštěva.",
     importHistoryDoneMany: "Importováno návštěv: {count}.",
     importHistoryNone: "V tomto souboru nejsou žádné nové návštěvy.",
-    importHistoryPartial: "Importováno {count}, ale {leftOut} starších návštěv bylo vynecháno: jsou mimo období nebo počet návštěv, které Unsloth uchovává.",
+    importHistoryPartial: "Importováno {count}, ale {leftOut} starších návštěv bylo vynecháno: jsou mimo období nebo počet návštěv, které Unsloth+ uchovává.",
     importHistoryFailed: "Soubor se nepodařilo přečíst. Vyberte soubor History.json exportovaný ze Safari nebo Google Takeout.",
     downloadSiteAllow: "Vždy povolit",
     downloadSiteAllowAll: "Povolit i programy",
@@ -624,7 +624,7 @@ export const cs = {
     annotationScreenshotsNever: "Nikdy nepřikládat",
     clearDataSetting: "Vymazat data prohlížení",
     clearDataSettingDescription:
-      "Vymaže historii prohlížení, historii stahování a stránky v mezipaměti. Soubory cookie a data webů si stránky uchovávají jen do opětovného načtení Unsloth.",
+      "Vymaže historii prohlížení, historii stahování a stránky v mezipaměti. Soubory cookie a data webů si stránky uchovávají jen do opětovného načtení Unsloth+.",
     manage: "Spravovat",
     fullView: {
       enter: "Přejít do plného zobrazení",
@@ -728,7 +728,7 @@ export const cs = {
       openFailed: "Nepodařilo se otevřít: {name}.",
       wrap: "Zalamovat řádky",
       reactNeedsNode:
-        "Náhledy React vyžadují Node.js 20.19 nebo novější. Pokud chybí, nainstalujte ho a poté znovu spusťte instalaci Unsloth.",
+        "Náhledy React vyžadují Node.js 20.19 nebo novější. Pokud chybí, nainstalujte ho a poté znovu spusťte instalaci Unsloth+.",
       reactFailed:
         "Tento náhled se nepodařilo připravit. Zkuste ho spustit znovu.",
     },
@@ -839,7 +839,7 @@ export const cs = {
         "Web {host} žádá návštěvníky o ověření, že jsou lidé, což zobrazení v aplikaci zde nedokáže. Otevřete ho ve svém prohlížeči nebo v aplikaci {app}, která ho otevřít dokáže.",
       tooLargeTitle: "Příliš velké na otevření zde",
       tooLargeDescription: "{host} poslal více než {limit}, což je maximum, které lze v tomto zobrazení otevřít. Otevřete to raději ve svém prohlížeči.",
-      desktopApp: "Unsloth Desktop",
+      desktopApp: "Unsloth+ Desktop",
       resubmit:
         "Tato stránka vznikla odesláním formuláře. Opětovným načtením se formulář odešle znovu, což může zopakovat provedenou akci.",
       upload:
@@ -862,7 +862,7 @@ export const cs = {
       blockedLocal:
         "Tuto místní adresu zde nelze otevřít. Pokud ji chcete otevřít, zadejte ji do adresního řádku.",
       studioAddress:
-        "Toto je vlastní adresa aplikace Unsloth, a proto ji nelze otevřít v panelu prohlížeče.",
+        "Toto je vlastní adresa aplikace Unsloth+, a proto ji nelze otevřít v panelu prohlížeče.",
       clearDataSettingDescription:
         "Vymaže historii prohlížení, historii stahování, stránky v mezipaměti a soubory cookie a data, která si stránky ukládají, čímž budete z webů odhlášeni.",
       clearDataDescription:
@@ -913,15 +913,15 @@ export const cs = {
       anyApp: "Ovládání počítače",
       anyAppDescription: "Umožní modelům vidět obrazovku a ovládat <b>myš a klávesnici</b>. Chaty se zeptají před zahájením, před použitím nové aplikace a před čímkoli riskantním. Snímky obrazovky se odesílají modelu, se kterým chatujete.",
       browser: "Prohlížeč",
-      desktopOnlyDescription: "Ovládání počítače funguje v desktopové aplikaci Unsloth. Zapnete ho tam v těchto nastaveních.",
-      browserDescription: "Umožní modelům otevírat stránky v panelu prohlížeče Unsloth, číst je a klikat a psát za vás.",
+      desktopOnlyDescription: "Ovládání počítače funguje v desktopové aplikaci Unsloth+. Zapnete ho tam v těchto nastaveních.",
+      browserDescription: "Umožní modelům otevírat stránky v panelu prohlížeče Unsloth+, číst je a klikat a psát za vás.",
       screen: "Vidět obrazovku",
       screenDescription: "macOS o to žádá v části \"Screen & System Audio Recording\".",
       input: "Používat myš a klávesnici",
       inputDescription: "macOS o to žádá v části \"Zpřístupnění\".",
       allowed: "Povoleno",
       allow: "Povolit",
-      restartNote: "Po povolení obojího v Nastavení systému restartujte Unsloth.",
+      restartNote: "Po povolení obojího v Nastavení systému restartujte Unsloth+.",
       coordinates: "Jak model ukazuje",
       coordinatesDescription: "Automaticky vybírá podle rodiny modelu. Změňte to, pokud kliknutí míří na špatné místo.",
       coordinatesAuto: "Automaticky",
@@ -950,8 +950,8 @@ export const cs = {
     },
   },
   managedEngines: {
-    strataFullInstall: "Strata vyžaduje plnou instalaci Unsloth.",
-    useLlamaCpp: "Použít Unsloth optimized llama.cpp",
+    strataFullInstall: "Strata vyžaduje plnou instalaci Unsloth+.",
+    useLlamaCpp: "Použít Unsloth+ optimized llama.cpp",
     gpu: "GPU",
     gpuHelp: "Vyberte, které GPU se mají použít.",
     parallelism: "Režim více GPU",
@@ -993,7 +993,7 @@ export const cs = {
     strataParallelHelp: "Kolik požadavků Strata zpracovává najednou. Automaticky je přizpůsobí GPU. Některé modely odpovídají vždy jen na jeden.",
     default: "Výchozí",
     installRequired: "vyžaduje instalaci",
-    ownerRequired: "Požádejte vlastníka Unsloth o instalaci tohoto modulu.",
+    ownerRequired: "Požádejte vlastníka Unsloth+ o instalaci tohoto modulu.",
     cancelInstall: "Zrušit instalaci",
     installed: "Nainstalováno: {version}",
     repair: "Opravit",
@@ -1008,9 +1008,9 @@ export const cs = {
     confirmSized:
       "Nainstalovat {engine} {version}? Ke stažení přibližně {size}.",
     wslSetup:
-      "Ve Windows běží {engine} v soukromém prostředí WSL2, které Unsloth nastaví. Počítejte s jednou výzvou k udělení oprávnění správce a případně s restartem.",
+      "Ve Windows běží {engine} v soukromém prostředí WSL2, které Unsloth+ nastaví. Počítejte s jednou výzvou k udělení oprávnění správce a případně s restartem.",
     wslReady:
-      "Ve Windows běží {engine} v soukromém prostředí WSL2 aplikace Unsloth.",
+      "Ve Windows běží {engine} v soukromém prostředí WSL2 aplikace Unsloth+.",
     wslRestart:
       "Restartujte Windows, aby se dokončilo zapnutí WSL2, a potom znovu klikněte na Nainstalovat.",
     background: "Instaluje se na pozadí.",
@@ -1034,11 +1034,11 @@ export const cs = {
     copied: "Příkaz byl zkopírován",
     copyFailed: "Příkaz se nepodařilo zkopírovat",
     copiedRunIt:
-      "Příkaz byl zkopírován. Spusťte ho v terminálu na počítači, na kterém běží Unsloth, a potom přepněte na úroveň Vysoká.",
+      "Příkaz byl zkopírován. Spusťte ho v terminálu na počítači, na kterém běží Unsloth+, a potom přepněte na úroveň Vysoká.",
     ownerOnly:
-      "Nainstalovat ho může pouze vlastník, a to z počítače, na kterém běží Unsloth.",
+      "Nainstalovat ho může pouze vlastník, a to z počítače, na kterém běží Unsloth+.",
     running:
-      "Probíhá nastavení. Na počítači, na kterém běží Unsloth, potvrďte výzvu k zadání hesla nebo k udělení oprávnění správce…",
+      "Probíhá nastavení. Na počítači, na kterém běží Unsloth+, potvrďte výzvu k zadání hesla nebo k udělení oprávnění správce…",
     succeeded:
       "Sandbox operačního systému je připraven. Sandbox Vysoká je zapnutý.",
     stillUnavailable:
@@ -1291,7 +1291,7 @@ export const cs = {
     hideFromSidebar: "Skrýt z postranního panelu",
     christmasTitle: "Veselé svátky",
     winterTitle: "Ať sněží",
-    christmasDescription: "Unsloth je slavnostně vyzdobené.",
+    christmasDescription: "Unsloth+ je slavnostně vyzdobené.",
     winterDescription: "Klidný zimní vzhled pro chladné měsíce.",
     globeHint: "Klikněte na sněžítko a zatřeste jím",
     chooseTheme: "Vybrat sváteční motiv",
@@ -1437,7 +1437,7 @@ export const cs = {
       troubleshooting: "Řešení potíží",
       systemStatus: "Stav systému",
       sendFeedback: "Odeslat zpětnou vazbu",
-      about: "O aplikaci Unsloth",
+      about: "O aplikaci Unsloth+",
     },
     find: {
       label: "Najít na stránce",
@@ -1468,7 +1468,7 @@ export const cs = {
       drag: "Přetažením změníte velikost",
     },
     aria: {
-      home: "Domovská stránka Unsloth",
+      home: "Domovská stránka Unsloth+",
       closeSidebar: "Zavřít postranní panel",
       openSidebar: "Otevřít postranní panel",
       resizeSidebar: "Změnit velikost nebo sbalit postranní panel",
@@ -1760,7 +1760,7 @@ export const cs = {
   settings: {
     connectors: {
       trustProject: "Důvěřuji {project}",
-      guideHint: "Unsloth to nezkontroloval. Připojte jen tehdy, když projektu důvěřujete.",
+      guideHint: "Unsloth+ to nezkontroloval. Připojte jen tehdy, když projektu důvěřujete.",
       reviewServer: "Zkontrolovat server",
       reviewHint: "Ukáže, co tento server spouští nebo k čemu se připojuje. Nic se nespustí, dokud nestisknete {connect}.",
       skillMenuHint: "Naučte model, jak máte věci rádi",
@@ -1800,7 +1800,7 @@ export const cs = {
       aboutSkills: "Dovednosti jsou pokyny, kterými se váš model řídí, když se hodí k úkolu.",
       developers: "Pro vývojáře",
       design: "Design, 3D a hry",
-      runsLocalHint: "Unsloth ho spustí, když ho chat potřebuje.",
+      runsLocalHint: "Unsloth+ ho spustí, když ho chat potřebuje.",
       connectsToHint: "Dostane jen to, co mu váš model pošle.",
       asks: "Zeptá se, než něco změní",
       asksHint: "Pokud chat není nastaven na „{mode}“.",
@@ -1820,7 +1820,7 @@ export const cs = {
       inApps: "{name} je součástí Unslothu, takže nastavení tam je jednodušší a bezpečnější.",
       stepStart: "Spouští se {name}",
       stepReach: "Navazuje se spojení s {name}",
-      stepAdd: "Přidává se do Unsloth",
+      stepAdd: "Přidává se do Unsloth+",
       stepTools: "Zjišťuje se, co umí",
       firstTime: "Poprvé se stáhne balíček. Může to trvat minutu.",
       nothingAdded: "Nic nebylo přidáno.",
@@ -1964,7 +1964,7 @@ export const cs = {
       signInNameSave: "Uložit jméno",
       title: "Účty",
       description:
-        "Vytvářejte soukromé účty Unsloth. Noví uživatelé se přihlásí pomocí jednorázového kódu nastavení a zvolí si heslo.",
+        "Vytvářejte soukromé účty Unsloth+. Noví uživatelé se přihlásí pomocí jednorázového kódu nastavení a zvolí si heslo.",
       username: "Uživatelské jméno",
       create: "Vytvořit účet",
       createDescription:
@@ -2035,7 +2035,7 @@ export const cs = {
     title: "Nastavení",
     dialog: {
       title: "Nastavení",
-      description: "Spravujte své předvolby Unsloth.",
+      description: "Spravujte své předvolby Unsloth+.",
       closeAriaLabel: "Zavřít nastavení",
       searchPlaceholder: "Hledat v nastavení…",
       searchNoResults: "Nebyla nalezena žádná nastavení.",
@@ -2158,7 +2158,7 @@ export const cs = {
       showGeneratedMediaDescription:
         "Obrázky, videa a zvuk ze stránek Obrázky, Video a Zvuk.",
       showFineTunesDescription:
-        "Modely, které jste v Unsloth natrénovali nebo exportovali.",
+        "Modely, které jste v Unsloth+ natrénovali nebo exportovali.",
       deletingSection: "Mazání",
       confirmDelete: "Před smazáním požádat o potvrzení",
       confirmDeleteDescription:
@@ -2185,14 +2185,14 @@ export const cs = {
       storageError: "Úložiště knihovny se nepodařilo načíst.",
       locationsSection: "Soubory na disku",
       locationsDescription:
-        "Kde Unsloth uchovává jednotlivé druhy souborů. Složky knihovny jsou štítky uvnitř Unsloth, nikoli složky na disku. Doladěné modely a exporty zůstávají na svém místě, protože trénování a chaty na ně odkazují cestou.",
+        "Kde Unsloth+ uchovává jednotlivé druhy souborů. Složky knihovny jsou štítky uvnitř Unsloth+, nikoli složky na disku. Doladěné modely a exporty zůstávají na svém místě, protože trénování a chaty na ně odkazují cestou.",
       locationUploads: "Nahrané soubory knihovny",
       locationExports: "Exporty",
       revealFailed: "Správce souborů se nepodařilo otevřít",
       locationReset: "Obnovit výchozí",
       locationMoveTitle: "Přesunout do nové složky: {name}",
       locationMoveDescription:
-        "Vyberte libovolnou složku. Pokud už obsahuje soubory, Unsloth v ní vytvoří vlastní složku. Přesune se i vše, co je zde už uloženo.",
+        "Vyberte libovolnou složku. Pokud už obsahuje soubory, Unsloth+ v ní vytvoří vlastní složku. Přesune se i vše, co je zde už uloženo.",
       locationMoveAction: "Přesunout sem",
       locationMoving: "Přesouvání: {name}…",
       locationMoved: "Přesunuto: {name}",
@@ -2225,11 +2225,11 @@ export const cs = {
     importExport: {
       title: "Import a export",
       description:
-        "Importujte chaty a projekty z jiných aplikací do Unsloth a exportujte své vlastní, abyste je mohli používat kdekoli.",
+        "Importujte chaty a projekty z jiných aplikací do Unsloth+ a exportujte své vlastní, abyste je mohli používat kdekoli.",
       syncSection: "Automatická synchronizace",
       keepInSync: "Synchronizovat importovaný obsah",
       syncOn:
-        "Kontroluje aplikace, ze kterých jste importovali, každých {minutes} min a při spuštění Unsloth.",
+        "Kontroluje aplikace, ze kterých jste importovali, každých {minutes} min a při spuštění Unsloth+.",
       syncPaused: "Synchronizace je pozastavena. Výběr obsahu je uložený.",
       syncSaveFailed: "Automatickou synchronizaci se nepodařilo změnit.",
       contentToSync: "Obsah k synchronizaci",
@@ -2248,7 +2248,7 @@ export const cs = {
       chatCountOne: "1 chat",
       nothingFound: "V aplikaci {source} nebyly nalezeny žádné konverzace.",
       saveSelection: "Uložit",
-      unslothRow: "Jiná instalace Unsloth",
+      unslothRow: "Jiná instalace Unsloth+",
       otherApps: "Jiné aplikace",
       selectTitle: "Vyberte položky k importu",
       selectDescription:
@@ -2256,24 +2256,24 @@ export const cs = {
       toolsSetup: "Nástroje a konfigurace",
       mcpServersShort: "Servery MCP",
       instructions: "Pokyny",
-      instructionsDetail: "Přidat {path} do paměti Unsloth",
-      instructionsAlready: "Již v paměti Unsloth",
+      instructionsDetail: "Přidat {path} do paměti Unsloth+",
+      instructionsAlready: "Již v paměti Unsloth+",
       instructionsInfo:
-        "Pokyny se přidají do paměti v nabídce Nastavení > Přizpůsobení. Unsloth je načítá v každém chatu. Tam je můžete upravit nebo odstranit.",
+        "Pokyny se přidají do paměti v nabídce Nastavení > Přizpůsobení. Unsloth+ je načítá v každém chatu. Tam je můžete upravit nebo odstranit.",
       mcpServers: "Servery MCP ({count})",
       mcpServersInfo:
-        "Servery se přidají do seznamu serverů MCP v Unsloth jako vypnuté. Každý server poběží až po zapnutí.",
+        "Servery se přidají do seznamu serverů MCP v Unsloth+ jako vypnuté. Každý server poběží až po zapnutí.",
       mcpAlready: "Již přidáno",
       projects: "Projekty ({count})",
       projectsDetail: "Použít stávající složky projektů",
       projectsInfo:
-        "Z každé složky, kterou jste používali pro chaty, vznikne projekt Unsloth. Nezaškrtnuté projekty se nebudou ani automaticky synchronizovat.",
+        "Z každé složky, kterou jste používali pro chaty, vznikne projekt Unsloth+. Nezaškrtnuté projekty se nebudou ani automaticky synchronizovat.",
       chatSessions: "Relace chatu ({count})",
       chatSessionsDetail: "Konverzace ve vybraných projektech",
       chatSessionsRecents: "Nedávné chaty se přidají do sekce „Nedávné“",
       chatSessionsInfo:
         "Zahrnuje zprávy, volání nástrojů a jejich výsledky i vložené obrázky. Při opětovném importu se přidá jen nový obsah.",
-      importToUnsloth: "Importovat do Unsloth",
+      importToUnsloth: "Importovat do Unsloth+",
       setupImported: "Konfigurace z aplikace {source} byla importována.",
       addedInstructions: "Pokyny byly přidány do paměti.",
       addedMcpServer: "Byl přidán 1 server MCP ve vypnutém stavu.",
@@ -2294,11 +2294,11 @@ export const cs = {
       llamaCppChoose:
         "Tady vyberte stažený soubor. Když to později zopakujete, přidá se jen to nové.",
       chooseFile: "Vybrat soubor…",
-      importAlreadyHere: "Už v Unsloth a beze změny: {count}.",
+      importAlreadyHere: "Už v Unsloth+ a beze změny: {count}.",
       importKnown:
-        "Už v Unsloth: s novými zprávami {updated}, beze změny {unchanged}.",
+        "Už v Unsloth+: s novými zprávami {updated}, beze změny {unchanged}.",
       skippedChats:
-        "Vynecháno: {count} bez zpráv nebo dříve smazaných z Unsloth.",
+        "Vynecháno: {count} bez zpráv nebo dříve smazaných z Unsloth+.",
       fromFileSection: "Importovat ze souborů",
       importFiles: "Soubory…",
       importFolder: "Složka…",
@@ -2321,7 +2321,7 @@ export const cs = {
       exportChoose: "Vyberte, co chcete exportovat",
       exportChooseDescription: "Vyberte projekty, archivované chaty, časové období a formát.",
       exportTitle: "Vyberte položky k exportu",
-      exportDescription: "Vyberte, co má stažený soubor obsahovat. V Unsloth se nic nezmění.",
+      exportDescription: "Vyberte, co má stažený soubor obsahovat. V Unsloth+ se nic nezmění.",
       exportProjectsDetail: "Projekty a chaty mimo projekty",
       exportArchived: "Archivované chaty ({count})",
       exportArchivedDetail: "Zahrnout chaty, které jste archivovali",
@@ -2463,7 +2463,7 @@ export const cs = {
         },
         logOut: {
           label: "Odhlásit se",
-          description: "Odhlásit se z Unsloth",
+          description: "Odhlásit se z Unsloth+",
         },
         approveToolRequest: {
           label: "Schválit požadavek",
@@ -2692,14 +2692,14 @@ export const cs = {
       osIsolation: "Sandbox operačního systému ({backend})",
       softwareSafeguards: "Softwarová ochrana",
       noReason:
-        "Zde zatím nefunguje žádný sandbox operačního systému, a proto Unsloth místo toho kontroluje každé volání.",
+        "Zde zatím nefunguje žádný sandbox operačního systému, a proto Unsloth+ místo toho kontroluje každé volání.",
       runsInCmd:
         "Spouští se v cmd.exe, protože Git Bash nelze v sandboxu Windows spustit.",
       loadError: "Stav sandboxu se nepodařilo načíst",
       saveError: "Nastavení sandboxu se nepodařilo uložit",
       prepareError: "Tento počítač se nepodařilo připravit",
       unsupported:
-        "Tento server Unsloth zatím nehlásí stav sandboxu. Pokud ho chcete spravovat zde, aktualizujte Unsloth.",
+        "Tento server Unsloth+ zatím nehlásí stav sandboxu. Pokud ho chcete spravovat zde, aktualizujte Unsloth+.",
       windowsSection: "Sandbox Windows (preview)",
       windowsDescription:
         "Sandbox MXC od Microsoftu. Používá kontejner integrovaný ve Windows, nebo záložní řešení ve verzích Windows, které ho nemají.",
@@ -2713,11 +2713,11 @@ export const cs = {
       optInNotNeeded:
         "Na tomto počítači není potřeba, protože integrovaný kontejner funguje.",
       disclosure:
-        "Záložní sandbox vyžaduje jednorázový krok s oprávněním správce, Připravit tento počítač, který je nutné opakovat po každém restartu. Během běhu nástroje mu Unsloth udělí dočasný přístup ke složkám, které potřebuje. MXC je stále jen ve verzi preview a nepředstavuje bezpečnostní hranici.",
+        "Záložní sandbox vyžaduje jednorázový krok s oprávněním správce, Připravit tento počítač, který je nutné opakovat po každém restartu. Během běhu nástroje mu Unsloth+ udělí dočasný přístup ke složkám, které potřebuje. MXC je stále jen ve verzi preview a nepředstavuje bezpečnostní hranici.",
       lockedDacl: "Nastaveno proměnnou UNSLOTH_MXC_ALLOW_DACL_FALLBACK",
       grantsLabel: "Rychlejší spouštění nástrojů",
       grantsDescription:
-        "Mezi voláními zachová přístup jen pro čtení k vlastním složkám běhového prostředí Unsloth. Po vypnutí se každé volání spustí o několik sekund pomaleji.",
+        "Mezi voláními zachová přístup jen pro čtení k vlastním složkám běhového prostředí Unsloth+. Po vypnutí se každé volání spustí o několik sekund pomaleji.",
       lockedGrants: "Nastaveno proměnnou UNSLOTH_MXC_PERSISTENT_READ_GRANTS",
       memoryLabel: "Limit paměti",
       memoryDescription:
@@ -2740,7 +2740,7 @@ export const cs = {
       prepDeclined: "Výzva k udělení oprávnění správce byla odmítnuta.",
       prepFailed: "Příprava se nezdařila.",
       setupLabel: "Sandbox operačního systému",
-      setupCommandHint: "Spusťte toto na počítači, na kterém běží Unsloth:",
+      setupCommandHint: "Spusťte toto na počítači, na kterém běží Unsloth+:",
       macosBuiltIn:
         "macOS má integrovaný sandbox, takže není nutné nic instalovat.",
       setupKeywords:
@@ -2775,13 +2775,13 @@ export const cs = {
       levelHighShort:
         "Přidává izolaci operačního systému pro Python a Terminál",
       levelHighFolderShort: "Ve složce tohoto projektu vypnuto. Zapnete v nastavení projektu",
-      editorMcpWarning: "{name} MCP spouští kód s oprávněními této aplikace mimo sandbox Unsloth, i když je úroveň sandboxu vysoká. Kód může přistupovat k souborům mimo váš projekt.",
+      editorMcpWarning: "{name} MCP spouští kód s oprávněními této aplikace mimo sandbox Unsloth+, i když je úroveň sandboxu vysoká. Kód může přistupovat k souborům mimo váš projekt.",
       levelLowShort: "Pouze software. Rizikový kód se nejprve zeptá",
       levelFullAccessNote:
         "Úplný přístup vypíná sandbox. Toto nastavení začne znovu platit, když zvolíte jinou úroveň.",
       learnMore: "Další informace",
       managedNote:
-        "Sandbox operačního systému nastavuje vlastník tohoto serveru Unsloth.",
+        "Sandbox operačního systému nastavuje vlastník tohoto serveru Unsloth+.",
       trustedFoldersTitle: "Důvěryhodné složky",
       trustedFoldersLabel: "Spouštět bez ptaní",
       trustedFoldersDescription: "Python a Terminál mohou číst a spouštět soubory v těchto složkách bez žádosti o schválení, pouze ve vašich vlastních chatech. Zápis do nich se stále ptá. Jedna složka na řádek.",
@@ -2813,7 +2813,7 @@ export const cs = {
         loadError: "Nastavení sítě se nepodařilo načíst.",
         saveError: "Nastavení sítě se nepodařilo uložit.",
         recentLabel: "Nedávná připojení",
-        recentDescription: "Weby, ke kterým se Python a Terminál pokusily připojit od spuštění Unsloth, v režimech Ptát se a Jen povolené.",
+        recentDescription: "Weby, ke kterým se Python a Terminál pokusily připojit od spuštění Unsloth+, v režimech Ptát se a Jen povolené.",
         recentRefused: "Odmítnuto",
         recentSent: "Odesláno {size}",
         recentAllow: "Povolit",
@@ -2822,7 +2822,7 @@ export const cs = {
       },
     },
     debugging: {
-      description: "Čtěte protokoly Unsloth, aniž byste opustili aplikaci.",
+      description: "Čtěte protokoly Unsloth+, aniž byste opustili aplikaci.",
       logSection: "Soubor protokolu",
       source: "Soubor protokolu",
       sourceHint:
@@ -2873,9 +2873,9 @@ export const cs = {
       openLogsFolderFailed: "Složku protokolů se nepodařilo otevřít.",
       exportFailed: "Protokoly se nepodařilo stáhnout.",
       exportTooOld:
-        "Spuštěný backend Unsloth je příliš starý na export protokolů. Aktualizujte backend a restartujte ho.",
+        "Spuštěný backend Unsloth+ je příliš starý na export protokolů. Aktualizujte backend a restartujte ho.",
       exportForbidden:
-        "Stažení všech protokolů vyžaduje přihlášenou relaci Unsloth. Klíč API nestačí.",
+        "Stažení všech protokolů vyžaduje přihlášenou relaci Unsloth+. Klíč API nestačí.",
       keywords:
         "ladění protokol protokoly chyba chyby pád selhání trasování zásobníku řešení potíží diagnostika debug log logs error crash traceback stack trace troubleshoot failed",
     },
@@ -2885,15 +2885,15 @@ export const cs = {
       dictation: {
         audioUploadTitle: "Diktovat pomocí nahrávky",
         audioUploadDescription:
-          "Pro přímé nahrávání v Unsloth vyžaduje prohlížeč zabezpečené připojení (HTTPS). Na tomto připojení HTTP místo toho použijte diktafon v telefonu nebo vyberte uloženou nahrávku. Server Unsloth zvuk přepíše a text přidá do vaší zprávy.",
+          "Pro přímé nahrávání v Unsloth+ vyžaduje prohlížeč zabezpečené připojení (HTTPS). Na tomto připojení HTTP místo toho použijte diktafon v telefonu nebo vyberte uloženou nahrávku. Server Unsloth+ zvuk přepíše a text přidá do vaší zprávy.",
         audioUploadChooseFile: "Vybrat nahrávku",
         audioUploadRecord: "Nahrát zvuk",
         audioUploadIphoneHint:
           "Na iPhonu uložte nahrávku z aplikace Diktafon nebo jiné nahrávací aplikace a potom ji vyberte zde.",
         audioUploadServerModelNote:
-          "Tato nahrávka používá místní model zobrazený výše na serveru Unsloth, i když běžné diktování používá jiný modul.",
+          "Tato nahrávka používá místní model zobrazený výše na serveru Unsloth+, i když běžné diktování používá jiný modul.",
         audioUploadAutomatic: "Automaticky",
-        audioUploadModelReady: "Připraveno na tomto serveru Unsloth",
+        audioUploadModelReady: "Připraveno na tomto serveru Unsloth+",
         audioUploadRetryTitle: "Nepodařilo se přepsat: {file}",
         audioUploadRetry: "Zkusit přepis znovu",
         audioUploadChooseModel:
@@ -2910,7 +2910,7 @@ export const cs = {
         audioUploadCancel: "Zrušit přepis",
         audioUploadTranscribing: "Přepisování zvuku…",
         recordingTranscribe: "Přepsat nahrávku",
-        recordingDescription: "{file} se na vašem serveru Unsloth převede na text a připojí ke zprávě. Dlouhé nahrávky mohou trvat několik minut. Přepis se uloží i na stránce Zvuk.",
+        recordingDescription: "{file} se na vašem serveru Unsloth+ převede na text a připojí ke zprávě. Dlouhé nahrávky mohou trvat několik minut. Přepis se uloží i na stránce Zvuk.",
         recordingPercent: "Přepisování {percent} %",
         recordingPercentLeft: "Přepisování {percent} %, zbývá asi {minutes} min",
         recordingStopped: "Přepis se zastavil, protože jste přešli do jiného chatu.",
@@ -3015,7 +3015,7 @@ export const cs = {
           "Povolte přístup k mikrofonu, aby se zobrazily názvy zařízení",
         allowMicrophone: "Povolit mikrofon",
         micAccessBlocked:
-          "Přístup k mikrofonu byl zablokován. Povolte přístup k mikrofonu pro tuto stránku Unsloth a zkuste to znovu.",
+          "Přístup k mikrofonu byl zablokován. Povolte přístup k mikrofonu pro tuto stránku Unsloth+ a zkuste to znovu.",
         micAccessBlockedDesktop:
           "Přístup k mikrofonu byl zablokován. Zkuste to znovu a zvolte Povolit, nebo mikrofon povolte v nastavení soukromí systému.",
         micAccessUnsupported:
@@ -3092,7 +3092,7 @@ export const cs = {
         engineStudioDescription:
           "Mluví pomocí modelu načteného v části Zvuk",
         engineSystem: "Systémové hlasy",
-        engineStudio: "Model Unsloth",
+        engineStudio: "Model Unsloth+",
         engineCustom: "Vlastní koncový bod",
         engineCustomDescription:
           "Server TTS kompatibilní s OpenAI ze sekce Poskytovatelé modelů (např. Kokoro)",
@@ -3132,7 +3132,7 @@ export const cs = {
     },
     general: {
       title: "Obecné",
-      description: "Globální předvolby pro Unsloth.",
+      description: "Globální předvolby pro Unsloth+.",
       account: "Účet",
       huggingFaceToken: "Token Hugging Face",
       huggingFaceTokenDescription:
@@ -3143,7 +3143,7 @@ export const cs = {
       checkingToken: "Kontrola tokenu...",
       tokenValidated: "Token byl ověřen",
       password: "Heslo",
-      passwordDescription: "Změňte heslo k tomuto účtu Unsloth.",
+      passwordDescription: "Změňte heslo k tomuto účtu Unsloth+.",
       passwordDialog: {
         trigger: "Změnit heslo",
         title: "Změnit heslo",
@@ -3152,7 +3152,7 @@ export const cs = {
         setTrigger: "Nastavit vzdálené heslo",
         setTitle: "Nastavit vzdálené heslo",
         setDescription:
-          "Zvolte heslo, kterým se vzdálené prohlížeče přihlašují jako unsloth (minimální počet znaků: {minLength}). Aplikace Unsloth Desktop se bude i nadále přihlašovat automaticky.",
+          "Zvolte heslo, kterým se vzdálené prohlížeče přihlašují jako unsloth (minimální počet znaků: {minLength}). Aplikace Unsloth+ Desktop se bude i nadále přihlašovat automaticky.",
         setSubmit: "Nastavit heslo",
         setting: "Nastavování...",
         setDone: "Heslo bylo nastaveno.",
@@ -3177,7 +3177,7 @@ export const cs = {
       mlWarmup: {
         sectionTitle: "Výkon při spuštění",
         description: "Připravte vybrané funkce pro rychlejší první použití. Všechny možnosti jsou ve výchozím nastavení vypnuté. Mohou načítat sdílené závislosti a zvyšovat využití RAM při nečinnosti.",
-        restartRequired: "Změny se projeví po restartování Unsloth.",
+        restartRequired: "Změny se projeví po restartování Unsloth+.",
         hardwareLabel: "Detekce hardwaru",
         hardwareDescription: "Detekovat GPU a připravit PyTorch.",
         textLabel: "Textové modely",
@@ -3274,7 +3274,7 @@ export const cs = {
           "kv cache mezipaměť kontext výměna obnovení obrázek video",
         apiOnly: "Uvolňovat jen modely načtené přes API",
         apiOnlyDescription:
-          "Uvolnění při nečinnosti ponechá v paměti model, který jste načetli z Unsloth, a uvolní jen ty, které načetl požadavek API.",
+          "Uvolnění při nečinnosti ponechá v paměti model, který jste načetli z Unsloth+, a uvolní jen ty, které načetl požadavek API.",
       },
       modelAliases: {
         sectionTitle: "Aliasy modelů (OpenAI API)",
@@ -3292,11 +3292,11 @@ export const cs = {
         loadError: "Aliasy modelů se nepodařilo načíst.",
         saveError: "Aliasy modelů se nepodařilo uložit.",
         contextLength: "Délka kontextu",
-        contextLengthHint: "Kolik tokenů model pojme. Automaticky se použije vaše uložené nastavení spuštění pro tento model, pokud nějaké máte; jinak Unsloth přizpůsobí kontext vaší paměti.",
+        contextLengthHint: "Kolik tokenů model pojme. Automaticky se použije vaše uložené nastavení spuštění pro tento model, pokud nějaké máte; jinak Unsloth+ přizpůsobí kontext vaší paměti.",
         kvCacheType: "Typ mezipaměti KV",
-        kvCacheTypeHint: "Přesnost uložení cache pozornosti. q8_0 nebo q4_0 vejdou do paměti delší kontext za cenu mírné ztráty kvality. Automaticky se použije vaše uložené nastavení spuštění pro tento model, pokud nějaké máte; jinak Unsloth zvolí výchozí hodnotu.",
+        kvCacheTypeHint: "Přesnost uložení cache pozornosti. q8_0 nebo q4_0 vejdou do paměti delší kontext za cenu mírné ztráty kvality. Automaticky se použije vaše uložené nastavení spuštění pro tento model, pokud nějaké máte; jinak Unsloth+ zvolí výchozí hodnotu.",
         speculativeDecoding: "Spekulativní dekódování",
-        speculativeDecodingHint: "Předem navrhuje tokeny a tím zrychluje generování. Automaticky se použije vaše uložené nastavení spuštění pro tento model, pokud nějaké máte; jinak Unsloth zvolí výchozí hodnotu.",
+        speculativeDecodingHint: "Předem navrhuje tokeny a tím zrychluje generování. Automaticky se použije vaše uložené nastavení spuštění pro tento model, pokud nějaké máte; jinak Unsloth+ zvolí výchozí hodnotu.",
         savedSetting: "Automaticky",
         loadSettings: "Nastavení načtení",
         fillFromSaved: "Vyplnit z uloženého nastavení",
@@ -3360,7 +3360,7 @@ export const cs = {
         fahrenheit: "Teploty ve stupních Fahrenheita",
         fahrenheitDescription: "Zobrazovat teploty CPU a GPU v °F místo °C.",
         time: "Čas",
-        timeDescription: "Formát hodin a časové pásmo pro všechny časy zobrazené v Unsloth.",
+        timeDescription: "Formát hodin a časové pásmo pro všechny časy zobrazené v Unsloth+.",
         timeZoneSystem: "Podle systému",
         timeZoneSearch: "Hledat časová pásma",
         timeZoneNoResults: "Žádná odpovídající časová pásma",
@@ -3388,24 +3388,24 @@ export const cs = {
       },
       startup: {
         sectionTitle: "Spuštění",
-        launchAtLogin: "Spouštět Unsloth po přihlášení",
+        launchAtLogin: "Spouštět Unsloth+ po přihlášení",
         launchAtLoginDescription:
-          "Spustit Unsloth na pozadí, když se přihlásíte. Zůstane na řádku nabídek nebo v oznamovací oblasti, dokud ho neotevřete.",
+          "Spustit Unsloth+ na pozadí, když se přihlásíte. Zůstane na řádku nabídek nebo v oznamovací oblasti, dokud ho neotevřete.",
         closeToTray: "Zavírat do oznamovací oblasti",
         closeToTrayDescription:
-          "Po zavření hlavního okna nechat Unsloth a jeho server běžet na pozadí.",
+          "Po zavření hlavního okna nechat Unsloth+ a jeho server běžet na pozadí.",
         closeToTraySaveError:
           "Nastavení zavírání do oznamovací oblasti se nepodařilo aktualizovat.",
         menuBarIcon: "Zobrazovat na řádku nabídek",
         menuBarIconDescription:
-          "Zobrazovat ikonu Unsloth na řádku nabídek macOS. Když je skrytá, zůstává Unsloth místo toho v Docku, i když se spouští po přihlášení.",
+          "Zobrazovat ikonu Unsloth+ na řádku nabídek macOS. Když je skrytá, zůstává Unsloth+ místo toho v Docku, i když se spouští po přihlášení.",
         menuBarIconSaveError:
           "Nastavení ikony na řádku nabídek se nepodařilo aktualizovat.",
         hideFromDock: "Skrýt z Docku",
         hideFromDockDescription:
-          "Odebere ikonu z Docku a položku z Cmd-Tab, když je okno Unsloth zavřené, takže Unsloth běží z řádku nabídek. Při otevřeném okně se vrátí.",
+          "Odebere ikonu z Docku a položku z Cmd-Tab, když je okno Unsloth+ zavřené, takže Unsloth+ běží z řádku nabídek. Při otevřeném okně se vrátí.",
         hideFromDockNeedsMenuBar:
-          "Nejprve zapněte Zobrazovat na řádku nabídek: bez ikony na řádku nabídek je ikona v Docku jedinou cestou zpět do Unsloth.",
+          "Nejprve zapněte Zobrazovat na řádku nabídek: bez ikony na řádku nabídek je ikona v Docku jedinou cestou zpět do Unsloth+.",
         hideFromDockSaveError:
           "Nastavení skrytí z Docku se nepodařilo aktualizovat.",
         loadError: "Nastavení spouštění po přihlášení se nepodařilo načíst.",
@@ -3426,7 +3426,7 @@ export const cs = {
         sectionTitle: "Napájení",
         keepAwake: "Nechat počítač vzhůru",
         keepAwakeDescription:
-          "Zabrání tomu, aby počítač sám přešel do režimu spánku, dokud běží Unsloth. Displej se může i tak vypnout.",
+          "Zabrání tomu, aby počítač sám přešel do režimu spánku, dokud běží Unsloth+. Displej se může i tak vypnout.",
         keepAwakeKeywords: "spánek uspání hibernace úspora napájení sleep caffeinate",
         loadError: "Nastavení nechat počítač vzhůru se nepodařilo načíst.",
         saveError: "Nastavení nechat počítač vzhůru se nepodařilo aktualizovat.",
@@ -3436,10 +3436,10 @@ export const cs = {
         sourceDescription:
           "Kde centrum modelů vyhledává a odkud stahuje. Pokud je Hugging Face ve vaší síti blokovaný nebo pomalý, zvolte ModelScope.",
         sourceFallback:
-          "ModelScope se nepodařilo spustit, proto se používá Hugging Face. Zkontrolujte protokoly Unsloth.",
+          "ModelScope se nepodařilo spustit, proto se používá Hugging Face. Zkontrolujte protokoly Unsloth+.",
         autoSourceTitle: "Zdroj modelů byl přepnut na ModelScope",
         autoSourceDescription:
-          "Hugging Face je ve vaší oblasti často pomalý nebo blokovaný, proto Unsloth nyní stahuje modely z ModelScope.",
+          "Hugging Face je ve vaší oblasti často pomalý nebo blokovaný, proto Unsloth+ nyní stahuje modely z ModelScope.",
         autoSourceAction: "Otevřít nastavení zdroje modelů",
         sectionTitle: "Centrum modelů",
         endpoint: "Koncový bod Hugging Face",
@@ -3568,7 +3568,7 @@ export const cs = {
         menuSubtitle: "Pohání vyhledávání v souborech",
         device: "Zařízení pro embedding",
         deviceDescription:
-          "Kde běží embeddingový model, platí pro všechny modely. GPU indexuje velké sady dokumentů rychleji, ale část VRAM zůstává obsazená až do restartu Unsloth.",
+          "Kde běží embeddingový model, platí pro všechny modely. GPU indexuje velké sady dokumentů rychleji, ale část VRAM zůstává obsazená až do restartu Unsloth+.",
         deviceAuto: "Automaticky",
         deviceCpu: "CPU",
         deviceGpu: "GPU",
@@ -3642,14 +3642,14 @@ export const cs = {
         action: "Obnovit předvolby",
         confirmTitle: "Obnovit všechny místní předvolby?",
         confirmDescription:
-          "Vymaže předvolby uložené jen místně a znovu načte Unsloth. Chaty, přístup k API a nastavení uložená v databázi zůstanou zachovány.",
+          "Vymaže předvolby uložené jen místně a znovu načte Unsloth+. Chaty, přístup k API a nastavení uložená v databázi zůstanou zachovány.",
         confirmAction: "Obnovit a znovu načíst",
       },
       devices: {
         label: "Přihlášená zařízení",
         description: "Prohlížeče a aplikace přihlášené k tomuto účtu.",
         current: "Toto zařízení",
-        desktopApp: "Unsloth Desktop",
+        desktopApp: "Unsloth+ Desktop",
         browserOn: "{browser} v systému {system}",
         unknown: "Neznámé zařízení",
         lastUsed: "Naposledy aktivní {when}",
@@ -3662,11 +3662,11 @@ export const cs = {
       network: {
         sectionTitle: "Síť",
         proxy: "Proxy",
-        proxyDescription: "Jak se Unsloth připojuje k internetu při stahování, vyhledávání na webu a práci s cloudovými modely.",
+        proxyDescription: "Jak se Unsloth+ připojuje k internetu při stahování, vyhledávání na webu a práci s cloudovými modely.",
         system: "Systémová",
         custom: "Vlastní",
         none: "Bez proxy",
-        overridesInherited: "Použije se místo proxy, se kterou byl Unsloth spuštěn.",
+        overridesInherited: "Použije se místo proxy, se kterou byl Unsloth+ spuštěn.",
         address: "Adresa proxy",
         bypass: "Nepoužívat proxy pro",
         bypassDescription: "Weby oddělte čárkami. Tento počítač se vynechává vždy.",
@@ -3674,20 +3674,20 @@ export const cs = {
         testing: "Testuje se…",
         okProxy: "Připojeno přes proxy za {ms} ms",
         okDirect: "Připojeno přímo za {ms} ms",
-        restart: "Aby se změna projevila všude, restartujte Unsloth.",
+        restart: "Aby se změna projevila všude, restartujte Unsloth+.",
         saveError: "Nastavení sítě se nepodařilo uložit",
         keywords: "http_proxy https_proxy proxy vpn firewall corporate",
       },
     },
     profile: {
       title: "Účet",
-      description: "Jak se váš profil zobrazuje v Unsloth.",
+      description: "Jak se váš profil zobrazuje v Unsloth+.",
       changePicture: "Změnit profilový obrázek",
       uploadPhoto: "Nahrát fotku",
       removePhoto: "Odebrat",
       pictureOptions: "Možnosti profilového obrázku",
       displayName: "Zobrazované jméno",
-      nickname: "Jak vás má Unsloth oslovovat?",
+      nickname: "Jak vás má Unsloth+ oslovovat?",
       nicknamePlaceholder: "Přezdívka",
       nicknameSaved: "Preferované jméno bylo uloženo",
       avatarShape: "Tvar avataru",
@@ -3719,12 +3719,12 @@ export const cs = {
       stats: {
         title: "Vaše statistiky",
         subtitle:
-          "Vše níže se počítá z vaší vlastní historie. Nic se neshromažďuje ani neodesílá společnosti Unsloth.",
+          "Vše níže se počítá z vaší vlastní historie. Nic se neshromažďuje ani neodesílá společnosti Unsloth+.",
         retry: "Zkusit znovu",
         exportCsv: "Exportovat CSV",
         exportError: "Využití tokenů se nepodařilo exportovat",
         privacyNote:
-          "Statistiky se počítají z místní historie chatů, využití API a trénování, kterou uchovává vaše instalace Unsloth. Prompty, odpovědi a klíče API se pro statistiky nikdy neukládají. Nic se neodesílá společnosti Unsloth ani žádné třetí straně.",
+          "Statistiky se počítají z místní historie chatů, využití API a trénování, kterou uchovává vaše instalace Unsloth+. Prompty, odpovědi a klíče API se pro statistiky nikdy neukládají. Nic se neodesílá společnosti Unsloth+ ani žádné třetí straně.",
         emptyChats:
           "Zatím žádné využití chatu ani API. Zahajte konverzaci nebo odešlete ověřený požadavek na místní API a vaše statistiky se zde zobrazí.",
         lifetimeTokens: "Tokeny celkem",
@@ -3756,7 +3756,7 @@ export const cs = {
         tokensIn: "Odeslané tokeny",
         tokensOut: "Vygenerované tokeny",
         totalTokens: "Tokeny celkem",
-        studioChatTokens: "Tokeny Unsloth Chat",
+        studioChatTokens: "Tokeny Unsloth+ Chat",
         apiTokens: "Tokeny API",
         cachedTokens: "Tokeny z mezipaměti",
         cachedValue: "{tokens} ({percent} % vstupu)",
@@ -3791,7 +3791,7 @@ export const cs = {
         description: "Tuto sezónu zobrazí sváteční řádek v postranním panelu.",
       },
       title: "Vzhled",
-      description: "Jak Unsloth vypadá v tomto zařízení.",
+      description: "Jak Unsloth+ vypadá v tomto zařízení.",
       themeFile: {
         title: "Soubor motivu",
         importLabel: "Importovat motiv",
@@ -3819,7 +3819,7 @@ export const cs = {
         undone: "Předchozí vzhled byl obnoven",
         undoneWithoutBackground: "Předchozí vzhled byl obnoven, ale obrázek pozadí se nepodařilo vrátit.",
         fileTooLarge: "Tento soubor je příliš velký na to, aby byl motivem.",
-        fileInvalid: "Tento soubor není platný motiv Unsloth.",
+        fileInvalid: "Tento soubor není platný motiv Unsloth+.",
         copyCode: "Kopírovat nebo exportovat vlastní motiv",
         copyAction: "Kopírovat",
         copyNeedsFile: "Písma a obrázek na pozadí lze uložit jen do exportovaného souboru.",
@@ -3827,10 +3827,10 @@ export const cs = {
         copied: "Motiv zkopírován. Vložte ho do Importovat motiv a získáte ho zpět.",
         copyFailed: "Motiv se nepodařilo zkopírovat.",
         importCode: "Importovat motiv",
-        pasteDescription: "Vložte motiv zkopírovaný z Unsloth nebo vyberte soubor motivu.",
+        pasteDescription: "Vložte motiv zkopírovaný z Unsloth+ nebo vyberte soubor motivu.",
         pastePlaceholder: "unsloth-theme-v1:{...}",
         pasteContinue: "Pokračovat",
-        codeInvalid: "Toto není motiv zkopírovaný z Unsloth.",
+        codeInvalid: "Toto není motiv zkopírovaný z Unsloth+.",
         change: {
           palette: "Barevný motiv",
           colors: "Barvy a kontrast",
@@ -3843,7 +3843,7 @@ export const cs = {
           background: "Obrázek na pozadí",
         },
         warning: {
-          newerVersion: "Vytvořeno novější verzí Unsloth. Nastavení, která tato verze nezná, byla přeskočena.",
+          newerVersion: "Vytvořeno novější verzí Unsloth+. Nastavení, která tato verze nezná, byla přeskočena.",
           unknownPalette: "Neznámý barevný motiv „{palette}“, místo něj se použije Standardní.",
           unknown: "Přeskočeno neznámé nastavení: {path}",
           invalid: "Nahrazena neplatná hodnota: {path}",
@@ -3855,28 +3855,28 @@ export const cs = {
         sectionTitle: "Vykreslování",
         label: "Vykreslování pomocí GPU",
         description:
-          "Vykreslovat Unsloth pomocí grafické karty. Možnost Automaticky ji použije tam, kde je známo, že funguje. Změny se projeví po restartu Unsloth.",
+          "Vykreslovat Unsloth+ pomocí grafické karty. Možnost Automaticky ji použije tam, kde je známo, že funguje. Změny se projeví po restartu Unsloth+.",
         auto: "Automaticky",
         on: "Zapnuto",
         off: "Vypnuto",
         oldWebkitWarning:
-          "WebKitGTK {version} na Waylandu: vykreslování pomocí GPU může při spuštění na NVIDIA se zlomkovým škálováním spadnout (chyba WebKitu 280210). Pokud k tomu dojde, Unsloth se sám vrátí k vykreslování pomocí CPU. Na WebKitGTK 2.50.4 nepřineslo žádné měřitelné zrychlení (v obou případech 8 fps), proto se zde možnost Zapnuto nedoporučuje.",
+          "WebKitGTK {version} na Waylandu: vykreslování pomocí GPU může při spuštění na NVIDIA se zlomkovým škálováním spadnout (chyba WebKitu 280210). Pokud k tomu dojde, Unsloth+ se sám vrátí k vykreslování pomocí CPU. Na WebKitGTK 2.50.4 nepřineslo žádné měřitelné zrychlení (v obou případech 8 fps), proto se zde možnost Zapnuto nedoporučuje.",
         oldDriverWarning:
-          "Ovladač NVIDIA {version} na X11: Unsloth ponechá vykreslování pomocí GPU vypnuté, dokud nebude ovladač ve verzi 590 nebo novější. Starší ovladače při každém snímku ztrácejí jeden popisovač souboru a okno se během několika minut přestane vykreslovat.",
+          "Ovladač NVIDIA {version} na X11: Unsloth+ ponechá vykreslování pomocí GPU vypnuté, dokud nebude ovladač ve verzi 590 nebo novější. Starší ovladače při každém snímku ztrácejí jeden popisovač souboru a okno se během několika minut přestane vykreslovat.",
         fallbackNote:
-          "Vykreslování pomocí GPU v tomto systému při spuštění spadlo, proto Unsloth používá vykreslování pomocí CPU.",
+          "Vykreslování pomocí GPU v tomto systému při spuštění spadlo, proto Unsloth+ používá vykreslování pomocí CPU.",
         tryAgain: "Zkusit GPU znovu",
         envOverride:
           "Nastaveno proměnnou prostředí {name}. Dokud ji neodstraníte, nemá toto nastavení žádný vliv.",
         macNote:
           "macOS vždy vykresluje pomocí GPU. WebKit nemá žádný podporovaný přepínač, jak to vypnout.",
-        restartPending: "Změny se projeví po restartu Unsloth.",
+        restartPending: "Změny se projeví po restartu Unsloth+.",
         restartNow: "Restartovat nyní",
         loadError: "Nastavení vykreslování pomocí GPU se nepodařilo načíst.",
         saveError: "Nastavení vykreslování pomocí GPU se nepodařilo uložit.",
-        restartError: "Unsloth se nepodařilo restartovat.",
+        restartError: "Unsloth+ se nepodařilo restartovat.",
         releaseMemory: "Uvolňovat nepoužívanou VRAM",
-        releaseMemoryDescription: "Ovladač NVIDIA si ponechává VRAM, kterou už Unsloth nepotřebuje. Tato volba ji vrací, takže modelům zbude víc. Přidá pravidlo ovladače do ~/.nv, které platí i pro ostatní aplikace WebKitGTK.",
+        releaseMemoryDescription: "Ovladač NVIDIA si ponechává VRAM, kterou už Unsloth+ nepotřebuje. Tato volba ji vrací, takže modelům zbude víc. Přidá pravidlo ovladače do ~/.nv, které platí i pro ostatní aplikace WebKitGTK.",
       },
       theme: {
         title: "Vizuální styl",
@@ -3889,8 +3889,9 @@ export const cs = {
       palette: {
         label: "Motiv",
         description:
-          "Barvy používané v celém Unsloth, ve světlém i tmavém režimu.",
-        standard: "Standardní",
+          "Barvy používané v celém Unsloth+, ve světlém i tmavém režimu.",
+        		"unsloth-plus": "Unsloth+",
+		standard: "Standardní",
         moreThemes: "Další motivy",
         christmas: "Veselé svátky",
         winter: "Zimní motivy",
@@ -3986,7 +3987,7 @@ export const cs = {
         uiFontSize: {
           label: "Velikost písma rozhraní",
           description:
-            "Upravit základní velikost používanou v rozhraní Unsloth.",
+            "Upravit základní velikost používanou v rozhraní Unsloth+.",
         },
         codeFontSize: {
           label: "Velikost písma kódu",
@@ -4019,7 +4020,7 @@ export const cs = {
       language: {
         title: "Jazyk",
         label: "Jazyk zobrazení",
-        description: "Jazyk, který Unsloth používá.",
+        description: "Jazyk, který Unsloth+ používá.",
         autoDetect: "Rozpoznat automaticky",
         search: "Hledat jazyky",
         noResults: "Žádné odpovídající jazyky",
@@ -4051,7 +4052,7 @@ export const cs = {
     },
     resources: {
       title: "Systém a modul",
-      description: "Sledujte hardware a úložiště tohoto serveru Unsloth.",
+      description: "Sledujte hardware a úložiště tohoto serveru Unsloth+.",
       liveUpdates: "Živé aktualizace",
       floatingWindow: "Plovoucí okno",
       monitorPage: "Stránka Monitor",
@@ -4063,7 +4064,7 @@ export const cs = {
       monitorWindowUnit: "min",
       showFloatingWindow: "Zobrazit plovoucí okno",
       showFloatingWindowDescription:
-        "Zobrazovat využití CPU, RAM a GPU na obrazovce nad Unsloth.",
+        "Zobrazovat využití CPU, RAM a GPU na obrazovce nad Unsloth+.",
       liveMonitor: {
         title: "Živé sledování",
         apiTitle: "Sledování API",
@@ -4082,11 +4083,11 @@ export const cs = {
         otherApps: "Ostatní aplikace",
         otherInUse: "Ostatní využití",
         freeLabel: "Volné",
-        unslothApp: "Aplikace Unsloth",
-        unslothShare: "Zobrazit podíl Unsloth",
-        unslothShareDescription: "Rozdělí paměť na to, co používá Unsloth, co používají ostatní aplikace a co je volné.",
+        unslothApp: "Aplikace Unsloth+",
+        unslothShare: "Zobrazit podíl Unsloth+",
+        unslothShareDescription: "Rozdělí paměť na to, co používá Unsloth+, co používají ostatní aplikace a co je volné.",
         modelBreakdown: "Rozpis podle modelu",
-        modelBreakdownDescription: "Rozdělí část paměťového pruhu patřící Unsloth na jednotlivé načtené modely a zbytek aplikace.",
+        modelBreakdownDescription: "Rozdělí část paměťového pruhu patřící Unsloth+ na jednotlivé načtené modely a zbytek aplikace.",
         autoOpen: "Automaticky otevírat plovoucí sledování",
         autoOpenDescription: "Když dorazí provoz API, otevře malý panel.",
         cpu: "CPU",
@@ -4126,7 +4127,7 @@ export const cs = {
         sharedWithSystemRam: "Sdíleno se systémovou RAM",
         estimatedAvailable: "Odhadem k dispozici: {value}",
         alsoSystemRam: "Může si navíc půjčit až {value} systémové RAM",
-        llamaCppBuild: "Unsloth optimized llama.cpp, sestavení {backend}",
+        llamaCppBuild: "Unsloth+ optimized llama.cpp, sestavení {backend}",
         ggufInference: "Paměť modelů GGUF",
         unavailable: "nedostupné",
         detecting: "Hledání GPU...",
@@ -4166,27 +4167,27 @@ export const cs = {
         title: "Inferenční modul GGUF",
         label: "Výpočetní backend",
         description:
-          "Backend, který Unsloth optimized llama.cpp používá ke spouštění modelů GGUF.",
-        runningOn: "Unsloth optimized llama.cpp aktuálně běží na: {backend}.",
-        hint: "Nainstaluje sestavení Unsloth optimized llama.cpp pro tento backend a zachová ho i při aktualizacích. Hodí se, když automatická volba padá nebo ji ovladač vašeho GPU nepodporuje. Zobrazují se jen backendy, pro které existuje sestavení pro tento počítač; trénování to neovlivní.",
+          "Backend, který Unsloth+ optimized llama.cpp používá ke spouštění modelů GGUF.",
+        runningOn: "Unsloth+ optimized llama.cpp aktuálně běží na: {backend}.",
+        hint: "Nainstaluje sestavení Unsloth+ optimized llama.cpp pro tento backend a zachová ho i při aktualizacích. Hodí se, když automatická volba padá nebo ji ovladač vašeho GPU nepodporuje. Zobrazují se jen backendy, pro které existuje sestavení pro tento počítač; trénování to neovlivní.",
         autoWith: "Automaticky ({backend})",
         unavailableOption: "{backend} ({reason})",
         unavailableHint: "{backend}: {hint}",
         unavailable: {
           rocmNotInstalled: "ROCm není nainstalován",
           rocmNoAccess: "bez přístupu ke GPU",
-          otherRelease: "vyžaduje aktualizaci Unsloth optimized llama.cpp",
+          otherRelease: "vyžaduje aktualizaci Unsloth+ optimized llama.cpp",
           checkFailed: "nelze ověřit",
           noBuild: "pro tento počítač není k dispozici build",
         },
         apply: "Použít",
         applying: "Instalace...",
         applyHint:
-          "Stáhne nové sestavení a restartuje Unsloth optimized llama.cpp. Načtený model bude uvolněn.",
+          "Stáhne nové sestavení a restartuje Unsloth+ optimized llama.cpp. Načtený model bude uvolněn.",
         applyHintWithSize:
-          "Stáhne {size} a restartuje Unsloth optimized llama.cpp. Načtený model bude uvolněn.",
-        switchedTo: "Unsloth optimized llama.cpp nyní běží na: {backend}.",
-        switchFailed: "Backend Unsloth optimized llama.cpp se nepodařilo změnit.",
+          "Stáhne {size} a restartuje Unsloth+ optimized llama.cpp. Načtený model bude uvolněn.",
+        switchedTo: "Unsloth+ optimized llama.cpp nyní běží na: {backend}.",
+        switchFailed: "Backend Unsloth+ optimized llama.cpp se nepodařilo změnit.",
         switchInterrupted: "Přepnutí bylo přerušeno před dokončením.",
         envLocked:
           "Nastaveno na {backend} proměnnou prostředí UNSLOTH_LLAMA_CPP_BACKEND, která má přednost před tímto nastavením.",
@@ -4196,7 +4197,7 @@ export const cs = {
           hint: "Vyberte složku llama.cpp, která obsahuje llama-server, nebo sestavení, kde je v build/bin. Vlastní běhové prostředí se používá pro chat GGUF, embeddingy a podporované hlasové modely. Proměnné prostředí mají stále přednost.",
           automatic: "Automaticky (přibalené)",
           bundled:
-            "Používá běhové prostředí Unsloth optimized llama.cpp nainstalované aplikací Unsloth.",
+            "Používá běhové prostředí Unsloth+ optimized llama.cpp nainstalované aplikací Unsloth+.",
           active:
             "Při příštím načtení modelu se použije váš vlastní llama-server.",
           environmentManaged: "Spravováno proměnnou prostředí {variable}.",
@@ -4222,9 +4223,9 @@ export const cs = {
         },
         unsupported: {
           notInstalled:
-            "Nebyla nalezena žádná spravovaná instalace Unsloth optimized llama.cpp, takže není co přepnout.",
+            "Nebyla nalezena žádná spravovaná instalace Unsloth+ optimized llama.cpp, takže není co přepnout.",
           localLink:
-            "llama.cpp je místní adresář, který jste sami propojili, takže ho Unsloth nenahradí.",
+            "llama.cpp je místní adresář, který jste sami propojili, takže ho Unsloth+ nenahradí.",
           sourceBuild:
             "Tato llama.cpp byla sestavena ze zdrojového kódu, takže její backend odsud nelze přepnout.",
           customPath:
@@ -4235,7 +4236,7 @@ export const cs = {
             "Kontroly aktualizací jsou vypnuté (UNSLOTH_DISABLE_UPDATE_CHECK=1), takže se dostupné backendy nevyhledávají.",
         },
         llamaBackendKeywords:
-          "Unsloth optimized llama.cpp backend gguf inference cuda rocm hip vulkan metal cpu gpu akcelerátor accelerator předsestavené prebuilt přepnout switch modul engine vlastní custom cesta path složka folder adresář directory llama-server spustitelný soubor executable binary",
+          "Unsloth+ optimized llama.cpp backend gguf inference cuda rocm hip vulkan metal cpu gpu akcelerátor accelerator předsestavené prebuilt přepnout switch modul engine vlastní custom cesta path složka folder adresář directory llama-server spustitelný soubor executable binary",
       },
       modelMemory: {
         title: "Načítání modelu",
@@ -4260,12 +4261,12 @@ export const cs = {
         multiModelDescriptionAlways:
           "Načtení modelu nikdy neuvolní jiný. Model, který se nevejde, se nenačte. Automatické uvolnění při nečinnosti a trénování paměť uvolňují i nadále.",
         multiModelHint:
-          "Týká se modelů chatu, řeči, obrázků a videa. Každý načtený model chatu odpovídá na požadavky, které ho uvádějí. S více GPU se Unsloth snaží umístit nový model na GPU, které nepoužívá žádný jiný model. Volba „Když se vejdou“ ponechá asi 1 GB rezervu. Model načtený vedle ostatních dostane paměť, kterou nechají volnou, takže může začít s kratším kontextem. Volby „Když se vejdou“ a „Vždy“ nikdy neuvolní model na jiném GPU.",
+          "Týká se modelů chatu, řeči, obrázků a videa. Každý načtený model chatu odpovídá na požadavky, které ho uvádějí. S více GPU se Unsloth+ snaží umístit nový model na GPU, které nepoužívá žádný jiný model. Volba „Když se vejdou“ ponechá asi 1 GB rezervu. Model načtený vedle ostatních dostane paměť, kterou nechají volnou, takže může začít s kratším kontextem. Volby „Když se vejdou“ a „Vždy“ nikdy neuvolní model na jiném GPU.",
         allowOversizedLoad: "Povolit načítání příliš velkých modelů",
         allowOversizedLoadDescription:
           "Načítat modely obrázků a videa, i když kontrola paměti hlásí, že se nevejdou.",
         allowOversizedLoadHint:
-          "Platí tam, kde CPU a GPU sdílejí jeden fond paměti (Apple Silicon, integrovaná GPU). Unsloth odmítne načtení, když je jeho odhad vah modelu větší než paměť, která zbude po vyhrazení místa pro operační systém. Když je tato možnost zapnutá, o taková načtení se přesto pokusí. Odhad se může mýlit oběma směry: načtení příliš velkého modelu může selhat, spotřebovat veškerou paměť, způsobit, že počítač bude intenzivně swapovat nebo přestane reagovat, nebo zastavit Unsloth. Ve výchozím nastavení vypnuto.",
+          "Platí tam, kde CPU a GPU sdílejí jeden fond paměti (Apple Silicon, integrovaná GPU). Unsloth+ odmítne načtení, když je jeho odhad vah modelu větší než paměť, která zbude po vyhrazení místa pro operační systém. Když je tato možnost zapnutá, o taková načtení se přesto pokusí. Odhad se může mýlit oběma směry: načtení příliš velkého modelu může selhat, spotřebovat veškerou paměť, způsobit, že počítač bude intenzivně swapovat nebo přestane reagovat, nebo zastavit Unsloth+. Ve výchozím nastavení vypnuto.",
         mediaIdleUnloadDescription:
           "Uvolnit VRAM uvolněním modelů obrázků a videa po tomto počtu sekund nečinnosti. 0 je ponechá načtené, minimum je 60.",
         mlockVetoed:
@@ -4335,7 +4336,7 @@ export const cs = {
           label: "Soubory mezipaměti",
           description:
             "V mezipamětích je {size}, z toho lze nyní vymazat {reclaimable}.",
-          hint: "Stažené balíčky, zkompilovaná jádra a mezipaměti přenosů, které Unsloth v případě potřeby znovu vytvoří. Stažené modely, projekty, chaty, nastavení a váš token Hugging Face se zde nikdy nevymažou.",
+          hint: "Stažené balíčky, zkompilovaná jádra a mezipaměti přenosů, které Unsloth+ v případě potřeby znovu vytvoří. Stažené modely, projekty, chaty, nastavení a váš token Hugging Face se zde nikdy nevymažou.",
           keywords:
             "mezipaměť mezipaměti vymazat vyčistit uvolnit místo disk cache caches purge prune clear clean free space uv pip npm bun triton inductor cuda numba matplotlib vllm zkompilované compiled xet dočasné temporary",
           measuring: "Měření velikosti mezipamětí...",
@@ -4357,7 +4358,7 @@ export const cs = {
           confirmDescription: "Uvolní se přibližně {size}.",
           confirmOneTitle: "Vymazat: {name}?",
           safety:
-            "Unsloth mezipaměť znovu vytvoří, až ji bude příště potřebovat. Stažených modelů, projektů, chatů, nastavení a vašeho tokenu Hugging Face se to nedotkne.",
+            "Unsloth+ mezipaměť znovu vytvoří, až ji bude příště potřebovat. Stažených modelů, projektů, chatů, nastavení a vašeho tokenu Hugging Face se to nedotkne.",
           hubCost:
             "Toto je mezipaměť modelů. Po jejím vymazání se tyto modely při příštím použití stáhnou znovu.",
           datasetsCost:
@@ -4380,7 +4381,7 @@ export const cs = {
             numba: "Mezipaměť kompilace Numba",
             matplotlib: "Mezipaměť písem Matplotlib",
             vllm: "Mezipaměť vLLM",
-            unslothCompiled: "Zkompilované moduly Unsloth",
+            unslothCompiled: "Zkompilované moduly Unsloth+",
             mlxDiffusion: "Převedené obrazové modely pro Mac",
             unslothFp8: "Modely převedené do FP8",
             hfXet: "Mezipaměť přenosů Hugging Face",
@@ -4422,7 +4423,7 @@ export const cs = {
       vscodeNote:
         "Výjimkou je VS Code: tento příkaz přidá obsluhovaný model do seznamu modelů Copilot Chat ve VS Code (chatLanguageModels.json).",
       intro:
-        "propojí Claude Code, Codex, DeepSeek Harness, Hermes, OpenClaw, OpenCode a další agenty s modelem, který Unsloth obsluhuje místně, zcela offline. Spustí server kompatibilní s OpenAI a konfiguračních souborů vašeho agenta se nikdy nedotkne.",
+        "propojí Claude Code, Codex, DeepSeek Harness, Hermes, OpenClaw, OpenCode a další agenty s modelem, který Unsloth+ obsluhuje místně, zcela offline. Spustí server kompatibilní s OpenAI a konfiguračních souborů vašeho agenta se nikdy nedotkne.",
       readDocs: "Přečíst dokumentaci",
       copy: "Kopírovat",
       copied: "Zkopírováno",
@@ -4447,13 +4448,13 @@ export const cs = {
       agentDocs: "Otevřít dokumentaci k nastavení: {agent}",
       copyGeneratedCommand: "Kopírovat vygenerovaný příkaz",
       automaticSettingsNote:
-        "Pokud jste nenastavili žádné příznaky, Unsloth automaticky použije doporučené nastavení modelu.",
+        "Pokud jste nenastavili žádné příznaky, Unsloth+ automaticky použije doporučené nastavení modelu.",
       configurationNote:
         "Můžete také upravit libovolnou konfiguraci. Viz níže nebo",
       configurationDocs: "dokumentace",
       configurationFlagsSuffix: "s popisem příznaků.",
       modelNote:
-        "Claude Code a Codex vyžadují model GGUF obsluhovaný přes llama-server nebo model MLX. Ostatní agenti mohou používat i modely založené na transformers; odeberte --model, chcete-li použít model, který je už načtený v Unsloth.",
+        "Claude Code a Codex vyžadují model GGUF obsluhovaný přes llama-server nebo model MLX. Ostatní agenti mohou používat i modely založené na transformers; odeberte --model, chcete-li použít model, který je už načtený v Unsloth+.",
       health: {
         notDetected: "Nenalezeno",
         terminal: "Zkontrolujte nastavení {agent} v terminálu.",
@@ -4461,7 +4462,7 @@ export const cs = {
       subagent: {
         title: "Použít místní model jako subagenta",
         description:
-          "Ponechte agenta {agent} na jeho současném modelu a vybrané úlohy delegujte na tento místní model Unsloth.",
+          "Ponechte agenta {agent} na jeho současném modelu a vybrané úlohy delegujte na tento místní model Unsloth+.",
         setupCommand: "Příkaz pro nastavení",
         copySetupCommand: "Kopírovat příkaz pro nastavení subagenta",
         usagePrompt: "Pak v agentovi {agent} napište:",
@@ -4472,7 +4473,7 @@ export const cs = {
       quickstart: {
         title: "Sestavit příkaz",
         description:
-          "Spusťte agenta s modelem, který je aktuálně načtený v Unsloth. Nejprve načtěte model a pak nahraďte claude libovolným podporovaným agentem níže.",
+          "Spusťte agenta s modelem, který je aktuálně načtený v Unsloth+. Nejprve načtěte model a pak nahraďte claude libovolným podporovaným agentem níže.",
         noneDetected:
           "Ve vaší proměnné PATH nebyla nalezena žádná rozhraní CLI podporovaných agentů.",
         installed: "Nainstalováno",
@@ -4492,9 +4493,9 @@ export const cs = {
       options: {
         title: "Běžné možnosti",
         description:
-          "Nejprve se zpracují příznaky Unsloth; vše, co nerozpozná, se předá přímo agentovi.",
+          "Nejprve se zpracují příznaky Unsloth+; vše, co nerozpozná, se předá přímo agentovi.",
         model:
-          "Vybrat model. Bez --model použije unsloth start model, který je aktuálně načtený v Unsloth, a pokud žádný načtený není, skončí chybou.",
+          "Vybrat model. Bez --model použije unsloth start model, který je aktuálně načtený v Unsloth+, a pokud žádný načtený není, skončí chybou.",
         contextLength:
           "Nastavit požadovanou délku kontextu (alias: --max-seq-length).",
         ggufVariant: "Zvolit variantu kvantizace GGUF.",
@@ -4503,10 +4504,10 @@ export const cs = {
         serve: "Zapnout nebo vypnout automatický místní server.",
         launch: "Spustit agenta, nebo jen vypsat příkaz a prostředí.",
         persist:
-          "Zachovat úložiště agenta spravované aplikací Unsloth mezi běhy.",
+          "Zachovat úložiště agenta spravované aplikací Unsloth+ mezi běhy.",
         asSubagent:
-          "Ponechat nadřazeného agenta na jeho současném modelu a zaregistrovat Unsloth jako místního subagenta (Claude Code, Codex, OpenClaw, Hermes, DeepSeek Harness, Mistral Vibe, OpenCode a Pi).",
-        apiKey: "Zadat váš klíč API Unsloth (nebo nastavit UNSLOTH_API_KEY).",
+          "Ponechat nadřazeného agenta na jeho současném modelu a zaregistrovat Unsloth+ jako místního subagenta (Claude Code, Codex, OpenClaw, Hermes, DeepSeek Harness, Mistral Vibe, OpenCode a Pi).",
+        apiKey: "Zadat váš klíč API Unsloth+ (nebo nastavit UNSLOTH_API_KEY).",
         reasoning:
           "Používat v chatu uvažování: on, off nebo auto. Auto se řídí šablonou chatu modelu, což obvykle znamená zapnuto.",
         reasoningEffort:
@@ -4514,14 +4515,14 @@ export const cs = {
         yolo: "Přeskočit výzvy ke schválení. Používejte jen v důvěryhodných prostředích.",
       },
       remote: {
-        title: "Připojit se ke vzdálenému Unsloth",
+        title: "Připojit se ke vzdálenému Unsloth+",
         description:
-          "Chcete-li unsloth start nasměrovat na instanci Unsloth běžící jinde, nastavte před spuštěním tyto proměnné (nebo přímo předejte --api-key):",
+          "Chcete-li unsloth start nasměrovat na instanci Unsloth+ běžící jinde, nastavte před spuštěním tyto proměnné (nebo přímo předejte --api-key):",
       },
       passthrough: {
         title: "Předávání argumentů agentovi",
         description:
-          "Argumenty za příznaky Unsloth se předají samotnému agentovi, takže nativní příkazy jako resume fungují i nadále:",
+          "Argumenty za příznaky Unsloth+ se předají samotnému agentovi, takže nativní příkazy jako resume fungují i nadále:",
       },
       claudeDesktop: {
         description:
@@ -4671,9 +4672,9 @@ export const cs = {
         "posouvání posunout automaticky sledovat dole skok streamování generování zámek ruční scroll autoscroll auto-scroll follow stick bottom jump streaming generating viewport lock hold auto manual",
       replyNotification: "Upozornit na dokončení odpovědi",
       replyNotificationDescription:
-        "Zobrazit systémové oznámení, když se odpověď dokončí, zatímco je Unsloth minimalizovaný nebo na pozadí.",
+        "Zobrazit systémové oznámení, když se odpověď dokončí, zatímco je Unsloth+ minimalizovaný nebo na pozadí.",
       replyNotificationBlocked:
-        "Oznámení jsou blokována. Povolte je pro Unsloth v nastavení prohlížeče nebo systému a zkuste to znovu.",
+        "Oznámení jsou blokována. Povolte je pro Unsloth+ v nastavení prohlížeče nebo systému a zkuste to znovu.",
       replyNotificationKeywords:
         "oznámení upozornění hotovo dokončeno připraveno odpověď pozadí minimalizováno zvuk notify notification alert done finished complete ready response reply background minimized desktop sound",
       showLinkPreviews: "Náhledy odkazů",
@@ -4710,7 +4711,7 @@ export const cs = {
       temporaryByDefault: "Začínat nové chaty jako dočasné",
       temporaryByDefaultDescription: "Nové chaty se neobjeví v historii, dokud je neuložíte.",
       temporaryByDefaultHint:
-        "Platí pro Nový chat a při otevření Unsloth. Chaty v projektu nebo sekci postranního panelu a chaty s postavou se ukládají dál. Pro jeden chat to vypnete tlačítkem dočasného chatu nahoře.",
+        "Platí pro Nový chat a při otevření Unsloth+. Chaty v projektu nebo sekci postranního panelu a chaty s postavou se ukládají dál. Pro jeden chat to vypnete tlačítkem dočasného chatu nahoře.",
       projectAttachments: "Sdílet soubory v rámci projektu",
       projectAttachmentsDescription:
         "Zpřístupnit nové přílohy chatu všem chatům v projektu.",
@@ -4750,7 +4751,7 @@ export const cs = {
       toolResultLimitDescription:
         "Počet znaků jednoho výsledku nástroje Python, Terminál nebo MCP, který model přečte. Výchozí hodnota je {count}.",
       toolResultLimitHint:
-        "Delší výstup Pythonu a terminálu se uloží do souboru, který model může číst po částech. Vyšší limit platí pro modely běžící v Unsloth a malá kontextová okna stále dostanou méně. Modely API si ponechají výchozí hodnotu, pokud ji nesnížíte.",
+        "Delší výstup Pythonu a terminálu se uloží do souboru, který model může číst po částech. Vyšší limit platí pro modely běžící v Unsloth+ a malá kontextová okna stále dostanou méně. Modely API si ponechají výchozí hodnotu, pokud ji nesnížíte.",
       toolResultLimitDefault: "{count} (výchozí)",
       toolResultLimitLocked: "Nastaveno pomocí UNSLOTH_TOOL_RESULT_MAX_CHARS",
       toolResultLimitLoadError: "Délku výstupu nástroje se nepodařilo načíst.",
@@ -4890,7 +4891,7 @@ export const cs = {
       importFailed: "Import se nezdařil.",
       importFromSource: "Importovat z {source}",
       importFromSourceDescription:
-        "Zkopírujte své konverzace ze zdroje {source} do Unsloth, seskupené podle projektu, do kterého patří.",
+        "Zkopírujte své konverzace ze zdroje {source} do Unsloth+, seskupené podle projektu, do kterého patří.",
       importingAction: "Importování...",
       importedSourceOneChat:
         "Byla importována 1 konverzace ze zdroje {source}.",
@@ -4901,12 +4902,12 @@ export const cs = {
       importedSourcePartial:
         "Některé konverzace ze zdroje {source} se nepodařilo importovat.",
       documentsNotImported: "Některé dokumenty se nepodařilo importovat.",
-      importFromUnsloth: "Importovat z jiné instalace Unsloth",
+      importFromUnsloth: "Importovat z jiné instalace Unsloth+",
       importFromUnslothDescription:
-        "Slučte chaty a projekty z jiné instalace Unsloth, například starší nebo kopie z jiného počítače.",
+        "Slučte chaty a projekty z jiné instalace Unsloth+, například starší nebo kopie z jiného počítače.",
       importFromUnslothDialogDescription:
         "Chaty a projekty se zkopírují vedle vašich. Opakovaný import stejné složky přidá jen to, co je nové.",
-      importFromUnslothFolder: "Složka Unsloth",
+      importFromUnslothFolder: "Složka Unsloth+",
       importFromUnslothFolderHint:
         "Složka obsahující studio.db, obvykle .unsloth/studio v domovské složce druhé instalace.",
       importFromUnslothFound: "Nalezeno v tomto počítači",
@@ -5111,7 +5112,7 @@ export const cs = {
         running: "Zálohuje se… {percent} %",
         checking: "Kontroluje se… {percent} %",
         schedule: "Automatické zálohy",
-        scheduleDescription: "Vytvářejí se, dokud Unsloth běží.",
+        scheduleDescription: "Vytvářejí se, dokud Unsloth+ běží.",
         off: "Vypnuto",
         daily: "Každý den",
         every3Days: "Každé 3 dny",
@@ -5119,7 +5120,7 @@ export const cs = {
         keep: "Počet uchovávaných automatických záloh",
         keepDescription: "Starší se mažou. Zálohy, které vytvoříte sami, zůstávají vždy.",
         media: "Zahrnout obrázky, video a zvuk",
-        mediaDescription: "Média vytvořená v Unsloth. Zálohy budou mnohem větší.",
+        mediaDescription: "Média vytvořená v Unsloth+. Zálohy budou mnohem větší.",
         folder: "Složka záloh",
         chooseFolder: "Vyberte složku záloh",
         list: "Vaše zálohy",
@@ -5128,8 +5129,8 @@ export const cs = {
         automatic: "Automatická",
         restore: "Obnovit",
         restoreTitle: "Obnovit tuto zálohu?",
-        restoreDescription: "Při příštím spuštění Unsloth nahradí vaše chaty, soubory a nastavení. Soubory se obnoví do výchozích složek. Původní soubory ve vlastních složkách zůstanou na místě.",
-        pending: "Pro obnovení zálohy {name} restartujte Unsloth.",
+        restoreDescription: "Při příštím spuštění Unsloth+ nahradí vaše chaty, soubory a nastavení. Soubory se obnoví do výchozích složek. Původní soubory ve vlastních složkách zůstanou na místě.",
+        pending: "Pro obnovení zálohy {name} restartujte Unsloth+.",
         cancelRestore: "Zrušit obnovení",
         restored: "Záloha {name} byla obnovena. Vaše dřívější data jsou ve složce {folder}. Soubory z vlastních složek zůstaly na původním místě.",
         deleteTitle: "Smazat tuto zálohu?",
@@ -5166,7 +5167,7 @@ export const cs = {
       allowToolCalls: "Povolit volání nástrojů",
       title: "Vzdálený přístup a LAN",
       description:
-        "Přistupujte k tomuto Unsloth z dalších zařízení přes místní síť nebo dočasnou veřejnou adresu URL.",
+        "Přistupujte k tomuto Unsloth+ z dalších zařízení přes místní síť nebo dočasnou veřejnou adresu URL.",
     },
     apiKeys: {
       requestUsage: {
@@ -5176,7 +5177,7 @@ export const cs = {
       remoteToolsOnly: {
         label: "Nikdy nespouštět nástroje na tomto počítači",
         description:
-          "Pokud vzdálený Unsloth nemůže nástroj spustit, vaše zpráva se neodešle.",
+          "Pokud vzdálený Unsloth+ nemůže nástroj spustit, vaše zpráva se neodešle.",
       },
       firstTokenWait: {
         useSettings: "Limit z nastavení",
@@ -5184,7 +5185,7 @@ export const cs = {
       },
       title: "API",
       description:
-        "Přistupujte k Unsloth přes API kompatibilní s OpenAI a Anthropic.",
+        "Přistupujte k Unsloth+ přes API kompatibilní s OpenAI a Anthropic.",
       readDocs: "Přečíst dokumentaci API",
       noAccess: "Zatím žádný přístup k API.",
       accessTokens: "Přístupové tokeny",
@@ -5205,7 +5206,7 @@ export const cs = {
       expiresInDaysHint: "Platnost vyprší za {n} d.",
       accessFull: "Plný přístup",
       accessInference: "Pouze inference",
-      accessFullHint: "Může používat celé API Unsloth včetně načítání, stahování a mazání modelů",
+      accessFullHint: "Může používat celé API Unsloth+ včetně načítání, stahování a mazání modelů",
       accessInferenceHint: "Může chatovat s načtenými modely a vypsat je, ale nemůže načítat, uvolňovat ani stahovat modely ani měnit nastavení",
       accessInferenceBadge: "Inference",
       accessSwitchAllow: "Povolit přepínání modelů",
@@ -5235,7 +5236,7 @@ export const cs = {
       osWindows: "Windows",
       secureHttps: "Zabezpečené HTTPS",
       secureHttpsHint:
-        "Port na adrese 0.0.0.0 je stále dosažitelný odkudkoli. Pro úplné zabezpečení spusťte Unsloth s parametrem --secure, aby byl zpřístupněn pouze tento odkaz HTTPS.",
+        "Port na adrese 0.0.0.0 je stále dosažitelný odkudkoli. Pro úplné zabezpečení spusťte Unsloth+ s parametrem --secure, aby byl zpřístupněn pouze tento odkaz HTTPS.",
       copyTunnelUrl: "Kopírovat URL tunelu",
       copySnippet: "Kopírovat ukázku",
       copy: "Kopírovat",
@@ -5379,36 +5380,36 @@ export const cs = {
       mcp: {
         title: "Přístup agentů (MCP)",
         description:
-          "Umožněte agentům pro programování, jako jsou Claude Code a Codex, používat Unsloth přes MCP.",
+          "Umožněte agentům pro programování, jako jsou Claude Code a Codex, používat Unsloth+ přes MCP.",
         enable: "Povolit připojení agentů",
         enableDescription:
-          "Obsluhuje /mcp/ pro požadavky, které obsahují klíč API Unsloth.",
+          "Obsluhuje /mcp/ pro požadavky, které obsahují klíč API Unsloth+.",
         lockedByEnv: "Nastaveno proměnnou {name}.",
         loadError: "Nastavení přístupu agentů se nepodařilo načíst.",
         saveError: "Nastavení přístupu agentů se nepodařilo uložit.",
         agent: "Agent",
         exportKeyHint:
-          "Před spuštěním agenta nastavte {name} na klíč API Unsloth.",
+          "Před spuštěním agenta nastavte {name} na klíč API Unsloth+.",
         configFileHint: "Přidejte toto do souboru {path}.",
         keywords:
           "mcp model context protocol agents agenti claude codex tools nástroje",
       },
     },
     mcp: {
-      title: "Unsloth MCP",
-      keyHint: "Agenti se přihlašují pomocí API klíče Unsloth.",
+      title: "Unsloth+ MCP",
+      keyHint: "Agenti se přihlašují pomocí API klíče Unsloth+.",
       createKey: "Vytvořit API klíč",
       tools: {
         title: "Nástroje",
         count: "Zapnuto {on} z {total}",
         choose: "Vybrat nástroje",
-        dialogTitle: "Nástroje Unsloth MCP",
+        dialogTitle: "Nástroje Unsloth+ MCP",
         allTools: "Všechny nástroje",
         selectAll: "Vybrat vše",
         selectNone: "Nevybrat nic",
         description:
           "Každý zapnutý nástroj přidává k tomu, co agenti čtou před začátkem, takže vypněte ty, které nepotřebujete. Agenti vypnutý nástroj nikdy nevidí a jeho volání jsou odmítnuta. Už připojení agenti uvidí změnu po opětovném připojení.",
-        saveError: "Nastavení nástrojů Unsloth MCP se nepodařilo uložit.",
+        saveError: "Nastavení nástrojů Unsloth+ MCP se nepodařilo uložit.",
         chatNote: "Chat nikdy nedostane {tools}.",
         groups: {
           models: "Modely",
@@ -5485,11 +5486,11 @@ export const cs = {
       title: "O aplikaci",
       description:
         "Dokumentace, poznámky k verzi, zpětná vazba a informace o sestavení.",
-      studioVersion: "Verze Unsloth",
+      studioVersion: "Verze Unsloth+",
       packageVersion: "Verze balíčku",
       backendVersion: "Verze backendu",
       desktopAppVersionUnavailable: "Nedostupné",
-      llamaCppVersion: "Verze Unsloth optimized llama.cpp",
+      llamaCppVersion: "Verze Unsloth+ optimized llama.cpp",
       audioCppVersion: "Verze audio.cpp",
       mlxVersion: "Verze MLX",
       fastflowlmVersion: "Verze FastFlowLM",
@@ -5498,7 +5499,7 @@ export const cs = {
       engines: {
         title: "Moduly",
         description:
-          "Běhová prostředí, která Unsloth používá ke spouštění modelů. Aktualizace se instalují na pozadí, bez restartu.",
+          "Běhová prostředí, která Unsloth+ používá ke spouštění modelů. Aktualizace se instalují na pozadí, bez restartu.",
         updatesLabel: "Aktualizace modulů",
         notInstalled: "Nenainstalováno",
         available: "K dispozici: {version}",
@@ -5507,7 +5508,7 @@ export const cs = {
         checking: "Hledání aktualizací…",
         checkFailed:
           "Aktualizace se nepodařilo zkontrolovat. Zkuste to později.",
-        unsupported: "Moduly této instalace jsou spravovány mimo Unsloth.",
+        unsupported: "Moduly této instalace jsou spravovány mimo Unsloth+.",
         checkForUpdates: "Zkontrolovat aktualizace",
         update: "Aktualizovat",
         updating: "Aktualizace…",
@@ -5532,23 +5533,23 @@ export const cs = {
         studioLabel: "Unsloth+",
         studioLicense: "AGPL-3.0",
         studioDescription: "Open source pod licencí GNU AGPL v3.0.",
-        libraryLabel: "Unsloth Core",
+        libraryLabel: "Unsloth+ Core",
         libraryLicense: "Apache-2.0",
         libraryDescription: "Licencováno pod Apache 2.0.",
       },
       dangerZone: "Nebezpečná zóna",
-      shutDownStudio: "Vypnout Unsloth",
-      shutDownStudioDescription: "Zastaví server Unsloth a ukončí vaši relaci.",
+      shutDownStudio: "Vypnout Unsloth+",
+      shutDownStudioDescription: "Zastaví server Unsloth+ a ukončí vaši relaci.",
       shutDown: "Vypnout",
       update: {
-        title: "Aktualizovat Unsloth",
+        title: "Aktualizovat Unsloth+",
         commandText: "Text: {label}",
         copied: "Zkopírováno",
         copyCommand: "Kopírovat příkaz",
         commandCopied: "Zkopírováno: {label}",
         copyNamedCommand: "Kopírovat: {label}",
-        checkingInstall: "Zjišťování, jak byl Unsloth nainstalován...",
-        installIntro: "Instalace nebo aktualizace Unsloth:",
+        checkingInstall: "Zjišťování, jak byl Unsloth+ nainstalován...",
+        installIntro: "Instalace nebo aktualizace Unsloth+:",
         localUpdateHeading: "Místní aktualizace",
         installCommandUnix: "Instalační příkaz pro macOS/Linux",
         installCommandWindows: "Instalační příkaz pro Windows",
@@ -5562,14 +5563,14 @@ export const cs = {
           "Byla zjištěna instalace ze zdrojového kódu nebo balíčku VCS. Přeinstalujte z původní místní cesty nebo adresy URL Git.",
         repoCheckoutFallback:
           "Pokud stále máte klon repozitáře, spusťte z něj místní instalátor:",
-        restartAfterUpdate: "Po aktualizaci Unsloth restartujte.",
+        restartAfterUpdate: "Po aktualizaci Unsloth+ restartujte.",
         dockerInstallDetected: "Zjištěna instalace v Dockeru. Spusťte tyto příkazy na hostiteli, ne uvnitř kontejneru.",
-        dockerUpdateInPlace: "Aktualizace na místě, s <container> nahrazeným názvem nebo ID kontejneru. Unsloth se sám restartuje a aktualizace vydrží, dokud kontejner neodstraníte:",
+        dockerUpdateInPlace: "Aktualizace na místě, s <container> nahrazeným názvem nebo ID kontejneru. Unsloth+ se sám restartuje a aktualizace vydrží, dokud kontejner neodstraníte:",
         dockerUpdateCommand: "Příkaz pro aktualizaci v Dockeru",
-        dockerPullThenRecreate: "Chcete-li přejít na nejnovější image, stáhněte ji, pak kontejner odstraňte a spusťte znovu stejným příkazem docker run se stejnými svazky. Svazky uchovají data Unsloth:",
+        dockerPullThenRecreate: "Chcete-li přejít na nejnovější image, stáhněte ji, pak kontejner odstraňte a spusťte znovu stejným příkazem docker run se stejnými svazky. Svazky uchovají data Unsloth+:",
         dockerPullCommand: "Příkaz docker pull",
-        dockerDataNotKept: "Data Unsloth nejsou na pojmenovaném svazku ani ve složce na hostiteli, takže po odstranění tohoto kontejneru přijdete o účet, chaty, projekty i natrénované modely.",
-        dockerCopyData: "Chcete-li je zachovat, zkopírujte je před přechodem na nejnovější image do nového svazku. Příkaz nejdřív zastaví Unsloth. Soubory uložené v jiných složkách kontejneru se nezkopírují. Ve Windows ho spusťte v Příkazovém řádku (cmd), protože PowerShell může kopii poškodit:",
+        dockerDataNotKept: "Data Unsloth+ nejsou na pojmenovaném svazku ani ve složce na hostiteli, takže po odstranění tohoto kontejneru přijdete o účet, chaty, projekty i natrénované modely.",
+        dockerCopyData: "Chcete-li je zachovat, zkopírujte je před přechodem na nejnovější image do nového svazku. Příkaz nejdřív zastaví Unsloth+. Soubory uložené v jiných složkách kontejneru se nezkopírují. Ve Windows ho spusťte v Příkazovém řádku (cmd), protože PowerShell může kopii poškodit:",
         dockerCopyDataCommand: "Příkaz Dockeru pro kopírování",
         dockerPullThenAddVolume: "Potom stáhněte nejnovější image, kontejner odstraňte a spusťte znovu stejným příkazem docker run, do kterého přidáte volbu svazku níže:",
         dockerModelsNotKept: "Stažené modely nejsou na pojmenovaném svazku ani ve složce na hostiteli, takže po odstranění tohoto kontejneru o ně přijdete. Volba svazku níže uchová modely, které stáhnete potom. Svazek je na začátku prázdný a modely, které máte teď, nevrátí.",
@@ -5584,7 +5585,7 @@ export const cs = {
         desktopAvailableDescription:
           "Aktualizujte nyní; po dokončení se desktopová aplikace restartuje.",
         desktopExternalServer:
-          "Připojeno k serveru Unsloth na portu {port}, který tato aplikace nespustila, například `unsloth studio` v terminálu. Aktualizace tento server nejprve zastaví.",
+          "Připojeno k serveru Unsloth+ na portu {port}, který tato aplikace nespustila, například `unsloth studio` v terminálu. Aktualizace tento server nejprve zastaví.",
         desktopManualInstall:
           "Otevřete stránku vydání a nainstalujte nejnovější balíček pro Linux.",
         desktopCheckFailed: "Aktualizace se nepodařilo zkontrolovat",
@@ -5592,7 +5593,7 @@ export const cs = {
           "Zkontrolujte připojení a zkuste to znovu.",
         desktopCurrent: "Desktopová aplikace je aktuální",
         desktopCurrentDescription:
-          "Unsloth bude aktualizace dál kontrolovat automaticky.",
+          "Unsloth+ bude aktualizace dál kontrolovat automaticky.",
         checkForUpdates: "Zkontrolovat aktualizace",
         checkAgain: "Zkontrolovat znovu",
         retryCheck: "Zkusit znovu",
@@ -5601,7 +5602,7 @@ export const cs = {
         stopServerAndUpdate: "Zastavit server a aktualizovat",
         openReleasePage: "Otevřít stránku vydání",
         unknownInstall:
-          "Nepodařilo se zjistit, jak byl Unsloth nainstalován. U instalací instalátorem nebo z PyPI použijte výše uvedené příkazy.",
+          "Nepodařilo se zjistit, jak byl Unsloth+ nainstalován. U instalací instalátorem nebo z PyPI použijte výše uvedené příkazy.",
         localCheckout:
           "U instalací z místního klonu repozitáře spusťte místní instalátor z tohoto klonu:",
         docs: "Dokumentace k instalaci:",
@@ -6136,7 +6137,7 @@ export const cs = {
       grpoTemperature: "Teplota",
       grpoBeta: "Koeficient KL (beta)",
       grpoLossType: "Typ ztráty",
-      grpoUnslothDefault: "Výchozí Unsloth",
+      grpoUnslothDefault: "Výchozí Unsloth+",
       grpoUseVllm: "Generovat pomocí vLLM",
       grpoUseVllmTooltip: "Rychlejší generování, když je nainstalované vLLM. Vypnuto používá Hugging Face generate.",
       grpoVllmMemory: "Podíl paměti GPU pro vLLM",
@@ -6242,7 +6243,7 @@ export const cs = {
         adamwTorch: "AdamW (PyTorch)",
         adamwTorchFused: "AdamW (PyTorch Fused)",
         adamwTorch8bit: "AdamW 8bit (torchao)",
-        adamw4bitUnsloth: "AdamW 4bit (Unsloth)",
+        adamw4bitUnsloth: "AdamW 4bit (Unsloth+)",
         lion8bit: "Lion 8bit",
         pagedLion8bit: "Paged Lion 8bit",
         ademamix8bit: "AdEMAMix 8bit",
@@ -6378,7 +6379,7 @@ export const cs = {
         decisionColumnsMissing:
           "Rozhodovací modely potřebují sloupce state, questions a gold (nebo answers). Chybí: {columns}.",
         decisionOwnerOnly:
-          "Rozhodovací modely může dolaďovat pouze vlastník Unsloth.",
+          "Rozhodovací modely může dolaďovat pouze vlastník Unsloth+.",
         hfDatasetRequired: "Nejprve vyberte datovou sadu z Hugging Face.",
         hfDatasetSplitRequired:
           "Nejprve vyberte nebo zadejte trénovací rozdělení.",
@@ -6387,7 +6388,7 @@ export const cs = {
       },
       startFailed: "Trénování se nepodařilo spustit",
       startUnconfirmed:
-        "Unsloth nemohl potvrdit, zda se trénování spustilo. Stav se kontroluje na pozadí.",
+        "Unsloth+ nemohl potvrdit, zda se trénování spustilo. Stav se kontroluje na pozadí.",
       stopFailed: "Trénování se nepodařilo zastavit",
       trainingStillActiveTitle: "Trénování stále probíhá",
       stopBeforeConfig:
@@ -6701,7 +6702,7 @@ export const cs = {
     clearSearch: "Vymazat hledání",
     readOnlyClaude:
       "Jen pro čtení: nalezeno v ~/.claude/skills. Soubor upravte tam.",
-    readOnlyBundled: "Jen pro čtení: přibaleno k Unsloth.",
+    readOnlyBundled: "Jen pro čtení: přibaleno k Unsloth+.",
     readOnlyLinked:
       "Jen pro čtení: tato položka je odkaz. Soubory upravte v jejich umístění.",
     characters: "Znaky: {count}",
@@ -6713,7 +6714,7 @@ export const cs = {
       "Uloženo v ~/.agents/skills. Zde je můžete vytvářet, upravovat a mazat.",
     sectionClaudeHint:
       "Nalezeno v ~/.claude/skills. Zde jen pro čtení; soubory upravte tam.",
-    sectionBundledHint: "Dodáváno s Unsloth. Jen pro čtení.",
+    sectionBundledHint: "Dodáváno s Unsloth+. Jen pro čtení.",
     linked: "Odkaz",
     agentOnly: "Jen pro agenta",
     agentOnlyHint: "user-invocable: false. Model může tuto dovednost načíst, ale v nabídce @ se nenabízí.",
@@ -7119,7 +7120,7 @@ export const cs = {
       discard: "Zahodit",
       keepEditing: "Pokračovat v úpravách",
       macrosHint: "{{char}} a {{user}} se nahradí jménem postavy a vaším jménem.",
-      importedNote: "Importováno z karty {spec}. Pole, která Unsloth neupravuje, zůstanou zachována pro export.",
+      importedNote: "Importováno z karty {spec}. Pole, která Unsloth+ neupravuje, zůstanou zachována pro export.",
     },
     lorebook: {
       hint: "Fakta, která se do promptu přidají jen tehdy, když se jejich klíčová slova objeví v nedávných zprávách.",
@@ -7235,7 +7236,7 @@ export const cs = {
       viewPrompt: "Zobrazit prompt",
       promptTitle: "Co model dostane",
       promptHint: "Odesílá se před chatem pro další odpověď postavy {name}. Pod každou částí je uvedeno, kde se nastavuje.",
-      sourceBuiltIn: "Součást Unsloth",
+      sourceBuiltIn: "Součást Unsloth+",
       sourceCard: "Karta postavy",
       sourceChat: "Tento chat",
       lorebookInUse: "Použitá lore",
@@ -7459,15 +7460,15 @@ export const cs = {
       model: "Model",
       modelLoaded: "Aktuálně načtený model",
       modelNote:
-        "Pokud tento model při spuštění úlohy nebude načtený, Unsloth se nejprve zeptá.",
+        "Pokud tento model při spuštění úlohy nebude načtený, Unsloth+ se nejprve zeptá.",
       modelNoteAllowed:
-        "Tento model se načte jen tehdy, když Unsloth nepoužíváte, a pak se obnoví původní stav.",
+        "Tento model se načte jen tehdy, když Unsloth+ nepoužíváte, a pak se obnoví původní stav.",
       modelMissing: "{model} (není v tomto zařízení)",
       modelIncompatible: "{model} (nepodporuje textový výstup)",
       modelAdapter: "{model} je adaptér. Vyberte model, do kterého jste ho sloučili nebo exportovali.",
       allowLoad: "Přepnout automaticky, když nejsem u počítače",
       allowLoadHint:
-        "Když je úloha na řadě a vy jste Unsloth 5 minut nepoužili, načte se tento model bez ptaní, úloha se spustí a pak se přepne zpět na váš původní model. Pokud v tu dobu Unsloth používáte nebo trénujete, běh se přeskočí a váš model zůstane beze změny. Když je volba vypnutá, Unsloth se před načtením zeptá.",
+        "Když je úloha na řadě a vy jste Unsloth+ 5 minut nepoužili, načte se tento model bez ptaní, úloha se spustí a pak se přepne zpět na váš původní model. Pokud v tu dobu Unsloth+ používáte nebo trénujete, běh se přeskočí a váš model zůstane beze změny. Když je volba vypnutá, Unsloth+ se před načtením zeptá.",
       reasoning: "Úroveň přemýšlení",
       reasoningDefault: "Výchozí",
       reasoningLowest: "Nejnižší",
@@ -7487,11 +7488,11 @@ export const cs = {
       modelLoadFailed:
         "Model úlohy se nepodařilo načíst. Ověřte, že je stále stažený v Centru modelů.",
       modelBusy:
-        "Přeskočeno, protože jste právě používali Unsloth; váš model zůstal beze změny.",
+        "Přeskočeno, protože jste právě používali Unsloth+; váš model zůstal beze změny.",
       connectionUnavailable: "Připojení úlohy chybí nebo je vypnuté. Zkontrolujte ho v části Poskytovatelé modelů.",
       timeout: "Odpověď modelu trvala příliš dlouho.",
       cancelled: "Běh byl zastaven před dokončením.",
-      interrupted: "Unsloth se zavřel dříve, než běh skončil.",
+      interrupted: "Unsloth+ se zavřel dříve, než běh skončil.",
       empty: "Model vrátil prázdnou odpověď.",
       timeLimit: "Běh dosáhl časového limitu.",
       toolsDisabled: "Nástroje jsou na tomto serveru vypnuté, takže úloha nemohla běžet.",
@@ -7507,7 +7508,7 @@ export const cs = {
       title: "Načíst model {model}?",
       description:
         "Úloha „{title}“ běží na modelu {model}, který není načtený. Spuštěním se model {model} načte do jejího dokončení a pak se obnoví původní stav.",
-      always: "Už se neptat. Přepínat jen tehdy, když Unsloth nepoužívám.",
+      always: "Už se neptat. Přepínat jen tehdy, když Unsloth+ nepoužívám.",
       notNow: "Teď ne",
       load: "Načíst a spustit",
     },
@@ -7519,7 +7520,7 @@ export const cs = {
       view: "Zobrazit",
     },
     notificationBody:
-      "Vaše naplánovaná úloha byla dokončena. Odpověď si přečtete v Unsloth.",
+      "Vaše naplánovaná úloha byla dokončena. Odpověď si přečtete v Unsloth+.",
   },
   library: {
     tabs: {
@@ -7684,7 +7685,7 @@ export const cs = {
         "Zde se zobrazuje řeč, hudba a stopy, které vytvoříte na stránce Zvuk.",
       modelsTitle: "Zatím žádné doladěné modely",
       modelsDescription:
-        "Zde se zobrazují modely, které v Unsloth natrénujete nebo exportujete.",
+        "Zde se zobrazují modely, které v Unsloth+ natrénujete nebo exportujete.",
       createFolder: "Vytvořit složku",
       generateImage: "Generovat obrázek",
       generateVideo: "Generovat video",
@@ -8209,7 +8210,7 @@ export const cs = {
     signInToChange:
       "Chcete-li změnit heslo, přihlaste se jednou pomocí výchozích přihlašovacích údajů.",
     alreadyUpdated: "Heslo již bylo změněno. Použijte přihlašovací obrazovku.",
-    busy: "Unsloth je zaneprázdněn. Zkuste to za chvíli znovu.",
+    busy: "Unsloth+ je zaneprázdněn. Zkuste to za chvíli znovu.",
     updateFailed: "Změna hesla se nezdařila.",
     loadFailed: "Načtení se nezdařilo.",
     failed: "Ověření se nezdařilo.",
@@ -8282,7 +8283,7 @@ export const cs = {
     noItemisedNotes:
       "Toto sestavení je starší než podrobné poznámky k verzi, takže jeho změny nelze porovnat.",
     compareFailed: "Tato vydání se nepodařilo porovnat.",
-    llamaChangesLabel: "Nové změny Unsloth optimized llama.cpp od {from} do {to}",
+    llamaChangesLabel: "Nové změny Unsloth+ optimized llama.cpp od {from} do {to}",
     showingChanges: "Zobrazeno {shown} z {total} změn",
     noCarriedChanges:
       "Pro toto sestavení nejsou uvedeny žádné nové převzaté změny.",
@@ -8299,7 +8300,7 @@ export const cs = {
   },
   desktopStartup: {
     checking: "Kontrola...",
-    installPrompt: "Chcete-li nainstalovat Unsloth, klikněte na Začít.",
+    installPrompt: "Chcete-li nainstalovat Unsloth+, klikněte na Začít.",
     getStarted: "Začít",
     chatOnly: "Pouze chat: menší instalace, bez trénování",
     installLocation: "Umístění instalace:",
@@ -8318,7 +8319,7 @@ export const cs = {
       preparingDetail: "Zjišťuje se, co tento počítač potřebuje.",
       downloading: "Stahování požadovaných součástí...",
       downloadingDetail: "Vytváření místního prostředí.",
-      installing: "Instalace Unsloth...",
+      installing: "Instalace Unsloth+...",
       installingDetail: "Nastavování místních nástrojů AI...",
       finishing: "Dokončování nastavení...",
       finishingDetail: "Vše se připravuje.",
@@ -8343,7 +8344,7 @@ export const cs = {
       upgradeFailed: "Přechod na úplnou instalaci se nezdařil",
       updateFailed: "Aktualizace se nezdařila",
     },
-    closing: "Zavírání Unsloth Desktop...",
+    closing: "Zavírání Unsloth+ Desktop...",
     closingDetail: "Vypínání backendu.",
     diskFull: "Nedostatek místa na disku",
     setupFailed: "Při nastavení došlo k problému",
@@ -8354,7 +8355,7 @@ export const cs = {
       packages: "Je třeba nainstalovat tyto systémové balíčky:",
       allow: "Povolit",
     },
-    starting: "Spouštění Unsloth...",
+    starting: "Spouštění Unsloth+...",
     loadingProjects: "Načítání projektů...",
     loadingModels: "Načítání modelů...",
     nearlyDone: "Téměř hotovo...",
@@ -8373,14 +8374,14 @@ export const cs = {
   desktopUpdate: {
     updatingUnslothAndBackend: "Aktualizace Unslothu a backendu",
     installing: "Instalace aktualizace",
-    restartWhenDone: "Unsloth se po dokončení instalace restartuje.",
+    restartWhenDone: "Unsloth+ se po dokončení instalace restartuje.",
     failed: "Aktualizace se nezdařila",
     failedDetail: "Během aktualizace se něco pokazilo.",
     skipRestart: "Přeskočit a restartovat",
     banner: {
       dismiss: "Zavřít oznámení o aktualizaci aplikace",
       failedTitle: "Aktualizace aplikace se nezdařila",
-      newVersion: "Nová verze Unsloth",
+      newVersion: "Nová verze Unsloth+",
       backendRecovered: "Backend se obnovil. Diagnostika je stále k dispozici.",
       linuxManual:
         "Chcete-li nainstalovat balíček pro Linux, otevřete stránku vydání na GitHubu",
@@ -8438,8 +8439,8 @@ export const cs = {
     bundleTitle: "Aktualizace běhových prostředí: {count}",
     newBackend: "Nový backend běhového prostředí",
     newUpdate: "Nová aktualizace běhového prostředí",
-    hideUpdate: "Skrýt aktualizaci {component} do dalšího spuštění Unsloth",
-    hideUpdates: "Skrýt aktualizace {components} do dalšího spuštění Unsloth",
+    hideUpdate: "Skrýt aktualizaci {component} do dalšího spuštění Unsloth+",
+    hideUpdates: "Skrýt aktualizace {components} do dalšího spuštění Unsloth+",
     whatsNew: "Co je nového",
     hideWhatsNew: "Skrýt novinky",
     later: "Později",
@@ -8544,7 +8545,7 @@ export const cs = {
     },
   },
   onboarding: {
-    dialogTitle: "Nastavení Unsloth",
+    dialogTitle: "Nastavení Unsloth+",
     close: "Zavřít",
     back: "Zpět",
     continue: "Pokračovat",
@@ -8552,7 +8553,7 @@ export const cs = {
     getStarted: "Začít",
     progress: "Krok {current} z {total}",
     welcome: {
-      title: "Vítejte v Unsloth",
+      title: "Vítejte v Unsloth+",
       titleName: "Vítejte, {name}",
       body: "Spouštějte a trénujte otevřené modely přímo na svém počítači.",
     },
@@ -8632,7 +8633,7 @@ export const cs = {
     workspace: {
       label: "Pracovní prostor",
       host: "Hostitel Studia",
-      hostTitle: "Počítač, na kterém běží Unsloth a kde pracují nástroje tohoto chatu",
+      hostTitle: "Počítač, na kterém běží Unsloth+ a kde pracují nástroje tohoto chatu",
       noProject: "Nepracovat v projektu",
       openFolder: "Otevřít složku…",
       browse: "Procházet soubory v {name}",
@@ -8901,9 +8902,9 @@ export const cs = {
       information: "Informace",
     },
     llama: {
-      update: "Aktualizovat Unsloth optimized llama.cpp",
+      update: "Aktualizovat Unsloth+ optimized llama.cpp",
       updating: "Aktualizace...",
-      updated: "Knihovna Unsloth optimized llama.cpp byla aktualizována: {tag}.",
+      updated: "Knihovna Unsloth+ optimized llama.cpp byla aktualizována: {tag}.",
       latestBuild: "nejnovější sestavení",
       modelReloaded: "Model byl znovu načten.",
       reloadToEnable: "Chcete-li zapnout {drafter}, načtěte model znovu.",
@@ -8938,14 +8939,14 @@ export const cs = {
       mtpNotFoundLocal:
         "Tento místní model podporuje MTP, ale nebyl nalezen odpovídající soubor návrhového modelu. Umístěte soubor mtp-*.gguf vedle modelu nebo do jeho složky MTP a pak model načtěte znovu.",
       mtpNotFoundRemote:
-        "Tento model podporuje MTP, ale soubor jeho návrhového modelu se nepodařilo stáhnout. MTP je proto vypnuté a model přechází na spekulativní dekódování n-gram, pokud ho sestavení Unsloth optimized llama.cpp podporuje. Zkontrolujte připojení k síti nebo přístup k Hugging Face a pak model načtěte znovu, aby se návrhový model zkusil stáhnout ještě jednou.",
+        "Tento model podporuje MTP, ale soubor jeho návrhového modelu se nepodařilo stáhnout. MTP je proto vypnuté a model přechází na spekulativní dekódování n-gram, pokud ho sestavení Unsloth+ optimized llama.cpp podporuje. Zkontrolujte připojení k síti nebo přístup k Hugging Face a pak model načtěte znovu, aby se návrhový model zkusil stáhnout ještě jednou.",
       notInBuild:
-        "Nainstalované sestavení Unsloth optimized llama.cpp neobsahuje {drafter}, proto tento model běží bez této funkce.",
-      updateToEnable: "Chcete-li ji zapnout, aktualizujte Unsloth optimized llama.cpp.",
+        "Nainstalované sestavení Unsloth+ optimized llama.cpp neobsahuje {drafter}, proto tento model běží bez této funkce.",
+      updateToEnable: "Chcete-li ji zapnout, aktualizujte Unsloth+ optimized llama.cpp.",
     },
     context: {
       aboveFreeMemory:
-        "Kontextové okno překračuje odhad volné paměti podle Unsloth (počet tokenů: {count}). Model se možná přesto načte, ale macOS bude možná muset komprimovat nebo odkládat paměť jiných aplikací a generování se může zpomalit. Snižte kontext, ponechte volbu Automaticky, nebo nastavte mezipaměť KV na q8_0.",
+        "Kontextové okno překračuje odhad volné paměti podle Unsloth+ (počet tokenů: {count}). Model se možná přesto načte, ale macOS bude možná muset komprimovat nebo odkládat paměť jiných aplikací a generování se může zpomalit. Snižte kontext, ponechte volbu Automaticky, nebo nastavte mezipaměť KV na q8_0.",
       aboveVram:
         "Kontextové okno překračuje odhadovanou kapacitu VRAM (počet tokenů: {count}). Model může využít systémovou RAM.",
     },
@@ -9037,7 +9038,7 @@ export const cs = {
       minutes: "{count} min",
       autoHeal: "Automatická oprava volání nástrojů",
       autoHealInfo:
-        "Unsloth automaticky opravuje poškozená volání nástrojů, aby výstup inference nebyl nikdy rozbitý.",
+        "Unsloth+ automaticky opravuje poškozená volání nástrojů, aby výstup inference nebyl nikdy rozbitý.",
       nudge: "Pobídka k volání nástroje",
       nudgeInfo:
         "Když volání nástroje nejde opravit, model dostane jednu novou výzvu, aby se zamýšlený nástroj přesto spustil. U požadavků přes API je to potřeba zapnout zvlášť.",
@@ -9046,11 +9047,11 @@ export const cs = {
         "Přeskočí volání nástroje shodné s voláním, které už v této odpovědi uspělo, a oznámí modelu, že šlo o duplicitu. Vypněte, pokud má opakované volání proběhnout znovu.",
       confirm: "Potvrzovat volání nástrojů",
       confirmInfo:
-        "Když je volba zapnutá, každé volání místního nástroje Unsloth čeká před spuštěním na vaše schválení (úroveň „Žádat o schválení“). Když je vypnutá, volání nástrojů běží bez dotazů uvnitř sandboxu (úroveň „Spouštět automaticky“); na počítači bez funkčního sandboxu operačního systému se rizikové volání nástrojů Python a Terminál přesto zeptá. Na nástroje hostované u poskytovatele se toto nastavení nevztahuje.",
+        "Když je volba zapnutá, každé volání místního nástroje Unsloth+ čeká před spuštěním na vaše schválení (úroveň „Žádat o schválení“). Když je vypnutá, volání nástrojů běží bez dotazů uvnitř sandboxu (úroveň „Spouštět automaticky“); na počítači bez funkčního sandboxu operačního systému se rizikové volání nástrojů Python a Terminál přesto zeptá. Na nástroje hostované u poskytovatele se toto nastavení nevztahuje.",
       overriddenByFullAccess: "Přepsáno úplným přístupem",
       permissions: "Oprávnění nástrojů",
       permissionsInfo:
-        "Zvolte, jak Unsloth schvaluje volání nástrojů před jejich spuštěním. Úplný přístup vypíná potvrzování i sandbox pro kód.",
+        "Zvolte, jak Unsloth+ schvaluje volání nástrojů před jejich spuštěním. Úplný přístup vypíná potvrzování i sandbox pro kód.",
       fullAccessNote: "Volání nástrojů běží bez potvrzení a bez sandboxu.",
     },
   },
@@ -9174,7 +9175,7 @@ export const cs = {
   },
   notifications: {
     replyFinished: "Odpověď je hotová",
-    replyFinishedBody: "Vaše odpověď v Unsloth je připravena.",
+    replyFinishedBody: "Vaše odpověď v Unsloth+ je připravena.",
     trainingFinished: "Trénování dokončeno",
     trainingFinishedBody: "{model}: dokončeno.",
     trainingFailed: "Trénování se nezdařilo",
@@ -9291,7 +9292,7 @@ export const cs = {
       saveFailed: "Rozpočet VRAM se nepodařilo uložit",
       resetFailed: "Rozpočet VRAM se nepodařilo obnovit",
       infoShared: "Sdílí se mezi modely. Změny se projeví při příštím načtení modelu. Výchozí {percent} %.",
-      infoGpu: "Určuje, kolik paměti GPU smí Unsloth použít. Každý engine si navíc rezervuje paměť pro běh modelu, takže 100 % nezaručuje, že celý model zůstane na GPU.",
+      infoGpu: "Určuje, kolik paměti GPU smí Unsloth+ použít. Každý engine si navíc rezervuje paměť pro běh modelu, takže 100 % nezaručuje, že celý model zůstane na GPU.",
       infoWindowsMoe: "Ve Windows nechávají modely MoE, které se celé nevejdou na GPU, na kartě s 16 GB nebo více volných alespoň {size} GB, a to i při 100 %.",
       imageNote: "Sdílí se mezi modely. Projeví se při příštím načtení nebo opětovném použití. Modely pro obrázky si ponechávají paměťovou rezervu navíc.",
       above: "Nad výchozí hodnotou: může dojít paměť.",
@@ -9316,7 +9317,7 @@ export const cs = {
       loadingClears: "Načtení vymaže vaše uložené nastavení pro tento model. Chcete-li ho zachovat, zavřete okno bez načtení.",
       tickRemember: "Chcete-li toto nastavení zachovat i příště, zaškrtněte „Zapamatovat pro tento model“.",
       requested: "Požadováno {value}, upraveno pro toto zařízení nebo model.",
-      summaryFailed: "Souhrn nastavení z odkazu se nepodařilo načíst. Načtěte Unsloth znovu a odkaz otevřete znovu, abyste ho zkontrolovali.",
+      summaryFailed: "Souhrn nastavení z odkazu se nepodařilo načíst. Načtěte Unsloth+ znovu a odkaz otevřete znovu, abyste ho zkontrolovali.",
       variantUnresolved: "Variantu GGUF se nepodařilo určit. Toto nastavení můžete upravovat a sdílet offline. Před načtením otevřete odkaz znovu, až bude model na Hugging Face dostupný. Chcete-li zachovat úpravy, nejprve zkopírujte nový odkaz tlačítkem Sdílet.",
       importCancelled: "Import nastavení spuštění zrušen",
       importCancelledDescription: "Editor se zavřel dřív, než se nastavení importovalo. Otevřete odkaz znovu a zkuste to ještě jednou.",
@@ -9370,7 +9371,7 @@ export const cs = {
       replacedByKeepResident: "Bude nahrazeno režimem mmap+mlock: o tom, jak jsou váhy drženy, rozhoduje volba Ponechat model v paměti GPU v Nastavení.",
       removedByNoRamReserve: "Bude odstraněno: zásady načítání určuje volba Nerezervovat systémovou RAM v Nastavení. Podporovaná sestavení pro Windows při úplném odložení na GPU mapování přeskočí; ostatní rozmístění používají výchozí cestu mmap.",
       label: "Mmap/Mlock",
-      hint: "Jak se váhy čtou z disku (--load-mode). Výchozí je Automaticky a nechá volbu na Unsloth. mmap soubor namapuje, mlock drží model v RAM, DirectIO ho streamuje a Žádný nepožaduje žádný zvláštní režim. Pokud je zapnutá volba Paměť modelu v Nastavení, má přednost.",
+      hint: "Jak se váhy čtou z disku (--load-mode). Výchozí je Automaticky a nechá volbu na Unsloth+. mmap soubor namapuje, mlock drží model v RAM, DirectIO ho streamuje a Žádný nepožaduje žádný zvláštní režim. Pokud je zapnutá volba Paměť modelu v Nastavení, má přednost.",
     },
     chatTemplate: {
       label: "Šablona chatu",
@@ -9395,14 +9396,14 @@ export const cs = {
       tokens: "Tokeny: {tokens}",
       autoCurrently: "Automaticky, aktuálně tokenů: {tokens}",
       diffusionNotApplied: "DiffusionGemma tuto hodnotu nepoužila. Velikost kontextu přizpůsobila paměti a běží s {tokens} tokeny.",
-      aboveUnifiedEstimate: "Překračuje odhad volné paměti podle Unsloth (počet tokenů: {tokens}). Model se možná přesto načte, ale macOS bude možná muset komprimovat nebo odkládat paměť jiných aplikací a generování se může zpomalit.",
+      aboveUnifiedEstimate: "Překračuje odhad volné paměti podle Unsloth+ (počet tokenů: {tokens}). Model se možná přesto načte, ale macOS bude možná muset komprimovat nebo odkládat paměť jiných aplikací a generování se může zpomalit.",
       exceedsVram: "Překračuje odhadovanou kapacitu VRAM (počet tokenů: {tokens}). Model může využít systémovou RAM.",
       npuHint: "Kontext, se kterým NPU model načte. Automaticky ho přizpůsobí RAM volné při načtení, až do 65 536 tokenů nebo limitu modelu.",
       npuExceedsEstimate: "Toto okno překračuje odhad volné paměti při načtení (počet tokenů: {tokens}).",
     },
     gpuMemory: {
       label: "Paměť GPU",
-      defaultHint: "Unsloth přizpůsobí model a kontext vašim GPU.",
+      defaultHint: "Unsloth+ přizpůsobí model a kontext vašim GPU.",
       manualHint: "vrstvy na GPU nastavíte sami.",
       gpuLayers: "Vrstvy na GPU",
       gpuLayersHint: "Vrstvy, které zůstanou na GPU (--gpu-layers); zbytek běží na CPU. Automaticky rozdělí vrstvy tak, aby se vešly do VRAM.",
@@ -9411,7 +9412,7 @@ export const cs = {
     },
     gpus: {
       label: "GPU",
-      hint: "Unsloth vybírá GPU automaticky. Zaškrtnutím zde ho omezíte jen na ně.",
+      hint: "Unsloth+ vybírá GPU automaticky. Zaškrtnutím zde ho omezíte jen na ně.",
       orderHint: "Jejich pořadí zde určuje pořadí, v jakém je model dostane.",
       keepOne: "Ponechte vybranou alespoň jednu.",
       splitPercentHint: "Číslo u každé GPU je její podíl na každé vrstvě v procentech (--tensor-split).",
@@ -9427,16 +9428,16 @@ export const cs = {
     },
     diskOffload: {
       experts: "Experti na disku",
-      expertsHint: "Podíl expertů MoE, kteří se čtou z disku podle potřeby, místo aby byli drženi v paměti. Šetří paměť, ale generování výrazně zpomalí. 0 % ponechá všechny experty v paměti; Automaticky nechá volbu na Unsloth.",
+      expertsHint: "Podíl expertů MoE, kteří se čtou z disku podle potřeby, místo aby byli drženi v paměti. Šetří paměť, ale generování výrazně zpomalí. 0 % ponechá všechny experty v paměti; Automaticky nechá volbu na Unsloth+.",
       ple: "PLE na disku",
-      pleHint: "Podíl tabulek embeddingů pro jednotlivé vrstvy, které se čtou z disku, místo aby byly drženy v paměti. Šetří paměť za cenu mírně pomalejšího generování. 0 % je ponechá všechny v paměti; Automaticky nechá volbu na Unsloth.",
+      pleHint: "Podíl tabulek embeddingů pro jednotlivé vrstvy, které se čtou z disku, místo aby byly drženy v paměti. Šetří paměť za cenu mírně pomalejšího generování. 0 % je ponechá všechny v paměti; Automaticky nechá volbu na Unsloth+.",
       label: "Odkládání na disk",
-      defaultHint: "Unsloth čte části modelu z disku jen tehdy, když by se jinak do paměti nevešel.",
+      defaultHint: "Unsloth+ čte části modelu z disku jen tehdy, když by se jinak do paměti nevešel.",
       manualHint: "nastavíte, kolik z každé části zůstane na disku.",
     },
     advanced: {
       label: "Pokročilá nastavení",
-      hint: "Další volby pro načítání modelu. Unsloth už pro vaše zařízení vybírá nejlepší nastavení, takže většina sestav je nepotřebuje.",
+      hint: "Další volby pro načítání modelu. Unsloth+ už pro vaše zařízení vybírá nejlepší nastavení, takže většina sestav je nepotřebuje.",
       showAria: "Zobrazit pokročilá nastavení",
     },
     vision: {
@@ -9456,7 +9457,7 @@ export const cs = {
     batch: {
       mlxBatchHint: "Nejvyšší počet tokenů promptu, které jeden krok předvyplnění přečte napříč společně spuštěnými odpověďmi. Ponecháte-li prázdné, přečtou se všechny čekající odpovědi najednou. Nižší hodnoty drží najednou méně paměti; pod velikostí mikrodávky se odpovědi čtou po jedné.",
       mlxCacheRamHint: "Paměť v MiB vyhrazená pro opakované využití dřívějších promptů, aby se vracející se konverzace nečetla znovu. Ponecháte-li prázdné, použije se výchozí hodnota (15 % paměti, kterou smí GPU použít); 0 ji vypne. Odečítá se od paměti, kterou může použít model a jeho kontext.",
-      mlxMicroBatchHint: "Počet tokenů promptu, které přečte každý krok předvyplnění. Ponecháte-li prázdné, použije se výchozí hodnota (2048). Vyšší hodnoty čtou dlouhé prompty rychleji, ale spotřebují více paměti; když se experti čtou z disku, je vlastní krok Unsloth maximem.",
+      mlxMicroBatchHint: "Počet tokenů promptu, které přečte každý krok předvyplnění. Ponecháte-li prázdné, použije se výchozí hodnota (2048). Vyšší hodnoty čtou dlouhé prompty rychleji, ale spotřebují více paměti; když se experti čtou z disku, je vlastní krok Unsloth+ maximem.",
       batchSize: "Velikost dávky",
       batchSizeAria: "Velikost dávky promptu",
       microBatchSize: "Velikost mikrodávky",
@@ -9483,7 +9484,7 @@ export const cs = {
       label: "Spekulativní dekódování",
       mlxHint: "Rychlejší generování. Automaticky použije první návrhový model v mezipaměti (hlavu MTP nebo asistenta, pak DFlash2, DFlash, DSpark, EAGLE-3), vyladí délku návrhu pro tento počítač a navrhuje jen tehdy, když je to rychlejší. Chcete-li konkrétní druh vynutit, vyberte ho. Každý návrhový model také kopíruje opakovaný text; Ngram kopíruje bez něj. Návrhové modely se čtou z místní mezipaměti Hugging Face, nikdy se nestahují.",
       draftTokens: "Návrhové tokeny",
-      mlxDraftTokensHint: "Tokeny na návrh: až do hloubky návrhového modelu (3 u hlav MTP) navrhuje každý krok přesně tolik, i když by běžné dekódování bylo rychlejší (kopie opakovaného textu nahradí návrh, když má přinést víc). Nad touto hloubkou nebo u Ngram jde o strop a Unsloth dekóduje běžně, když by navrhování bylo pomalejší. Ponecháte-li prázdné, Unsloth hodnotu vyladí pro tento počítač.",
+      mlxDraftTokensHint: "Tokeny na návrh: až do hloubky návrhového modelu (3 u hlav MTP) navrhuje každý krok přesně tolik, i když by běžné dekódování bylo rychlejší (kopie opakovaného textu nahradí návrh, když má přinést víc). Nad touto hloubkou nebo u Ngram jde o strop a Unsloth+ dekóduje běžně, když by navrhování bylo pomalejší. Ponecháte-li prázdné, Unsloth+ hodnotu vyladí pro tento počítač.",
       draftTokensAria: "Návrhové tokeny spekulativního dekódování",
       drafter: "Návrhový model",
       drafterHint: "Návrhový model z místní mezipaměti Hugging Face, který k tomuto modelu pasuje. Automaticky použije vlastní hlavu modelu nebo první návrhový model v mezipaměti, který je pro něj určen.",
@@ -9526,8 +9527,8 @@ export const cs = {
       anePrefillHint: "Čte dlouhé prompty rychleji tím, že část každé vrstvy spouští na Neural Engine vedle GPU. Odpovědi se mohou mírně změnit. První načtení trvá déle, než se tento Mac proměří.",
     },
     engram: {
-      unsupportedSwapped: "Toto sestavení Unsloth optimized llama.cpp neumí načíst samostatnou tabulku, takže příští načtení selže. Aktualizujte Unsloth optimized llama.cpp, nebo zvolte vestavěnou tabulku.",
-      unsupported: "Výměna tabulky vyžaduje novější Unsloth optimized llama.cpp. Chcete-li zvolit jinou přesnost, aktualizujte ho.",
+      unsupportedSwapped: "Toto sestavení Unsloth+ optimized llama.cpp neumí načíst samostatnou tabulku, takže příští načtení selže. Aktualizujte Unsloth+ optimized llama.cpp, nebo zvolte vestavěnou tabulku.",
+      unsupported: "Výměna tabulky vyžaduje novější Unsloth+ optimized llama.cpp. Chcete-li zvolit jinou přesnost, aktualizujte ho.",
       downloadsTable: "Příští načtení stáhne tabulku {precision} ({size}).",
       builtInNotNeeded: "Vestavěná tabulka {precision} ({size}) není potřeba.",
       downloadsBuiltIn: "Příští načtení stáhne vestavěnou tabulku {precision} ({size}).",
@@ -9571,7 +9572,7 @@ export const cs = {
     extraArgs: {
       label: "Další argumenty",
       hint: "Předávají se přímo serveru llama-server po nastaveních výše, takže cokoli nastavené na obou místech se převezme odsud.",
-      quotingHint: "Hodnoty s mezerami nebo zpětnými lomítky dejte do uvozovek. Nespouští se žádný shell, takže $HOME, ; a | jsou obyčejné znaky. Přepínače, které spravuje Unsloth, například model a port, jsou odmítnuty.",
+      quotingHint: "Hodnoty s mezerami nebo zpětnými lomítky dejte do uvozovek. Nespouští se žádný shell, takže $HOME, ; a | jsou obyčejné znaky. Přepínače, které spravuje Unsloth+, například model a port, jsou odmítnuty.",
       aria: "Další argumenty pro llama-server",
       countOne: "1 argument",
       countOther: "Argumenty: {count}",
@@ -9603,7 +9604,7 @@ export const cs = {
         spacesAround: "Odstraňte mezery kolem „{token}“. llama-server je čte jako součást přepínače.",
         equalsForm: "llama-server nečte tvar „{flag}=hodnota“. Zapište {flag} a jeho hodnotu jako dva argumenty.",
         setByControl: "{flag} nastavuje {control} výše a nelze ho zde předat.",
-        managed: "{flag} spravuje Unsloth a nelze ho zde předat.",
+        managed: "{flag} spravuje Unsloth+ a nelze ho zde předat.",
         requestScoped: "{flag} zde nastavuje jen výchozí hodnotu. Vzorkování konverzace je v jejím nastavení chatu.",
         requestScopedApi: "{flag} je výchozí hodnota tohoto modelu pro požadavky API, které ji neuvádějí. Chaty používají své nastavení chatu.",
         strippedGpuSelection: "{flags} bude odstraněno: o rozmístění rozhoduje výběr GPU výše. Chcete-li ho předat sami, nastavte Paměť GPU na Výchozí.",
@@ -9887,7 +9888,7 @@ export const cs = {
       inklingTools: "Se zapnutými nástroji může Inkling 2 stále krátce přemýšlet.",
     },
     toasts: {
-      notAudioModel: "{model} zatím není zvukový model, který Unsloth umí spustit. Podporované rodiny najdete na stránce Zvuk.",
+      notAudioModel: "{model} zatím není zvukový model, který Unsloth+ umí spustit. Podporované rodiny najdete na stránce Zvuk.",
       npuLoadFailed: "Tento model nelze na NPU načíst",
       mlxMacOnly: "Modely MLX běží jen na Macích s Apple Silicon, takže na tomto počítači je načíst nelze.",
       alreadyDownloaded: "{model} je už stažen",
@@ -9976,7 +9977,7 @@ export const cs = {
       editsTitle: "Zkontrolujte, commitněte a pushněte",
       editsDescription: "Projděte si, co model změnil, a commitněte to přímo v chatu.",
       folderTitle: "Pracujte ve vlastní složce",
-      folderDescription: "Nasměrujte Unsloth na projekt a model pracuje přímo se soubory.",
+      folderDescription: "Nasměrujte Unsloth+ na projekt a model pracuje přímo se soubory.",
       stepsTitle: "Sledujte každý krok",
       stepsDescription: "Aktivita má nově vlastní postranní panel se vším o chatu.",
       historyTitle: "Projděte si historii commitů",
@@ -10068,9 +10069,9 @@ export const cs = {
     },
     folderStatus: {
       permissionMac: "Udělte přístup v Nastavení systému > Soukromí a zabezpečení > Soubory a složky a pak seznam obnovte.",
-      permissionWindows: "Zkontrolujte oprávnění zabezpečení složky nebo povolte Unsloth v Řízeném přístupu ke složkám a pak seznam obnovte.",
+      permissionWindows: "Zkontrolujte oprávnění zabezpečení složky nebo povolte Unsloth+ v Řízeném přístupu ke složkám a pak seznam obnovte.",
       permission: "Zkontrolujte oprávnění složky a pak seznam obnovte.",
-      denied: "Unsloth nemá povoleno číst tuto složku",
+      denied: "Unsloth+ nemá povoleno číst tuto složku",
       partial: "Některé modely v této složce se nepodařilo přečíst",
       missing: "Tato složka už neexistuje",
       missingHint: "Byla přesunuta, přejmenována nebo je na nepřipojené jednotce.",
@@ -10157,7 +10158,7 @@ export const cs = {
       },
       signInNotes: {
         refused: "Přihlaste se znovu, nebo použijte jiný účet.",
-        install: "Chcete-li se přihlásit, nainstalujte bezplatný GitHub CLI na počítač, kde běží Unsloth.",
+        install: "Chcete-li se přihlásit, nainstalujte bezplatný GitHub CLI na počítač, kde běží Unsloth+.",
       },
       openWithCode: "Zkopírovat kód a otevřít GitHub",
       getTool: "Získat GitHub CLI",
@@ -10541,7 +10542,7 @@ export const cs = {
     downloading: "Stahování: {packages}...",
     installing: "Instalace...",
     failedTitle: "Data Recipes se nepodařilo připravit",
-    offline: "Unsloth se nemohl spojit se serverem balíčků. Zkontrolujte připojení k internetu.",
+    offline: "Unsloth+ se nemohl spojit se serverem balíčků. Zkontrolujte připojení k internetu.",
     diskFull: "Na disku není dost volného místa.",
     failed: "Instalace se nedokončila. Podrobnosti jsou v protokolu serveru.",
     retry: "Zkusit znovu",
@@ -10549,7 +10550,7 @@ export const cs = {
   },
   recipeCommand: {
     title: "Spustit příkaz z tohoto receptu?",
-    body: "Tento recept je importovaný a spouští místní MCP server: příkaz níže poběží na počítači, na kterém běží Unsloth, mimo sandbox. Spusťte ho jen tehdy, když důvěřujete zdroji receptu.",
+    body: "Tento recept je importovaný a spouští místní MCP server: příkaz níže poběží na počítači, na kterém běží Unsloth+, mimo sandbox. Spusťte ho jen tehdy, když důvěřujete zdroji receptu.",
     env: "Proměnné prostředí: {names}",
     run: "Spustit",
     refused: "Příkaz z importovaného receptu nebyl schválen.",
@@ -10571,9 +10572,9 @@ export const cs = {
     workingFolder: {
       title: "Pracovní složka",
       description: "Zde běží nástroje pro kód a soubory pro každý chat v tomto projektu.",
-      managedFolder: "Složka spravovaná Unsloth",
+      managedFolder: "Složka spravovaná Unsloth+",
       chosenHint: "Nástroje zde čtou a zapisují soubory.",
-      managedHint: "Unsloth ukládá soubory tohoto projektu do vlastní složky.",
+      managedHint: "Unsloth+ ukládá soubory tohoto projektu do vlastní složky.",
       branch: "Větev {name}",
       copyPath: "Kopírovat cestu ke složce",
       pathCopied: "Cesta ke složce zkopírována",
@@ -10583,7 +10584,7 @@ export const cs = {
       change: "Změnit složku",
       choose: "Vybrat složku",
       reselect: "Pro nový pokus vyberte složku znovu, nebo použijte spravovanou složku.",
-      remoteHint: "Výběr složky zde funguje na tomto počítači s vypnutým vzdáleným přístupem. Jinak použijte Unsloth Desktop nebo spravovanou složku.",
+      remoteHint: "Výběr složky zde funguje na tomto počítači s vypnutým vzdáleným přístupem. Jinak použijte Unsloth+ Desktop nebo spravovanou složku.",
       ownerOnly: "Místní pracovní složku může vybrat jen vlastník.",
       unavailable: "Výběr složky není s tímto připojením k dispozici.",
       changeFailed: "Pracovní složku se nepodařilo změnit",
@@ -10602,7 +10603,7 @@ export const cs = {
       chooseLocal: "Vybrat místní složku",
       description: "Udržuje podporované dokumenty synchronizované, aby v nich chaty mohly vyhledávat. Propojení neuděluje oprávnění upravovat původní soubory.",
       unavailableDesktop: "Výběr složky není s tímto připojením k dispozici. Dokumenty můžete stále nahrávat.",
-      unavailableWeb: "Pro přidání zdrojové složky otevřete Unsloth Desktop. Dokumenty můžete stále nahrávat.",
+      unavailableWeb: "Pro přidání zdrojové složky otevřete Unsloth+ Desktop. Dokumenty můžete stále nahrávat.",
     },
     sources: {
       title: "Zdroje",
@@ -10713,7 +10714,7 @@ export const cs = {
     hidePassword: "Skrýt heslo",
     enterPassword: "Zadejte heslo limitu tokenů",
     locked: "Tato změna vyžaduje heslo nastavené pro limit.",
-    forgot: "Zapomněli jste ho? Spusťte tento příkaz na počítači, kde běží Unsloth:",
+    forgot: "Zapomněli jste ho? Spusťte tento příkaz na počítači, kde běží Unsloth+:",
     change: "Změnit limit",
   },
 } satisfies DeepPartialMessageTree<typeof en>;

@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS usage_events (
     total_tokens INTEGER NOT NULL DEFAULT 0,
     endpoint TEXT NOT NULL DEFAULT '',
     via_api_key INTEGER NOT NULL DEFAULT 0,
-    status TEXT NOT NULL DEFAULT ''
+    status TEXT NOT NULL DEFAULT '',
+    via_provider INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS usage_events_ts ON usage_events(ts);
 CREATE INDEX IF NOT EXISTS usage_events_model ON usage_events(model);
@@ -39,6 +40,12 @@ CREATE TABLE IF NOT EXISTS usage_mappings (
 def _connect():
     conn = get_connection(busy_timeout_seconds=5.0)
     conn.executescript(_SCHEMA)
+    # UnslothPlus: older installs created the table without via_provider.
+    try:
+        conn.execute("ALTER TABLE usage_events ADD COLUMN via_provider INTEGER NOT NULL DEFAULT 0")
+        conn.commit()
+    except Exception:  # noqa: BLE001 -- column already exists
+        pass
     return conn
 
 
@@ -53,6 +60,7 @@ def record_event(
     endpoint: str = "",
     via_api_key: bool = False,
     status: str = "",
+    via_provider: bool = False,
 ) -> bool:
     if not event_id or not model:
         return False
@@ -60,8 +68,8 @@ def record_event(
     try:
         cur = conn.execute(
             "INSERT OR IGNORE INTO usage_events "
-            "(id, ts, model, prompt_tokens, completion_tokens, total_tokens, endpoint, via_api_key, status) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "(id, ts, model, prompt_tokens, completion_tokens, total_tokens, endpoint, via_api_key, status, via_provider) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 event_id,
                 int(ts_ms),
@@ -72,6 +80,7 @@ def record_event(
                 (endpoint or "")[:256],
                 1 if via_api_key else 0,
                 (status or "")[:64],
+                1 if via_provider else 0,
             ),
         )
         conn.commit()
@@ -84,7 +93,7 @@ def list_events_since(since_ms: int) -> list[dict[str, Any]]:
     conn = _connect()
     try:
         rows = conn.execute(
-            "SELECT ts, model, prompt_tokens, completion_tokens, total_tokens "
+            "SELECT ts, model, prompt_tokens, completion_tokens, total_tokens, via_provider "
             "FROM usage_events WHERE ts >= ? ORDER BY ts",
             (int(since_ms),),
         ).fetchall()

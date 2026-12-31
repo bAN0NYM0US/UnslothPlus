@@ -362,7 +362,7 @@ function announce(track: Track | null): void {
   if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
   if (typeof MediaMetadata === "undefined") return;
   const session = navigator.mediaSession;
-  session.metadata = track && new MediaMetadata({ title: track.name, artist: "Unsloth" });
+  session.metadata = track && new MediaMetadata({ title: track.name, artist: "Unsloth+" });
   session.setActionHandler("play", track && resumePlayback);
   session.setActionHandler("pause", track && pausePlayback);
   session.setActionHandler("seekbackward", track && (() => skipBy(-SKIP_S)));

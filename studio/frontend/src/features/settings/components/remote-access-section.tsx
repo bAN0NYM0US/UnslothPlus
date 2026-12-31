@@ -227,7 +227,7 @@ function RemotePasswordRow({
       description={
         multi
           ? "This changes the installation owner's password. Every other account signs in with its own."
-          : "Remote browsers sign in as unsloth. The Unsloth Desktop App keeps signing in automatically."
+          : "Remote browsers sign in as unsloth. The Unsloth+ Desktop App keeps signing in automatically."
       }
     >
       <ChangePasswordDialog initial={status.passwordPending} onDone={onDone} />
@@ -462,7 +462,7 @@ export function RemoteAccessSection({
     <SettingsSection title={title} badge={<AccessStatus status={status} />}>
       <SettingsRow
         label="Cloudflare URL"
-        description="Use Unsloth and its APIs from other devices over a secure, temporary Cloudflare URL."
+        description="Use Unsloth+ and its APIs from other devices over a secure, temporary Cloudflare URL."
       >
         {actions}
       </SettingsRow>
@@ -473,7 +473,7 @@ export function RemoteAccessSection({
 
       <SettingsRow
         label="Start automatically"
-        description="Create a new remote URL each time Unsloth starts. Stopping now won’t turn this off."
+        description="Create a new remote URL each time Unsloth+ starts. Stopping now won’t turn this off."
       >
         <Switch
           checked={status?.autoStart ?? false}

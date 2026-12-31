@@ -5814,6 +5814,7 @@ class PersonalizationAppearance(BaseModel):
     theme: Literal["light", "dark", "system"] = "system"
     palette: Literal[
         "standard",
+        "unsloth-plus",
         "blueberry",
         "butterfly-pea",
         "cherry",

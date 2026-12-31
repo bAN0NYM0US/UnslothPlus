@@ -92,7 +92,7 @@ export type OwnChatHistoryWrite = {
   history: readonly [before: number, after: number];
 };
 
-const CHAT_REVISION_HEADER = "X-Unsloth-Chat-Revision";
+const CHAT_REVISION_HEADER = "X-Unsloth+-Chat-Revision";
 const ownChatHistoryWriteListeners = new Set<
   (write: OwnChatHistoryWrite) => void
 >();
@@ -1874,7 +1874,7 @@ export async function getChatMessage(
 }
 
 /** Must match routes/chat_history.py and CORS in main.py. */
-const CONFLICT_KIND_HEADER = "X-Unsloth-Conflict-Kind";
+const CONFLICT_KIND_HEADER = "X-Unsloth+-Conflict-Kind";
 const CONFLICT_KIND_PROTECTED = "protected";
 const CONFLICT_KIND_MISSING = "missing";
 
@@ -2431,7 +2431,7 @@ export function createReasoningOnlyLengthCheck({
   };
 }
 
-const RESUMABLE_STREAM_HEADER = "X-Unsloth-Resumable-Stream";
+const RESUMABLE_STREAM_HEADER = "X-Unsloth+-Resumable-Stream";
 const RESUME_WINDOW_MS = 10 * 60_000;
 
 /** Plain-http LAN pages lack randomUUID: not secure contexts. */
@@ -2498,7 +2498,7 @@ export async function* streamChatCompletions(
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Unsloth-Events": "1",
+          "X-Unsloth+-Events": "1",
           ...chatModelHeader(payload, options?.useChatModel),
           ...(streamId ? { [RESUMABLE_STREAM_HEADER]: streamId } : {}),
         },
@@ -2649,7 +2649,7 @@ function chatModelHeader(
   useChatModel = true,
 ): Record<string, string> {
   if (payload.provider_id || payload.provider_type || payload.external_model) return {};
-  return { "X-Unsloth-Chat-Model": useChatModel ? "1" : "0" };
+  return { "X-Unsloth+-Chat-Model": useChatModel ? "1" : "0" };
 }
 
 export async function completeChat(
@@ -2662,7 +2662,7 @@ export async function completeChat(
     headers: {
       "Content-Type": "application/json",
       // Speech models would echo the prompt as content.
-      "X-Unsloth-Require-Text": "1",
+      "X-Unsloth+-Require-Text": "1",
       ...chatModelHeader(payload),
     },
     body: JSON.stringify({ ...payload, stream: false }),
@@ -2681,7 +2681,7 @@ export async function generateAudio(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(options.requireText ? { "X-Unsloth-Require-Text": "1" } : {}),
+      ...(options.requireText ? { "X-Unsloth+-Require-Text": "1" } : {}),
     },
     body: JSON.stringify({ ...payload, stream: false }),
     signal,

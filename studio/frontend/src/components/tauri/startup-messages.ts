@@ -90,7 +90,7 @@ export function startupMessageFromLog(
   }
   if (
     current === INITIAL_STARTUP_MESSAGE &&
-    normalized === "- loading PyTorch, Unsloth and Transformers..."
+    normalized === "- loading PyTorch, Unsloth+ and Transformers..."
   ) {
     return MODELS_STARTUP_MESSAGE;
   }

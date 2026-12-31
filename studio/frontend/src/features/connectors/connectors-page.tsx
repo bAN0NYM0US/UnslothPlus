@@ -768,13 +768,13 @@ export function ConnectorsPage() {
     try {
       const server = unslothServer
         ? await updateMcpServer(unslothServer.id, { isEnabled: true })
-        : await createMcpServer({ displayName: "Unsloth", url: UNSLOTH_STUDIO_TOOLS_MCP_URL, isEnabled: true });
+        : await createMcpServer({ displayName: "Unsloth+", url: UNSLOTH_STUDIO_TOOLS_MCP_URL, isEnabled: true });
       void addMcpServersToChat([server.id], chatEpoch);
       if (!mounted.current) return;
       if (unslothServer) applyServer(server);
       else addServer(server);
       broadcastMcpServerChange();
-      toast.success("Unsloth (this app) is on for chat");
+      toast.success("Unsloth+ (this app) is on for chat");
     } catch (error) {
       toast.error(t("desktopStartup.somethingWrong"), { description: errorText(error) });
     } finally {
@@ -1395,13 +1395,13 @@ export function ConnectorsPage() {
   const named = (name: string) => terms.every((term) => name.toLowerCase().includes(term));
   // Built in and running here, so listed once set up, with on/off but no sign-in, address or remove.
   const localRows: Record<"apps" | "servers", ReactNode[]> = {
-    apps: unslothServer && named("Unsloth (this app)")
+    apps: unslothServer && named("Unsloth+ (this app)")
       ? [
           <LocalAppRow
             key={UNSLOTH_APP_ID}
             id={UNSLOTH_APP_ID}
-            name="Unsloth (this app)"
-            logo={<ConnectorLogo connectorId={UNSLOTH_APP_ID} name="Unsloth" className="size-6" />}
+            name="Unsloth+ (this app)"
+            logo={<ConnectorLogo connectorId={UNSLOTH_APP_ID} name="Unsloth+" className="size-6" />}
             enabled={unslothServer.is_enabled}
             busy={localBusy === UNSLOTH_APP_ID}
             onEnabledChange={(enabled) => void toggleUnsloth(unslothServer, enabled)}

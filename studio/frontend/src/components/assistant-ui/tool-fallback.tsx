@@ -255,7 +255,7 @@ function ToolFallbackTrigger({
     isToolCallCancelled(status) ||
     approvalOutcome === "cancelled" ||
     approvalOutcome === "connection_changed";
-  const label = autoMatched ? "Unsloth found tools" : toolFallbackLabel(status, approvalOutcome);
+  const label = autoMatched ? "Unsloth+ found tools" : toolFallbackLabel(status, approvalOutcome);
   const name = toolArgText(toolName);
   const StatusIcon =
     statusType === "complete"

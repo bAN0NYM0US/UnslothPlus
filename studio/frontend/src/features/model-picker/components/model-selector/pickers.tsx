@@ -5744,7 +5744,7 @@ export function HubModelPicker({
         ) {
           // Loading here would evict the chat model for a repo neither surface can run.
           toast.error(
-            `${id} is not an audio model Unsloth can run yet. The Audio page lists the families it supports.`,
+            `${id} is not an audio model Unsloth+ can run yet. The Audio page lists the families it supports.`,
             { duration: 7000 },
           );
           return;
@@ -7032,7 +7032,7 @@ export function HubModelPicker({
         value={recommendedSort}
         options={RECOMMENDED_SORT_OPTIONS}
         onValueChange={setRecommendedSort}
-        ariaLabel="Sort Unsloth models"
+        ariaLabel="Sort Unsloth+ models"
         align="end"
         className={sortTriggerClassName}
         contentClassName={sortMenuContentClassName}
@@ -8032,7 +8032,7 @@ export function HubModelPicker({
                   ? "Search local models"
                   : communityDiscoveryEnabled
                     ? "Search models"
-                    : "Search Unsloth models"
+                    : "Search Unsloth+ models"
               }
               data-model-picker-search-input={true}
               className="field-soft h-(--picker-control-h) border-0 pl-8 pr-8 text-sm"
@@ -8313,7 +8313,7 @@ export function HubModelPicker({
                                 side="bottom"
                                 className="tooltip-compact"
                               >
-                                Other non-Unsloth models
+                                Other non-Unsloth+ models
                               </TooltipContent>
                             </Tooltip>
                           ) : null}
@@ -8364,7 +8364,7 @@ export function HubModelPicker({
                         </>
                       }
                     >
-                      Unsloth
+                      Unsloth+
                     </ListLabel>
                     {!downloadedCollapsed &&
                       unslothCachedGguf.map(renderDownloadedGgufRow)}
@@ -8849,7 +8849,7 @@ export function HubModelPicker({
                         <div className="px-2.5 py-2 text-xs text-muted-foreground">
                           {communityDiscoveryEnabled
                             ? "No matching models."
-                            : "No matching Unsloth models."}
+                            : "No matching Unsloth+ models."}
                         </div>
                       )
                     ) : (

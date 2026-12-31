@@ -2119,7 +2119,7 @@ export function AudioPage({
   const openTraining = () => {
     if (!workflowTab.createTrain) {
       toast.info(
-        `Training isn't available for ${workflowTab.label} yet. Unsloth trains text-to-speech and speech-to-text models on the Train page.`,
+        `Training isn't available for ${workflowTab.label} yet. Unsloth+ trains text-to-speech and speech-to-text models on the Train page.`,
       );
       return;
     }

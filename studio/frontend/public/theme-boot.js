@@ -23,6 +23,7 @@ try {
   }
   // Keep in sync with COLOR_THEME_IDS ("standard" sets no attribute).
   var palettes = [
+    "unsloth-plus",
     "blueberry", "butterfly-pea", "cherry",
     "cinnamon", "cotton-candy", "dragon-fruit", "earl-grey", "espresso",
     "honey", "licorice", "macaron", "matcha", "mint", "neon-cyberpunk",
@@ -33,6 +34,9 @@ try {
   ];
   if (palettes.indexOf(palette) !== -1) {
     root.setAttribute("data-palette", palette);
+  } else {
+    // UnslothPlus: first run defaults to the Unsloth+ theme.
+    root.setAttribute("data-palette", "unsloth-plus");
   }
 } catch (e) {}
 

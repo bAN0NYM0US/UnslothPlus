@@ -8,7 +8,7 @@ import { useUserProfileStore } from "../stores/user-profile-store";
 
 // The owner's login id is the literal unsloth.
 export function loginDisplayName(sessionSub: string | null): string {
-  return sessionSub === OWNER_USERNAME ? "Unsloth" : (sessionSub ?? "");
+  return sessionSub === OWNER_USERNAME ? "Unsloth+" : (sessionSub ?? "");
 }
 
 export function useEffectiveProfile() {
@@ -21,7 +21,7 @@ export function useEffectiveProfile() {
   const login = loginDisplayName(sessionSub);
   return {
     sessionSub,
-    displayTitle: dn || login || "Unsloth",
+    displayTitle: dn || login || "Unsloth+",
     addressName: addressName({ nickname, displayName }, login),
     avatarDataUrl,
   };

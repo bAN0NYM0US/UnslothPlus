@@ -32,9 +32,9 @@ export interface ChannelPreset {
 export const CHANNEL_PRESETS: readonly ChannelPreset[] = [
   {
     id: "unsloth-trending",
-    label: "Unsloth Trending",
+    label: "Unsloth+ Trending",
     icon: SparklesIcon,
-    hint: "Most trending models published by Unsloth.",
+    hint: "Most trending models published by Unsloth+.",
     owner: "unsloth",
     tags: ["gguf"],
     format: "recommended",
@@ -42,9 +42,9 @@ export const CHANNEL_PRESETS: readonly ChannelPreset[] = [
   },
   {
     id: "unsloth-latest",
-    label: "Latest Unsloth",
+    label: "Latest Unsloth+",
     icon: NewReleasesIcon,
-    hint: "Freshly released models from the Unsloth channel.",
+    hint: "Freshly released models from the Unsloth+ channel.",
     owner: "unsloth",
     format: "all",
     // Trending weighed against creation date (lib/fresh-ranking.ts).
@@ -83,6 +83,6 @@ export const CHANNEL_TO_SECTION: Record<ChannelId, HubSection> = {
 
 export const HUB_SECTION_TITLE: Record<HubSection, string> = {
   trending: "Trending Now",
-  latest: "Latest Unsloth Models",
+  latest: "Latest Unsloth+ Models",
   finetune: "Fine-tune Ready",
 };

@@ -96,7 +96,7 @@ export function formatAboutDiagnostics(input: AboutDiagnosticsInput): string {
         unavailable: "Unavailable",
       })
     : input.studioVersion;
-  addLine(lines, "Unsloth", version);
+  addLine(lines, "Unsloth+", version);
   addLine(lines, "Package", input.packageVersion);
   if (desktop) addLine(lines, "Backend Version", input.studioVersion);
   addLine(

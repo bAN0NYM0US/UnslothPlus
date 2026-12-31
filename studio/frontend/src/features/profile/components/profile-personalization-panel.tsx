@@ -108,7 +108,7 @@ export function ProfilePersonalizationPanel() {
 
   const sessionSub = decodeJwtSubject(getAuthToken()) ?? "";
   const loginName = loginDisplayName(sessionSub);
-  const previewName = draftName.trim() || loginName || "Unsloth";
+  const previewName = draftName.trim() || loginName || "Unsloth+";
 
   useEffect(() => {
     const previous = lastDisplayNameRef.current;
@@ -298,7 +298,7 @@ export function ProfilePersonalizationPanel() {
                     // biome-ignore lint/a11y/noAutofocus: the field opens because the user clicked the name.
                     autoFocus={true}
                     value={draftName}
-                    placeholder={loginName || "Unsloth"}
+                    placeholder={loginName || "Unsloth+"}
                     maxLength={PROFILE_TEXT_MAX_LENGTH}
                     aria-label={t("settings.profile.displayName")}
                     onChange={(e) => setDraftName(e.target.value)}
@@ -431,7 +431,7 @@ export function ProfilePersonalizationPanel() {
                 }
               }}
               autoComplete="off"
-              placeholder={loginName || "Unsloth"}
+              placeholder={loginName || "Unsloth+"}
               className="h-9 w-full rounded-full text-sm"
             />
           </div>

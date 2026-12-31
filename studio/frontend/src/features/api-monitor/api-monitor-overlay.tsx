@@ -502,7 +502,7 @@ function ApiMonitorPanel({
             >
               <span className="min-w-0 truncate">
                 {unreachable
-                  ? "Can't reach Unsloth. Retrying…"
+                  ? "Can't reach Unsloth+. Retrying…"
                   : (servedNames[0] ?? "No model loaded")}
               </span>
               {!unreachable && servedNames.length > 1 ? (

@@ -1,7 +1,7 @@
 [package]
 name = "unsloth-studio"
 # release-desktop.yml rewrites this placeholder version and Cargo.lock.
-version = "2026.4.8"
+version = "1.5.8"
 description = "Unsloth Desktop App"
 authors = ["Unsloth AI"]
 edition = "2021"

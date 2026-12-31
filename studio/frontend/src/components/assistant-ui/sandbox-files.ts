@@ -97,7 +97,7 @@ export function sideSession(sessionId: string, threadId: string): string {
 }
 
 export function isLaterVersion(response: Response): boolean {
-  return response.headers.has("X-Unsloth-File-Changed");
+  return response.headers.has("X-Unsloth+-File-Changed");
 }
 
 export function splitSideSession(session: string): { sessionId: string; chat?: string } {

@@ -955,7 +955,7 @@ export function ImportExportTab() {
       <UnslothImportDialog
         open={unslothImportOpen}
         onOpenChange={setUnslothImportOpen}
-        onImported={(result) => void announceImport(result, "Unsloth")}
+        onImported={(result) => void announceImport(result, "Unsloth+")}
       />
     </div>
   );

@@ -203,6 +203,11 @@ class ApiMonitorEntry:
     event: Optional[str] = None
     reason: Optional[str] = None
     shared: bool = False
+    # UnslothPlus usage accounting: True when the request was proxied to an
+    # external provider (OpenRouter and other cloud connectors). Everything
+    # else — local engines, including calls that arrive over Unsloth Remote —
+    # counts as local inference.
+    via_provider: bool = False
     # 0-100 for a running download row.
     progress: Optional[float] = None
     running_phase: Optional[str] = None
@@ -393,6 +398,7 @@ class ApiMonitor:
             "total_tokens": entry.total_tokens or 0,
             "finished_at": entry.finished_at,
             "via_api_key": entry.via_api_key,
+            "via_provider": entry.via_provider,
         }
 
     def _notify_listeners(self, snap: Optional[dict[str, Any]]) -> None:
@@ -434,6 +440,7 @@ class ApiMonitor:
         context_length: Optional[int] = None,
         subject: Optional[str] = None,
         via_api_key: bool = False,
+        via_provider: bool = False,
     ) -> str:
         if not self._enabled:
             return ""
@@ -450,6 +457,7 @@ class ApiMonitor:
             updated_at = now,
             subject = subject,
             via_api_key = via_api_key,
+            via_provider = via_provider,
             started_monotonic = time.monotonic(),
             context_length = context_length,
         )

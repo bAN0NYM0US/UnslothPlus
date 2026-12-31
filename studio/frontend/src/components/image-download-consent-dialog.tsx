@@ -81,7 +81,7 @@ function DownloadHeading({
             ? model
             : cached
               ? `${model} is already on this device. These additional files are needed to create ${noun}.`
-              : `Unsloth needs these files to create ${noun} with ${model}.`}
+              : `Unsloth+ needs these files to create ${noun} with ${model}.`}
       </DialogDescription>
     </DialogHeader>
   );

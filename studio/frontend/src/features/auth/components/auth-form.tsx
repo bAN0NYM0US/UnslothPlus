@@ -347,7 +347,7 @@ export function AuthForm({ mode }: AuthFormProps): ReactElement | null {
       if (replaced) return;
       navigate({ to: getPostAuthRoute(), search: { q }, replace: Boolean(q) });
     } catch (err: unknown) {
-      // Show the backend's PATH-based command as-is; a relative Windows path only resolves in the Unsloth home dir.
+      // Show the backend's PATH-based command as-is; a relative Windows path only resolves in the Unsloth+ home dir.
       if (proxyUser) setProxyUsername(null);
       const msg = err instanceof Error ? err.message : t("auth.failed");
       setError(msg);
