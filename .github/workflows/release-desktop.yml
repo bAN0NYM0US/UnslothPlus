@@ -223,7 +223,7 @@ jobs:
     - name: Build Linux bundles
       id: build_linux
       if: matrix.platform == 'ubuntu-22.04'
-      uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f
+      uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb
       env:
         TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
@@ -235,7 +235,7 @@ jobs:
     - name: Build Linux ARM64 package
       id: build_linux_arm64
       if: matrix.platform == 'ubuntu-24.04-arm'
-      uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f
+      uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb
       env:
         TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
@@ -252,7 +252,7 @@ jobs:
     - name: Build macOS app
       id: build_macos
       if: matrix.platform == 'macos-latest'
-      uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f
+      uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb
       env:
         TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
@@ -303,7 +303,7 @@ jobs:
     - name: Build Windows app
       id: build_windows
       if: matrix.platform == 'windows-latest'
-      uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f
+      uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb
       env:
         TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
