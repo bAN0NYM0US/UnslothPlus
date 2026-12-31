@@ -181,7 +181,7 @@ jobs:
             echo "targets: gfx1030;gfx1100;gfx1101;gfx1102;gfx1200;gfx1201"
           } > out/avalon/PACKAGE.txt
       - name: Upload hybrid engine artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hybrid-engines-${{ env.STRATA_SHA }}-${{ env.MAYA_SHA }}-${{ env.AVALON_SHA }}
           path: out/
