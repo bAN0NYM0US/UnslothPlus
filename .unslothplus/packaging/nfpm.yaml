@@ -7,7 +7,7 @@
 name: unslothplus
 arch: amd64
 platform: linux
-version: "1.5.7"
+version: "1.5.8"
 section: devel
 priority: optional
 maintainer: bAN0NYM0US <64196916+bAN0NYM0US@users.noreply.github.com>
